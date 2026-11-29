@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-08 02:57+0000\n"
+"POT-Creation-Date: 2026-11-29 01:06+0000\n"
 "PO-Revision-Date: 2024-04-22 17:06+0000\n"
 "Last-Translator: Sveinn í Felli <sv1@fellsnet.is>\n"
 "Language-Team: Icelandic\n"
@@ -785,8 +785,8 @@ msgstr "Mesti sóknarhraði:"
 #. i18n: ectx: property (specialValueText), widget (QDoubleSpinBox, ratio_limit)
 #. i18n: ectx: property (specialValueText), widget (QDoubleSpinBox, time_limit)
 #: ktorrent/dialogs/speedlimitsdlg.ui:77 ktorrent/dialogs/speedlimitsdlg.ui:100
-#: ktorrent/dialogs/speedlimitsmodel.cpp:128
-#: ktorrent/dialogs/speedlimitsmodel.cpp:134
+#: ktorrent/dialogs/speedlimitsmodel.cpp:129
+#: ktorrent/dialogs/speedlimitsmodel.cpp:135
 #: ktorrent/dialogs/spinboxdelegate.cpp:32 ktorrent/groups/grouppolicydlg.ui:81
 #: ktorrent/groups/grouppolicydlg.ui:101 ktorrent/groups/grouppolicydlg.ui:121
 #: ktorrent/groups/grouppolicydlg.ui:144 ktorrent/pref/networkpref.ui:81
@@ -843,35 +843,35 @@ msgstr " KiB/s"
 msgid "Maximum upload speed:"
 msgstr "Mesti sendingarhraði:"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:95
-#: plugins/shutdown/shutdowntorrentmodel.cpp:138
+#: ktorrent/dialogs/speedlimitsmodel.cpp:96
+#: plugins/shutdown/shutdowntorrentmodel.cpp:139
 #: plugins/syndication/feedwidgetmodel.cpp:84
 #, fuzzy, kde-format
 msgid "Torrent"
 msgstr "Straumur"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:97
+#: ktorrent/dialogs/speedlimitsmodel.cpp:98
 #, fuzzy, kde-format
 msgid "Download Limit"
 msgstr "Niðurhalstakmörk"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:99
+#: ktorrent/dialogs/speedlimitsmodel.cpp:100
 #, fuzzy, kde-format
 msgid "Upload Limit"
 msgstr "Sendingartakmörk"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:101
+#: ktorrent/dialogs/speedlimitsmodel.cpp:102
 #, fuzzy, kde-format
 msgid "Assured Download Speed"
 msgstr "Hlaða niður Hraði"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:103
+#: ktorrent/dialogs/speedlimitsmodel.cpp:104
 #, fuzzy, kde-format
 msgid "Assured Upload Speed"
 msgstr "Senda Hraði"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:140
-#: ktorrent/dialogs/speedlimitsmodel.cpp:146
+#: ktorrent/dialogs/speedlimitsmodel.cpp:141
+#: ktorrent/dialogs/speedlimitsmodel.cpp:147
 #: ktorrent/dialogs/spinboxdelegate.cpp:34
 #, kde-format
 msgid "No assured speed"
@@ -6674,28 +6674,28 @@ msgstr "Endurlesa margmiðlunarskrár"
 msgid "Search media files"
 msgstr "Leita í margmiðlunarskrám"
 
-#: plugins/mediaplayer/playlist.cpp:90
+#: plugins/mediaplayer/playlist.cpp:92
 #: plugins/syndication/feedwidgetmodel.cpp:80
 #, kde-format
 msgid "Title"
 msgstr "Titill"
 
-#: plugins/mediaplayer/playlist.cpp:92
+#: plugins/mediaplayer/playlist.cpp:94
 #, kde-format
 msgid "Artist"
 msgstr "Flytjandi"
 
-#: plugins/mediaplayer/playlist.cpp:94
+#: plugins/mediaplayer/playlist.cpp:96
 #, kde-format
 msgid "Album"
 msgstr "Plata"
 
-#: plugins/mediaplayer/playlist.cpp:96
+#: plugins/mediaplayer/playlist.cpp:98
 #, kde-format
 msgid "Length"
 msgstr "Lengd"
 
-#: plugins/mediaplayer/playlist.cpp:98
+#: plugins/mediaplayer/playlist.cpp:100
 #, kde-format
 msgid "Year"
 msgstr "Ár"
@@ -7323,19 +7323,19 @@ msgstr ""
 msgid "<b>%1</b> finishes seeding"
 msgstr ""
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:77
-#: plugins/shutdown/shutdowntorrentmodel.cpp:224
+#: plugins/shutdown/shutdowntorrentmodel.cpp:78
+#: plugins/shutdown/shutdowntorrentmodel.cpp:215
 #, fuzzy, kde-format
 msgid "Downloading finishes"
 msgstr "Sæki"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:79
-#: plugins/shutdown/shutdowntorrentmodel.cpp:225
+#: plugins/shutdown/shutdowntorrentmodel.cpp:80
+#: plugins/shutdown/shutdowntorrentmodel.cpp:216
 #, fuzzy, kde-format
 msgid "Seeding finishes"
 msgstr "Sáningu lýkur"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:140
+#: plugins/shutdown/shutdowntorrentmodel.cpp:141
 #, fuzzy, kde-format
 msgid "Event"
 msgstr "Atburður"

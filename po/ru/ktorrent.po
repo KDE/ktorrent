@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-08 02:57+0000\n"
+"POT-Creation-Date: 2026-11-29 01:06+0000\n"
 "PO-Revision-Date: 2026-11-11 23:00+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -834,8 +834,8 @@ msgstr "Максимальная скорость загрузки:"
 #. i18n: ectx: property (specialValueText), widget (QDoubleSpinBox, ratio_limit)
 #. i18n: ectx: property (specialValueText), widget (QDoubleSpinBox, time_limit)
 #: ktorrent/dialogs/speedlimitsdlg.ui:77 ktorrent/dialogs/speedlimitsdlg.ui:100
-#: ktorrent/dialogs/speedlimitsmodel.cpp:128
-#: ktorrent/dialogs/speedlimitsmodel.cpp:134
+#: ktorrent/dialogs/speedlimitsmodel.cpp:129
+#: ktorrent/dialogs/speedlimitsmodel.cpp:135
 #: ktorrent/dialogs/spinboxdelegate.cpp:32 ktorrent/groups/grouppolicydlg.ui:81
 #: ktorrent/groups/grouppolicydlg.ui:101 ktorrent/groups/grouppolicydlg.ui:121
 #: ktorrent/groups/grouppolicydlg.ui:144 ktorrent/pref/networkpref.ui:81
@@ -892,35 +892,35 @@ msgstr " КиБ/с"
 msgid "Maximum upload speed:"
 msgstr "Максимальная скорость отдачи:"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:95
-#: plugins/shutdown/shutdowntorrentmodel.cpp:138
+#: ktorrent/dialogs/speedlimitsmodel.cpp:96
+#: plugins/shutdown/shutdowntorrentmodel.cpp:139
 #: plugins/syndication/feedwidgetmodel.cpp:84
 #, kde-format
 msgid "Torrent"
 msgstr "Торрент"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:97
+#: ktorrent/dialogs/speedlimitsmodel.cpp:98
 #, kde-format
 msgid "Download Limit"
 msgstr "Макс. загрузка"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:99
+#: ktorrent/dialogs/speedlimitsmodel.cpp:100
 #, kde-format
 msgid "Upload Limit"
 msgstr "Макс. отдача"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:101
+#: ktorrent/dialogs/speedlimitsmodel.cpp:102
 #, kde-format
 msgid "Assured Download Speed"
 msgstr "Мин. загрузка"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:103
+#: ktorrent/dialogs/speedlimitsmodel.cpp:104
 #, kde-format
 msgid "Assured Upload Speed"
 msgstr "Мин. отдача"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:140
-#: ktorrent/dialogs/speedlimitsmodel.cpp:146
+#: ktorrent/dialogs/speedlimitsmodel.cpp:141
+#: ktorrent/dialogs/speedlimitsmodel.cpp:147
 #: ktorrent/dialogs/spinboxdelegate.cpp:34
 #, kde-format
 msgid "No assured speed"
@@ -6931,28 +6931,28 @@ msgstr "Обновить список медиафайлов"
 msgid "Search media files"
 msgstr "Поиск медиафайлов"
 
-#: plugins/mediaplayer/playlist.cpp:90
+#: plugins/mediaplayer/playlist.cpp:92
 #: plugins/syndication/feedwidgetmodel.cpp:80
 #, kde-format
 msgid "Title"
 msgstr "Заголовок"
 
-#: plugins/mediaplayer/playlist.cpp:92
+#: plugins/mediaplayer/playlist.cpp:94
 #, kde-format
 msgid "Artist"
 msgstr "Исполнитель"
 
-#: plugins/mediaplayer/playlist.cpp:94
+#: plugins/mediaplayer/playlist.cpp:96
 #, kde-format
 msgid "Album"
 msgstr "Альбом"
 
-#: plugins/mediaplayer/playlist.cpp:96
+#: plugins/mediaplayer/playlist.cpp:98
 #, kde-format
 msgid "Length"
 msgstr "Время"
 
-#: plugins/mediaplayer/playlist.cpp:98
+#: plugins/mediaplayer/playlist.cpp:100
 #, kde-format
 msgid "Year"
 msgstr "Год"
@@ -7594,19 +7594,19 @@ msgstr "завершена загрузка <b>%1</b>"
 msgid "<b>%1</b> finishes seeding"
 msgstr "завершена отдача <b>%1</b>"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:77
-#: plugins/shutdown/shutdowntorrentmodel.cpp:224
+#: plugins/shutdown/shutdowntorrentmodel.cpp:78
+#: plugins/shutdown/shutdowntorrentmodel.cpp:215
 #, kde-format
 msgid "Downloading finishes"
 msgstr "Загрузка окончена"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:79
-#: plugins/shutdown/shutdowntorrentmodel.cpp:225
+#: plugins/shutdown/shutdowntorrentmodel.cpp:80
+#: plugins/shutdown/shutdowntorrentmodel.cpp:216
 #, kde-format
 msgid "Seeding finishes"
 msgstr "Отдача окончена"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:140
+#: plugins/shutdown/shutdowntorrentmodel.cpp:141
 #, kde-format
 msgid "Event"
 msgstr "Событие"

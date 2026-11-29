@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent(2)\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-08 02:57+0000\n"
+"POT-Creation-Date: 2026-11-29 01:06+0000\n"
 "PO-Revision-Date: 2025-12-13 13:36+0000\n"
 "Last-Translator: Sergiu Bivol <sergiu@cip.md>\n"
 "Language-Team: \n"
@@ -827,8 +827,8 @@ msgstr "Viteza maximă de descărcare:"
 #. i18n: ectx: property (specialValueText), widget (QDoubleSpinBox, ratio_limit)
 #. i18n: ectx: property (specialValueText), widget (QDoubleSpinBox, time_limit)
 #: ktorrent/dialogs/speedlimitsdlg.ui:77 ktorrent/dialogs/speedlimitsdlg.ui:100
-#: ktorrent/dialogs/speedlimitsmodel.cpp:128
-#: ktorrent/dialogs/speedlimitsmodel.cpp:134
+#: ktorrent/dialogs/speedlimitsmodel.cpp:129
+#: ktorrent/dialogs/speedlimitsmodel.cpp:135
 #: ktorrent/dialogs/spinboxdelegate.cpp:32 ktorrent/groups/grouppolicydlg.ui:81
 #: ktorrent/groups/grouppolicydlg.ui:101 ktorrent/groups/grouppolicydlg.ui:121
 #: ktorrent/groups/grouppolicydlg.ui:144 ktorrent/pref/networkpref.ui:81
@@ -885,35 +885,35 @@ msgstr " KiO/s"
 msgid "Maximum upload speed:"
 msgstr "Viteza maximă de încărcare:"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:95
-#: plugins/shutdown/shutdowntorrentmodel.cpp:138
+#: ktorrent/dialogs/speedlimitsmodel.cpp:96
+#: plugins/shutdown/shutdowntorrentmodel.cpp:139
 #: plugins/syndication/feedwidgetmodel.cpp:84
 #, kde-format
 msgid "Torrent"
 msgstr "Torent"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:97
+#: ktorrent/dialogs/speedlimitsmodel.cpp:98
 #, kde-format
 msgid "Download Limit"
 msgstr "Limită descărcare"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:99
+#: ktorrent/dialogs/speedlimitsmodel.cpp:100
 #, kde-format
 msgid "Upload Limit"
 msgstr "Limită încărcare"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:101
+#: ktorrent/dialogs/speedlimitsmodel.cpp:102
 #, kde-format
 msgid "Assured Download Speed"
 msgstr "Viteză de descărcare garantată"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:103
+#: ktorrent/dialogs/speedlimitsmodel.cpp:104
 #, kde-format
 msgid "Assured Upload Speed"
 msgstr "Viteză de încărcare garantată"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:140
-#: ktorrent/dialogs/speedlimitsmodel.cpp:146
+#: ktorrent/dialogs/speedlimitsmodel.cpp:141
+#: ktorrent/dialogs/speedlimitsmodel.cpp:147
 #: ktorrent/dialogs/spinboxdelegate.cpp:34
 #, kde-format
 msgid "No assured speed"
@@ -7011,28 +7011,28 @@ msgstr "Împrospătează fișiere multimedia"
 msgid "Search media files"
 msgstr "Caută fișiere multimedia"
 
-#: plugins/mediaplayer/playlist.cpp:90
+#: plugins/mediaplayer/playlist.cpp:92
 #: plugins/syndication/feedwidgetmodel.cpp:80
 #, kde-format
 msgid "Title"
 msgstr "Titlu"
 
-#: plugins/mediaplayer/playlist.cpp:92
+#: plugins/mediaplayer/playlist.cpp:94
 #, kde-format
 msgid "Artist"
 msgstr "Artist"
 
-#: plugins/mediaplayer/playlist.cpp:94
+#: plugins/mediaplayer/playlist.cpp:96
 #, kde-format
 msgid "Album"
 msgstr "Album"
 
-#: plugins/mediaplayer/playlist.cpp:96
+#: plugins/mediaplayer/playlist.cpp:98
 #, kde-format
 msgid "Length"
 msgstr "Durată"
 
-#: plugins/mediaplayer/playlist.cpp:98
+#: plugins/mediaplayer/playlist.cpp:100
 #, kde-format
 msgid "Year"
 msgstr "An"
@@ -7683,21 +7683,21 @@ msgid "<b>%1</b> finishes seeding"
 msgstr ""
 "Director în care se mută datele cînd un torent a terminat de descărcat."
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:77
-#: plugins/shutdown/shutdowntorrentmodel.cpp:224
+#: plugins/shutdown/shutdowntorrentmodel.cpp:78
+#: plugins/shutdown/shutdowntorrentmodel.cpp:215
 #, fuzzy, kde-format
 #| msgid "Downloading"
 msgid "Downloading finishes"
 msgstr "Se descarcă"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:79
-#: plugins/shutdown/shutdowntorrentmodel.cpp:225
+#: plugins/shutdown/shutdowntorrentmodel.cpp:80
+#: plugins/shutdown/shutdowntorrentmodel.cpp:216
 #, fuzzy, kde-format
 #| msgid "Search finished"
 msgid "Seeding finishes"
 msgstr "Căutare terminată"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:140
+#: plugins/shutdown/shutdowntorrentmodel.cpp:141
 #, kde-format
 msgid "Event"
 msgstr ""

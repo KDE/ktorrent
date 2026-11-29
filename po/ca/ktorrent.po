@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-08 02:57+0000\n"
+"POT-Creation-Date: 2026-11-29 01:06+0000\n"
 "PO-Revision-Date: 2026-11-20 20:07+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -835,8 +835,8 @@ msgstr "Velocitat màxima de baixada:"
 #. i18n: ectx: property (specialValueText), widget (QDoubleSpinBox, ratio_limit)
 #. i18n: ectx: property (specialValueText), widget (QDoubleSpinBox, time_limit)
 #: ktorrent/dialogs/speedlimitsdlg.ui:77 ktorrent/dialogs/speedlimitsdlg.ui:100
-#: ktorrent/dialogs/speedlimitsmodel.cpp:128
-#: ktorrent/dialogs/speedlimitsmodel.cpp:134
+#: ktorrent/dialogs/speedlimitsmodel.cpp:129
+#: ktorrent/dialogs/speedlimitsmodel.cpp:135
 #: ktorrent/dialogs/spinboxdelegate.cpp:32 ktorrent/groups/grouppolicydlg.ui:81
 #: ktorrent/groups/grouppolicydlg.ui:101 ktorrent/groups/grouppolicydlg.ui:121
 #: ktorrent/groups/grouppolicydlg.ui:144 ktorrent/pref/networkpref.ui:81
@@ -893,35 +893,35 @@ msgstr " KiB/s"
 msgid "Maximum upload speed:"
 msgstr "Velocitat màxima de pujada:"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:95
-#: plugins/shutdown/shutdowntorrentmodel.cpp:138
+#: ktorrent/dialogs/speedlimitsmodel.cpp:96
+#: plugins/shutdown/shutdowntorrentmodel.cpp:139
 #: plugins/syndication/feedwidgetmodel.cpp:84
 #, kde-format
 msgid "Torrent"
 msgstr "Torrent"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:97
+#: ktorrent/dialogs/speedlimitsmodel.cpp:98
 #, kde-format
 msgid "Download Limit"
 msgstr "Límit de baixada"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:99
+#: ktorrent/dialogs/speedlimitsmodel.cpp:100
 #, kde-format
 msgid "Upload Limit"
 msgstr "Límit de pujada"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:101
+#: ktorrent/dialogs/speedlimitsmodel.cpp:102
 #, kde-format
 msgid "Assured Download Speed"
 msgstr "Velocitat assegurada de baixada"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:103
+#: ktorrent/dialogs/speedlimitsmodel.cpp:104
 #, kde-format
 msgid "Assured Upload Speed"
 msgstr "Velocitat assegurada de pujada"
 
-#: ktorrent/dialogs/speedlimitsmodel.cpp:140
-#: ktorrent/dialogs/speedlimitsmodel.cpp:146
+#: ktorrent/dialogs/speedlimitsmodel.cpp:141
+#: ktorrent/dialogs/speedlimitsmodel.cpp:147
 #: ktorrent/dialogs/spinboxdelegate.cpp:34
 #, kde-format
 msgid "No assured speed"
@@ -6963,28 +6963,28 @@ msgstr "Actualitza els fitxers multimèdia"
 msgid "Search media files"
 msgstr "Cerca fitxers multimèdia"
 
-#: plugins/mediaplayer/playlist.cpp:90
+#: plugins/mediaplayer/playlist.cpp:92
 #: plugins/syndication/feedwidgetmodel.cpp:80
 #, kde-format
 msgid "Title"
 msgstr "Títol"
 
-#: plugins/mediaplayer/playlist.cpp:92
+#: plugins/mediaplayer/playlist.cpp:94
 #, kde-format
 msgid "Artist"
 msgstr "Artista"
 
-#: plugins/mediaplayer/playlist.cpp:94
+#: plugins/mediaplayer/playlist.cpp:96
 #, kde-format
 msgid "Album"
 msgstr "Àlbum"
 
-#: plugins/mediaplayer/playlist.cpp:96
+#: plugins/mediaplayer/playlist.cpp:98
 #, kde-format
 msgid "Length"
 msgstr "Durada"
 
-#: plugins/mediaplayer/playlist.cpp:98
+#: plugins/mediaplayer/playlist.cpp:100
 #, kde-format
 msgid "Year"
 msgstr "Any"
@@ -7624,19 +7624,19 @@ msgstr "Ha finalitzat la baixada de <b>%1</b>"
 msgid "<b>%1</b> finishes seeding"
 msgstr "Ha finalitzat el sembrat de <b>%1</b>"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:77
-#: plugins/shutdown/shutdowntorrentmodel.cpp:224
+#: plugins/shutdown/shutdowntorrentmodel.cpp:78
+#: plugins/shutdown/shutdowntorrentmodel.cpp:215
 #, kde-format
 msgid "Downloading finishes"
 msgstr "Quan acabin les baixades"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:79
-#: plugins/shutdown/shutdowntorrentmodel.cpp:225
+#: plugins/shutdown/shutdowntorrentmodel.cpp:80
+#: plugins/shutdown/shutdowntorrentmodel.cpp:216
 #, kde-format
 msgid "Seeding finishes"
 msgstr "Quan acabi el sembrat"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:140
+#: plugins/shutdown/shutdowntorrentmodel.cpp:141
 #, kde-format
 msgid "Event"
 msgstr "Esdeveniment"
