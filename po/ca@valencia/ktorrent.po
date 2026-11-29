@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-08 00:13+0000\n"
+"POT-Creation-Date: 2026-11-29 03:03+0000\n"
 "PO-Revision-Date: 2026-11-20 20:07+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -896,7 +896,7 @@ msgid "Maximum upload speed:"
 msgstr "Velocitat màxima de pujada:"
 
 #: ktorrent/dialogs/speedlimitsmodel.cpp:95
-#: plugins/shutdown/shutdowntorrentmodel.cpp:138
+#: plugins/shutdown/shutdowntorrentmodel.cpp:139
 #: plugins/syndication/feedwidgetmodel.cpp:84
 #, kde-format
 msgid "Torrent"
@@ -6976,28 +6976,28 @@ msgstr "Actualitza els fitxers multimèdia"
 msgid "Search media files"
 msgstr "Busca fitxers multimèdia"
 
-#: plugins/mediaplayer/playlist.cpp:90
+#: plugins/mediaplayer/playlist.cpp:92
 #: plugins/syndication/feedwidgetmodel.cpp:80
 #, kde-format
 msgid "Title"
 msgstr "Títol"
 
-#: plugins/mediaplayer/playlist.cpp:92
+#: plugins/mediaplayer/playlist.cpp:94
 #, kde-format
 msgid "Artist"
 msgstr "Artista"
 
-#: plugins/mediaplayer/playlist.cpp:94
+#: plugins/mediaplayer/playlist.cpp:96
 #, kde-format
 msgid "Album"
 msgstr "Àlbum"
 
-#: plugins/mediaplayer/playlist.cpp:96
+#: plugins/mediaplayer/playlist.cpp:98
 #, kde-format
 msgid "Length"
 msgstr "Duració"
 
-#: plugins/mediaplayer/playlist.cpp:98
+#: plugins/mediaplayer/playlist.cpp:100
 #, kde-format
 msgid "Year"
 msgstr "Any"
@@ -7637,19 +7637,19 @@ msgstr "Ha finalitzat la baixada de <b>%1</b>"
 msgid "<b>%1</b> finishes seeding"
 msgstr "Ha finalitzat el sembrat de <b>%1</b>"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:77
-#: plugins/shutdown/shutdowntorrentmodel.cpp:224
+#: plugins/shutdown/shutdowntorrentmodel.cpp:78
+#: plugins/shutdown/shutdowntorrentmodel.cpp:217
 #, kde-format
 msgid "Downloading finishes"
 msgstr "Quan acaben les baixades"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:79
-#: plugins/shutdown/shutdowntorrentmodel.cpp:225
+#: plugins/shutdown/shutdowntorrentmodel.cpp:80
+#: plugins/shutdown/shutdowntorrentmodel.cpp:218
 #, kde-format
 msgid "Seeding finishes"
 msgstr "Quan acabe el sembrat"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:140
+#: plugins/shutdown/shutdowntorrentmodel.cpp:141
 #, kde-format
 msgid "Event"
 msgstr "Esdeveniment"

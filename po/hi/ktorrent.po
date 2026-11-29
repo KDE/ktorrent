@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-08 00:13+0000\n"
+"POT-Creation-Date: 2026-11-29 03:03+0000\n"
 "PO-Revision-Date: 2008-03-30 16:43+0530\n"
 "Last-Translator: Ravishankar Shrivastava <raviratlami@yahoo.com>\n"
 "Language-Team: Hindi <indlinux-hindi@lists.sourceforge.net>\n"
@@ -864,7 +864,7 @@ msgid "Maximum upload speed:"
 msgstr "डाउनलोडेड"
 
 #: ktorrent/dialogs/speedlimitsmodel.cpp:95
-#: plugins/shutdown/shutdowntorrentmodel.cpp:138
+#: plugins/shutdown/shutdowntorrentmodel.cpp:139
 #: plugins/syndication/feedwidgetmodel.cpp:84
 #, kde-format
 msgid "Torrent"
@@ -6852,30 +6852,30 @@ msgstr "ढूंढना सम्पन्न"
 msgid "Search media files"
 msgstr "ढूंढना सम्पन्न"
 
-#: plugins/mediaplayer/playlist.cpp:90
+#: plugins/mediaplayer/playlist.cpp:92
 #: plugins/syndication/feedwidgetmodel.cpp:80
 #, fuzzy, kde-format
 #| msgid "File"
 msgid "Title"
 msgstr "फ़ाइल"
 
-#: plugins/mediaplayer/playlist.cpp:92
+#: plugins/mediaplayer/playlist.cpp:94
 #, kde-format
 msgid "Artist"
 msgstr ""
 
-#: plugins/mediaplayer/playlist.cpp:94
+#: plugins/mediaplayer/playlist.cpp:96
 #, kde-format
 msgid "Album"
 msgstr ""
 
-#: plugins/mediaplayer/playlist.cpp:96
+#: plugins/mediaplayer/playlist.cpp:98
 #, fuzzy, kde-format
 #| msgid "Left:"
 msgid "Length"
 msgstr "बायाँ:"
 
-#: plugins/mediaplayer/playlist.cpp:98
+#: plugins/mediaplayer/playlist.cpp:100
 #, fuzzy, kde-format
 #| msgid "Clear"
 msgid "Year"
@@ -7522,21 +7522,21 @@ msgstr ""
 msgid "<b>%1</b> finishes seeding"
 msgstr ""
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:77
-#: plugins/shutdown/shutdowntorrentmodel.cpp:224
+#: plugins/shutdown/shutdowntorrentmodel.cpp:78
+#: plugins/shutdown/shutdowntorrentmodel.cpp:217
 #, fuzzy, kde-format
 #| msgid "Downloading"
 msgid "Downloading finishes"
 msgstr "डाउनलोड किया जा रहा है"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:79
-#: plugins/shutdown/shutdowntorrentmodel.cpp:225
+#: plugins/shutdown/shutdowntorrentmodel.cpp:80
+#: plugins/shutdown/shutdowntorrentmodel.cpp:218
 #, fuzzy, kde-format
 #| msgid "Search finished"
 msgid "Seeding finishes"
 msgstr "ढूंढना सम्पन्न"
 
-#: plugins/shutdown/shutdowntorrentmodel.cpp:140
+#: plugins/shutdown/shutdowntorrentmodel.cpp:141
 #, kde-format
 msgid "Event"
 msgstr ""
