@@ -34,10 +34,10 @@ PasteDialog::PasteDialog(Core *core, QWidget *parent, Qt::WindowFlags fl)
     setWindowTitle(i18n("Open an URL"));
 
     m_core = core;
-    QClipboard *cb = QApplication::clipboard();
-    QString text = cb->text(QClipboard::Clipboard);
+    const QClipboard *cb = QApplication::clipboard();
+    const QString text = cb->text(QClipboard::Clipboard);
 
-    QUrl url = QUrl(text);
+    const QUrl url = QUrl(text);
 
     connect(m_buttonBox, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(m_buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
@@ -74,7 +74,7 @@ void PasteDialog::loadGroups()
 
 void PasteDialog::loadState(KSharedConfig::Ptr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("PasteDlg"));
+    const KConfigGroup g = cfg->group(QStringLiteral("PasteDlg"));
     m_silently->setChecked(g.readEntry("silently", false));
     m_groups->setCurrentIndex(g.readEntry("group", 0));
 }
@@ -91,13 +91,13 @@ void PasteDialog::accept()
     QUrl url;
 
     // Handle Infohash case
-    QRegularExpression re(QStringLiteral("^([0-9a-fA-Z]{40}|[0-9a-fA-Z]{32})$"));
+    const QRegularExpression re(QStringLiteral("^([0-9a-fA-Z]{40}|[0-9a-fA-Z]{32})$"));
     if (re.match(m_url->text()).hasMatch()) {
         QString magnetLink = QStringLiteral("magnet:?xt=urn:btih:").append(m_url->text());
 
         if (!Settings::trackerListUrl().isEmpty()) {
             QNetworkAccessManager *manager = new QNetworkAccessManager(this);
-            QUrl trackerListUrl = QUrl(Settings::trackerListUrl());
+            const QUrl trackerListUrl = QUrl(Settings::trackerListUrl());
             QNetworkReply *reply = manager->get(QNetworkRequest(trackerListUrl));
 
             QEventLoop loop;

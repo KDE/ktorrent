@@ -95,7 +95,7 @@ TorrentActivity::TorrentActivity(Core *core, GUI *gui, QWidget *parent)
     magnet_view = new MagnetView(core->getMagnetManager(), this);
     tool_views->addTab(magnet_view, i18n("Magnet Downloader"), QStringLiteral("kt-magnet"), i18n("Displays the currently downloading magnet links"));
 
-    QueueManager *qman = core->getQueueManager();
+    const QueueManager *qman = core->getQueueManager();
     connect(qman, &QueueManager::suspendStateChanged, this, &TorrentActivity::onSuspendedStateChanged);
 
     queue_suspend_action->setChecked(core->getSuspendedState());
@@ -151,7 +151,7 @@ void TorrentActivity::removeToolWidget(QWidget *widget)
 
 void TorrentActivity::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("TorrentActivitySplitters"));
+    const KConfigGroup g = cfg->group(QStringLiteral("TorrentActivitySplitters"));
     if (vsplit) {
         QByteArray data;
         data = QByteArray::fromBase64(g.readEntry("vsplit", data));
@@ -186,12 +186,12 @@ void TorrentActivity::saveState(KSharedConfigPtr cfg)
 
     KConfigGroup g = cfg->group(QStringLiteral("TorrentActivitySplitters"));
     if (vsplit) {
-        QByteArray data = vsplit->saveState();
+        const QByteArray data = vsplit->saveState();
         g.writeEntry("vsplit", data.toBase64());
     }
 
     if (hsplit) {
-        QByteArray data = hsplit->saveState();
+        const QByteArray data = hsplit->saveState();
         g.writeEntry("hsplit", data.toBase64());
     }
 }
@@ -214,7 +214,7 @@ void TorrentActivity::currentTorrentChanged(bt::TorrentInterface *tc)
 void TorrentActivity::updateActions()
 {
     view->updateActions();
-    bt::Uint32 nr = core->getNumTorrentsRunning();
+    const bt::Uint32 nr = core->getNumTorrentsRunning();
     queue_suspend_action->setEnabled(core->getSuspendedState() || nr > 0);
     start_all_action->setEnabled(core->getNumTorrentsNotRunning() > 0);
     stop_all_action->setEnabled(nr > 0);

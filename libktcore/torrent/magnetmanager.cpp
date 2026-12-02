@@ -102,11 +102,11 @@ MagnetManager::MagnetManager(QObject *parent)
 
 MagnetManager::~MagnetManager()
 {
-    for (DownloadSlot *slot : std::as_const(usedDownloadingSlots)) {
+    for (const DownloadSlot *slot : std::as_const(usedDownloadingSlots)) {
         delete slot;
     }
 
-    for (DownloadSlot *slot : std::as_const(freeDownloadingSlots)) {
+    for (const DownloadSlot *slot : std::as_const(freeDownloadingSlots)) {
         delete slot;
     }
 }
@@ -133,7 +133,7 @@ void MagnetManager::addMagnet(const bt::MagnetLink &mlink, const kt::MagnetLinkL
         magnetQueue.append(md);
         magnetHashes.insert(mlink.infoHash());
 
-        int nextIndex = startNextQueuedMagnets();
+        const int nextIndex = startNextQueuedMagnets();
         if (nextIndex >= 0) {
             updateIndex = nextIndex;
         } else {
@@ -152,7 +152,7 @@ void MagnetManager::removeMagnets(bt::Uint32 idx, bt::Uint32 count)
 
     while (count > 0 && idx < (Uint32)magnetHashes.size()) {
         MagnetDownloader *md = nullptr;
-        Uint32 magnetQueueSize = magnetQueue.size();
+        const Uint32 magnetQueueSize = magnetQueue.size();
         if (idx < magnetQueueSize) {
             md = magnetQueue.at(idx);
             magnetQueue.removeAt(idx);
@@ -160,7 +160,7 @@ void MagnetManager::removeMagnets(bt::Uint32 idx, bt::Uint32 count)
                 freeDownloadSlot(idx);
             }
         } else {
-            int stoppedIdx = idx - magnetQueueSize;
+            const int stoppedIdx = idx - magnetQueueSize;
             md = stoppedList.at(stoppedIdx);
             stoppedList.removeAt(stoppedIdx);
             stoppedHashes.remove(md->magnetLink().infoHash());
@@ -181,13 +181,13 @@ void MagnetManager::removeMagnets(bt::Uint32 idx, bt::Uint32 count)
 
 void MagnetManager::start(bt::Uint32 idx, bt::Uint32 count)
 {
-    Uint32 magnetQueueSize = magnetQueue.size();
+    const Uint32 magnetQueueSize = magnetQueue.size();
     if (idx + count < magnetQueueSize || count < 1) {
         return;
     }
 
     if (idx < magnetQueueSize) { // jump to stopped magnets
-        int alreadyStarted = magnetQueueSize - idx;
+        const int alreadyStarted = magnetQueueSize - idx;
         idx += alreadyStarted;
         count -= alreadyStarted;
     }
@@ -195,8 +195,8 @@ void MagnetManager::start(bt::Uint32 idx, bt::Uint32 count)
     Uint32 updateIndex = idx;
     Uint32 updateCount = 0;
 
-    int stoppedIdx = idx - magnetQueueSize;
-    Uint32 totalMagnets = magnetHashes.size();
+    const int stoppedIdx = idx - magnetQueueSize;
+    const Uint32 totalMagnets = magnetHashes.size();
     while (count > 0 && idx < totalMagnets) {
         MagnetDownloader *md = stoppedList.at(stoppedIdx);
         stoppedList.removeAt(stoppedIdx);
@@ -208,7 +208,7 @@ void MagnetManager::start(bt::Uint32 idx, bt::Uint32 count)
         ++updateCount;
     }
 
-    int startedIdx = startNextQueuedMagnets();
+    const int startedIdx = startNextQueuedMagnets();
     if (startedIdx >= 0) {
         updateIndex = startedIdx;
     }
@@ -220,7 +220,7 @@ void MagnetManager::start(bt::Uint32 idx, bt::Uint32 count)
 
 void MagnetManager::stop(bt::Uint32 idx, bt::Uint32 count)
 {
-    Uint32 magnetQueueSize = magnetQueue.size();
+    const Uint32 magnetQueueSize = magnetQueue.size();
     if (idx >= magnetQueueSize || count < 1) {
         return;
     }
@@ -229,7 +229,7 @@ void MagnetManager::stop(bt::Uint32 idx, bt::Uint32 count)
         count -= (idx + count) - magnetQueueSize; // do not include already stopped magnets
     }
 
-    Uint32 updateCount = count;
+    const Uint32 updateCount = count;
     Uint32 updateIndex = idx;
 
     while (count > 0) {
@@ -245,7 +245,7 @@ void MagnetManager::stop(bt::Uint32 idx, bt::Uint32 count)
         --count;
     }
 
-    int startedIdx = startNextQueuedMagnets();
+    const int startedIdx = startNextQueuedMagnets();
     if (startedIdx >= 0) {
         updateIndex = startedIdx;
     }
@@ -268,8 +268,8 @@ void MagnetManager::setDownloadingSlots(bt::Uint32 count)
 {
     int updateIndex = 0;
     int updateCount = 0;
-    int totalSlots = usedDownloadingSlots.size() + freeDownloadingSlots.size();
-    int slotsToAdd = count - totalSlots;
+    const int totalSlots = usedDownloadingSlots.size() + freeDownloadingSlots.size();
+    const int slotsToAdd = count - totalSlots;
     if (slotsToAdd > 0) { // add new slots
         for (int i = 0; i < slotsToAdd; ++i) {
             DownloadSlot *slot = new DownloadSlot();
@@ -285,7 +285,7 @@ void MagnetManager::setDownloadingSlots(bt::Uint32 count)
         // try to remove free slots
         if (!freeDownloadingSlots.isEmpty()) {
             while (slotsToRemove > 0 && !freeDownloadingSlots.isEmpty()) {
-                DownloadSlot *slot = freeDownloadingSlots.front();
+                const DownloadSlot *slot = freeDownloadingSlots.front();
                 freeDownloadingSlots.pop_front();
                 delete slot;
 
@@ -364,7 +364,7 @@ void MagnetManager::update()
     // removal can't affect downloaders we've already resolved.
     QList<MagnetDownloader *> downloaders;
     downloaders.reserve(usedDownloadingSlots.size());
-    for (DownloadSlot *slot : std::as_const(usedDownloadingSlots)) {
+    for (const DownloadSlot *slot : std::as_const(usedDownloadingSlots)) {
         downloaders.append(magnetQueue.at(slot->getMagnetIndex()));
     }
 
@@ -381,7 +381,7 @@ void MagnetManager::loadMagnets(const QString &file)
         return;
     }
 
-    QByteArray magnet_data = fptr.readAll();
+    const QByteArray magnet_data = fptr.readAll();
     if (magnet_data.size() == 0) {
         return;
     }
@@ -396,9 +396,9 @@ void MagnetManager::loadMagnets(const QString &file)
         BListNode *ml = node.get();
         for (Uint32 i = 0; i < ml->getNumChildren(); i++) {
             BDictNode *dict = ml->getDict(i);
-            MagnetLink mlink(dict->getString("magnet"));
+            const MagnetLink mlink(dict->getString("magnet"));
             MagnetLinkLoadOptions options;
-            bool stopped = dict->getInt("stopped") == 1;
+            const bool stopped = dict->getInt("stopped") == 1;
             options.silently = dict->getInt("silent") == 1;
 
             if (dict->keys().contains("group")) {
@@ -476,9 +476,9 @@ const MagnetDownloader *MagnetManager::getMagnetDownloader(bt::Uint32 idx) const
 {
     Q_ASSERT(idx < (Uint32)magnetHashes.size());
 
-    MagnetDownloader *md = nullptr;
+    const MagnetDownloader *md = nullptr;
 
-    Uint32 downloadQueueSize = magnetQueue.size();
+    const Uint32 downloadQueueSize = magnetQueue.size();
     if (idx < downloadQueueSize) {
         md = magnetQueue.at(idx);
     } else {
@@ -490,10 +490,10 @@ const MagnetDownloader *MagnetManager::getMagnetDownloader(bt::Uint32 idx) const
 
 void MagnetManager::onDownloadFinished(bt::MagnetDownloader *md, const QByteArray &data)
 {
-    MagnetDownloader *ktmd = (MagnetDownloader *)md;
+    const MagnetDownloader *ktmd = (MagnetDownloader *)md;
     Q_EMIT metadataDownloaded(md->magnetLink(), data, ktmd->options);
 
-    int magnetIndex = getMagnetIndex((MagnetDownloader *)md);
+    const int magnetIndex = getMagnetIndex((MagnetDownloader *)md);
     if (magnetIndex >= 0) {
         removeMagnets(magnetIndex, 1);
     }
@@ -525,8 +525,8 @@ int MagnetManager::startNextQueuedMagnets()
         return -1;
     }
 
-    int firstStartedIdx = usedDownloadingSlots.size();
-    int queued = magnetQueue.size() - firstStartedIdx;
+    const int firstStartedIdx = usedDownloadingSlots.size();
+    const int queued = magnetQueue.size() - firstStartedIdx;
     int magnetsToStart = std::min(freeDownloadingSlots.size(), static_cast<qsizetype>(queued));
 
     int nextIdx = firstStartedIdx;
@@ -571,7 +571,7 @@ void MagnetManager::freeDownloadSlot(bt::Uint32 magnetIdx)
 int MagnetManager::getMagnetIndex(kt::MagnetDownloader *md)
 {
     if (stoppedHashes.contains(md->magnetLink().infoHash())) {
-        int magnetIndex = magnetQueue.size() + stoppedList.indexOf(md);
+        const int magnetIndex = magnetQueue.size() + stoppedList.indexOf(md);
         if (magnetIndex >= magnetQueue.size()) { // md is inside magnetStopList
             return magnetIndex;
         }

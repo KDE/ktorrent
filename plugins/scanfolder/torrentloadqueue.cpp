@@ -83,7 +83,7 @@ void TorrentLoadQueue::loadOne()
         return;
     }
 
-    QUrl url = to_load.takeFirst();
+    const QUrl url = to_load.takeFirst();
 
     QByteArray data;
     if (validateTorrent(url, data)) {

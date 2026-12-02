@@ -63,9 +63,9 @@ void FeedRetriever::retrieveData(const QUrl &url)
 
 void FeedRetriever::finished(KJob *j)
 {
-    KIO::StoredTransferJob *stj = (KIO::StoredTransferJob *)j;
+    const KIO::StoredTransferJob *stj = (KIO::StoredTransferJob *)j;
     err = stj->error();
-    QByteArray data = stj->data();
+    const QByteArray data = stj->data();
     if (!err && !backup_file.isEmpty()) {
         QFile fptr(backup_file);
         if (fptr.open(QIODevice::WriteOnly)) {

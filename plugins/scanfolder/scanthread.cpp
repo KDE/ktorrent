@@ -71,7 +71,7 @@ void ScanThread::addDirectory(const QUrl &url, bool recursive)
 
 void ScanThread::setFolderList(const QStringList &folders)
 {
-    QMutexLocker lock(&mutex);
+    const QMutexLocker lock(&mutex);
     if (this->folders != folders) {
         this->folders = folders;
         // Use custom event to wake up scanner thread
@@ -84,7 +84,7 @@ void ScanThread::customEvent(QEvent *ev)
     if (ev->type() == UPDATE_FOLDER_EVENT) {
         updateFolders();
     } else if (ev->type() == RECURSIVE_SCAN_EVENT) {
-        RecursiveScanEvent *rev = (RecursiveScanEvent *)ev;
+        const RecursiveScanEvent *rev = (RecursiveScanEvent *)ev;
         scan(rev->url, true);
     }
     ev->accept();
@@ -157,7 +157,7 @@ void ScanThread::scan(const QUrl &dir, bool recursive)
 
     QStringList filters;
     filters << QStringLiteral("*.torrent");
-    QDir d(dir.toLocalFile());
+    const QDir d(dir.toLocalFile());
     const QStringList files = d.entryList(filters, QDir::Readable | QDir::Files);
 
     QList<QUrl> torrents;

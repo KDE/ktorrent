@@ -82,7 +82,7 @@ QString WebView::homePageData()
 
 void WebView::loadHomePage()
 {
-    QString file = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("ktorrent/search/home/home.html"));
+    const QString file = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("ktorrent/search/home/home.html"));
     QFile fptr(file);
 
     if (fptr.open(QIODevice::ReadOnly)) {
@@ -102,9 +102,9 @@ void WebView::loadHomePage()
             home_page_html = home_page_html.arg(QString());
         }
 
-        KIconLoader *iconloader = KIconLoader::global();
+        const KIconLoader *iconloader = KIconLoader::global();
 
-        int icon_size = iconloader->currentSize(KIconLoader::Desktop);
+        const int icon_size = iconloader->currentSize(KIconLoader::Desktop);
 
         home_page_html = home_page_html
                              .arg(i18n("Home")) // %3 Title
@@ -147,8 +147,8 @@ void WebView::downloadRequested(QWebEngineDownloadRequest *download)
 
 void WebView::downloadFile(QWebEngineDownloadRequest *download)
 {
-    QString filename = QFileInfo(download->url().path()).fileName();
-    QString path = QFileDialog::getExistingDirectory(this, i18n("Save %1 to"), QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
+    const QString filename = QFileInfo(download->url().path()).fileName();
+    const QString path = QFileDialog::getExistingDirectory(this, i18n("Save %1 to"), QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
 
     if (!path.isEmpty()) {
         download->setDownloadDirectory(path);

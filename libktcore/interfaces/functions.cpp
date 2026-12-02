@@ -46,7 +46,7 @@ QString DataDir(CreationMode mode)
 {
     QString dataDirPath = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
     if (mode == CreateIfNotExists) {
-        QFileInfo fileInfo(dataDirPath);
+        const QFileInfo fileInfo(dataDirPath);
         if (!fileInfo.exists()) {
             QString ktorrent4DataFolder = QDir::homePath() + QLatin1String("/.kde/share/apps/ktorrent");
             if (!QFile::exists(ktorrent4DataFolder)) {
@@ -68,9 +68,9 @@ QString DataDir(CreationMode mode)
 
 Uint16 RandomGoodPort()
 {
-    Uint16 start = 50000;
+    const Uint16 start = 50000;
     while (true) {
-        Uint16 port = start + QRandomGenerator::global()->bounded(10000);
+        const Uint16 port = start + QRandomGenerator::global()->bounded(10000);
         if (port != Settings::port() && port != Settings::dhtPort() && port != Settings::udpTrackerPort()) {
             return port;
         }
@@ -123,7 +123,7 @@ void ApplySettings()
         Tracker::setCustomIP(QString());
     }
 
-    QString proxy = Settings::httpProxy();
+    const QString proxy = Settings::httpProxy();
 
     bt::HTTPTracker::setProxyEnabled(!Settings::useKDEProxySettings() && Settings::useProxyForTracker());
     bt::HTTPTracker::setProxy(proxy, Settings::httpProxyPort());

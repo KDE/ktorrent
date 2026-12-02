@@ -94,7 +94,7 @@ void TrayIcon::show()
     menu->addMenu(max_upload_rate);
     menu->addSeparator();
 
-    KActionCollection *ac = mwnd->getTorrentActivity()->part()->actionCollection();
+    const KActionCollection *ac = mwnd->getTorrentActivity()->part()->actionCollection();
     menu->addAction(ac->action(QStringLiteral("start_all")));
     menu->addAction(ac->action(QStringLiteral("stop_all")));
     menu->addAction(ac->action(QStringLiteral("queue_suspend")));
@@ -127,7 +127,7 @@ void TrayIcon::updateStats(const CurrentStats &stats)
 
     status_notifier_item->setStatus(core->getQueueManager()->getNumRunning(QueueManager::DOWNLOADS) > 0 ? KStatusNotifierItem::Active
                                                                                                         : KStatusNotifierItem::Passive);
-    QString tip = i18n(
+    const QString tip = i18n(
         "Download speed: <b>%1</b><br/>"
         "Upload speed: <b>%2</b><br/>"
         "Received: <b>%3</b><br/>"
@@ -171,7 +171,7 @@ void TrayIcon::torrentSilentlyOpened(bt::TorrentInterface *tc)
         return;
     }
 
-    QString msg = i18n("<b>%1</b> was silently opened.", tc->getDisplayName());
+    const QString msg = i18n("<b>%1</b> was silently opened.", tc->getDisplayName());
     KNotification::event(QStringLiteral("TorrentSilentlyOpened"), msg, QPixmap());
 }
 
@@ -182,10 +182,10 @@ void TrayIcon::finished(bt::TorrentInterface *tc)
     }
 
     const TorrentStats &s = tc->getStats();
-    double speed_up = (double)s.bytes_uploaded;
-    double speed_down = (double)(s.bytes_downloaded - s.imported_bytes);
+    const double speed_up = (double)s.bytes_uploaded;
+    const double speed_down = (double)(s.bytes_downloaded - s.imported_bytes);
 
-    QString msg = i18n(
+    const QString msg = i18n(
         "<b>%1</b> has completed downloading."
         "<br>Average speed: %2 DL / %3 UL.",
         tc->getDisplayName(),
@@ -202,9 +202,9 @@ void TrayIcon::maxShareRatioReached(bt::TorrentInterface *tc)
     }
 
     const TorrentStats &s = tc->getStats();
-    double speed_up = (double)s.bytes_uploaded;
+    const double speed_up = (double)s.bytes_uploaded;
 
-    QString msg = i18n(
+    const QString msg = i18n(
         "<b>%1</b> has reached its maximum share ratio of %2 and has been stopped."
         "<br>Uploaded %3 at an average speed of %4.",
         tc->getDisplayName(),
@@ -222,9 +222,9 @@ void TrayIcon::maxSeedTimeReached(bt::TorrentInterface *tc)
     }
 
     const TorrentStats &s = tc->getStats();
-    double speed_up = (double)s.bytes_uploaded;
+    const double speed_up = (double)s.bytes_uploaded;
 
-    QString msg = i18n(
+    const QString msg = i18n(
         "<b>%1</b> has reached its maximum seed time of %2 hours and has been stopped."
         "<br>Uploaded %3 at an average speed of %4.",
         tc->getDisplayName(),
@@ -241,7 +241,7 @@ void TrayIcon::torrentStoppedByError(bt::TorrentInterface *tc, QString msg)
         return;
     }
 
-    QString err_msg = i18n("<b>%1</b> has been stopped with the following error: <br>%2", tc->getDisplayName(), msg);
+    const QString err_msg = i18n("<b>%1</b> has been stopped with the following error: <br>%2", tc->getDisplayName(), msg);
 
     KNotification::event(QStringLiteral("TorrentStoppedByError"), err_msg, QPixmap());
 }
@@ -252,7 +252,7 @@ void TrayIcon::corruptedData(bt::TorrentInterface *tc)
         return;
     }
 
-    QString err_msg = i18n(
+    const QString err_msg = i18n(
         "Corrupted data has been found in the torrent <b>%1</b>"
         "<br>It would be a good idea to do a data integrity check on the torrent.",
         tc->getDisplayName());
@@ -354,8 +354,8 @@ SetMaxRate::~SetMaxRate()
 
 void SetMaxRate::makeMenu()
 {
-    int rate = (type == UPLOAD) ? net::SocketMonitor::getUploadCap() / 1024 : net::SocketMonitor::getDownloadCap() / 1024;
-    int maxBandwidth = (rate > 0) ? rate : (type == UPLOAD) ? 0 : 20;
+    const int rate = (type == UPLOAD) ? net::SocketMonitor::getUploadCap() / 1024 : net::SocketMonitor::getDownloadCap() / 1024;
+    const int maxBandwidth = (rate > 0) ? rate : (type == UPLOAD) ? 0 : 20;
     int delta = 0;
     int maxBandwidthRounded;
 
@@ -393,7 +393,7 @@ void SetMaxRate::makeMenu()
     }
 
     std::sort(values.begin(), values.end());
-    for (int v : std::as_const(values)) {
+    for (const int v : std::as_const(values)) {
         if (v >= 1) {
             QAction *act = addAction(QString::number(v));
             act->setCheckable(true);

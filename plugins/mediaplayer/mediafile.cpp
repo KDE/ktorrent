@@ -159,7 +159,7 @@ bool MediaFile::isVideo() const
     if (tc->getStats().multi_file_torrent) {
         return tc->getTorrentFile(idx).isVideo();
     } else {
-        QMimeDatabase db;
+        const QMimeDatabase db;
         return db.mimeTypeForFile(path()).name().startsWith(QStringLiteral("video"));
     }
 }
@@ -212,7 +212,7 @@ MediaFileRef::MediaSource MediaFileRef::createMediaSource()
     MediaSource ms;
     ms.path = QUrl::fromLocalFile(file_path);
 
-    MediaFile::Ptr mf = mediaFile();
+    const MediaFile::Ptr mf = mediaFile();
     if (mf && !mf->fullyAvailable()) {
         ms.io_device = mf->stream();
     }
@@ -222,7 +222,7 @@ MediaFileRef::MediaSource MediaFileRef::createMediaSource()
 
 QString MediaFileRef::name() const
 {
-    int idx = file_path.lastIndexOf(bt::DirSeparator());
+    const int idx = file_path.lastIndexOf(bt::DirSeparator());
     if (idx != -1) {
         return file_path.mid(idx + 1);
     } else {

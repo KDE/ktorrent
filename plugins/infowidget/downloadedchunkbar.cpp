@@ -37,7 +37,7 @@ const bt::BitSet &DownloadedChunkBar::getBitSet() const
 void DownloadedChunkBar::setTC(bt::TorrentInterface *tc)
 {
     curr_tc = tc;
-    QSize s = contentsRect().size();
+    const QSize s = contentsRect().size();
     // Out() << "Pixmap : " << s.width() << " " << s.height() << endl;
     pixmap = QPixmap(s);
     pixmap.fill(palette().color(QPalette::Active, QPalette::Base));
@@ -49,7 +49,7 @@ void DownloadedChunkBar::setTC(bt::TorrentInterface *tc)
 void DownloadedChunkBar::updateBar(bool force)
 {
     const BitSet &bs = getBitSet();
-    QSize s = contentsRect().size();
+    const QSize s = contentsRect().size();
     bool changed = !(curr == bs);
 
     if (curr_tc) {
@@ -73,10 +73,10 @@ void DownloadedChunkBar::drawBarContents(QPainter *p)
         return;
     }
 
-    Uint32 w = contentsRect().width();
+    const Uint32 w = contentsRect().width();
     const BitSet &bs = getBitSet();
     curr = bs;
-    QColor highlight_color = palette().color(QPalette::Active, QPalette::Highlight);
+    const QColor highlight_color = palette().color(QPalette::Active, QPalette::Highlight);
     if (bs.allOn()) {
         drawAllOn(p, highlight_color, contentsRect());
     } else if (curr.getNumBits() > w) {
@@ -87,7 +87,7 @@ void DownloadedChunkBar::drawBarContents(QPainter *p)
 
     const TorrentStats &s = curr_tc->getStats();
     if (s.num_chunks_excluded > 0) {
-        QColor c = palette().color(QPalette::Active, QPalette::Mid);
+        const QColor c = palette().color(QPalette::Active, QPalette::Mid);
         if (curr_ebs.allOn()) {
             drawAllOn(p, c, contentsRect());
         } else if (s.total_chunks > w) {

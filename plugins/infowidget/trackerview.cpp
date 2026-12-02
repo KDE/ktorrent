@@ -54,17 +54,17 @@ TrackerView::TrackerView(QWidget *parent)
     m_change_tracker->setIcon(QIcon::fromTheme(QLatin1String("kt-change-tracker")));
 
     m_ContextMenu = new QMenu(this);
-    QAction *copy_URL = m_ContextMenu->addAction(i18n("Copy Tracker URL"));
+    const QAction *copy_URL = m_ContextMenu->addAction(i18n("Copy Tracker URL"));
     connect(copy_URL, &QAction::triggered, this, [this]() {
-        bt::TrackerInterface *trk = selectedTracker();
+        const bt::TrackerInterface *trk = selectedTracker();
         if (trk) {
             QApplication::clipboard()->setText(trk->trackerURL().toDisplayString());
         }
     });
 
-    QAction *copy_status = m_ContextMenu->addAction(i18n("Copy Tracker status"));
+    const QAction *copy_status = m_ContextMenu->addAction(i18n("Copy Tracker status"));
     connect(copy_status, &QAction::triggered, this, [this]() {
-        bt::TrackerInterface *trk = selectedTracker();
+        const bt::TrackerInterface *trk = selectedTracker();
         if (trk) {
             QApplication::clipboard()->setText(trk->trackerStatusString());
         }
@@ -72,7 +72,7 @@ TrackerView::TrackerView(QWidget *parent)
 
     m_tracker_list->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(m_tracker_list, &QTreeView::customContextMenuRequested, this, [this](const QPoint &point) {
-        QModelIndex index = m_tracker_list->indexAt(point);
+        const QModelIndex index = m_tracker_list->indexAt(point);
         if (index.isValid()) {
             m_ContextMenu->exec(m_tracker_list->viewport()->mapToGlobal(point));
         }
@@ -106,7 +106,7 @@ void TrackerView::addClicked()
             continue;
         }
 
-        QUrl url(t.trimmed());
+        const QUrl url(t.trimmed());
         if (!url.isValid() || (url.scheme() != QLatin1String("udp") && url.scheme() != QLatin1String("http") && url.scheme() != QLatin1String("https"))) {
             invalid.append(t);
         } else {
@@ -145,7 +145,7 @@ void TrackerView::addClicked()
 
 void TrackerView::removeClicked()
 {
-    QModelIndex current = proxy_model->mapToSource(m_tracker_list->selectionModel()->currentIndex());
+    const QModelIndex current = proxy_model->mapToSource(m_tracker_list->selectionModel()->currentIndex());
     if (!current.isValid()) {
         return;
     }
@@ -155,7 +155,7 @@ void TrackerView::removeClicked()
 
 bt::TrackerInterface *TrackerView::selectedTracker() const
 {
-    QModelIndex current = m_tracker_list->selectionModel()->currentIndex();
+    const QModelIndex current = m_tracker_list->selectionModel()->currentIndex();
     if (!current.isValid() || tc.isNull()) {
         return nullptr;
     }
@@ -255,7 +255,7 @@ void TrackerView::currentChanged(const QModelIndex &current, const QModelIndex &
     const TorrentStats &s = tc.data()->getStats();
 
     bt::TrackerInterface *trk = model->tracker(proxy_model->mapToSource(current));
-    bool enabled = trk ? trk->isEnabled() : false;
+    const bool enabled = trk ? trk->isEnabled() : false;
     m_change_tracker->setEnabled(s.running && model->rowCount(QModelIndex()) > 1 && enabled && s.priv_torrent);
     m_remove_tracker->setEnabled(trk && tc.data()->getTrackersList()->canRemoveTracker(trk));
 }
@@ -263,15 +263,15 @@ void TrackerView::currentChanged(const QModelIndex &current, const QModelIndex &
 void TrackerView::saveState(KSharedConfigPtr cfg)
 {
     KConfigGroup g = cfg->group(QStringLiteral("TrackerView"));
-    QByteArray s = m_tracker_list->header()->saveState();
+    const QByteArray s = m_tracker_list->header()->saveState();
     g.writeEntry("state", s.toBase64());
     g.writeEntry("tracker_hints", tracker_hints);
 }
 
 void TrackerView::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("TrackerView"));
-    QByteArray s = g.readEntry("state", QByteArray());
+    const KConfigGroup g = cfg->group(QStringLiteral("TrackerView"));
+    const QByteArray s = g.readEntry("state", QByteArray());
     if (!s.isEmpty()) {
         QHeaderView *v = m_tracker_list->header();
         v->restoreState(QByteArray::fromBase64(s));

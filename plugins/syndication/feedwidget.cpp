@@ -98,7 +98,7 @@ void FeedWidget::loadState(KConfigGroup &g)
     m_splitter->restoreState(g.readEntry("feed_widget_splitter", QByteArray()));
 
     QHeaderView *hv = m_item_list->header();
-    QByteArray state = g.readEntry("feed_widget_list_header", QByteArray());
+    const QByteArray state = g.readEntry("feed_widget_list_header", QByteArray());
     if (!state.isEmpty()) {
         hv->restoreState(state);
     } else {
@@ -109,7 +109,7 @@ void FeedWidget::loadState(KConfigGroup &g)
 void FeedWidget::saveState(KConfigGroup &g)
 {
     g.writeEntry("feed_widget_splitter", m_splitter->saveState());
-    QHeaderView *hv = m_item_list->header();
+    const QHeaderView *hv = m_item_list->header();
     g.writeEntry("feed_widget_list_header", hv->saveState());
 }
 
@@ -148,7 +148,7 @@ void FeedWidget::downloadClicked()
 
     const QModelIndexList sel = m_item_list->selectionModel()->selectedRows();
     for (const QModelIndex &idx : sel) {
-        Syndication::ItemPtr ptr = model->itemForIndex(idx);
+        const Syndication::ItemPtr ptr = model->itemForIndex(idx);
         if (ptr) {
             feed->downloadItem(ptr, QString(), QString(), QString(), false);
         }
@@ -189,8 +189,9 @@ void FeedWidget::cookiesClicked()
     }
 
     bool ok = false;
-    QString cookie = feed->authenticationCookie();
-    QString nc = QInputDialog::getText(nullptr, i18n("Authentication Cookie"), i18n("Enter the new authentication cookie"), QLineEdit::Normal, cookie, &ok);
+    const QString cookie = feed->authenticationCookie();
+    const QString nc =
+        QInputDialog::getText(nullptr, i18n("Authentication Cookie"), i18n("Enter the new authentication cookie"), QLineEdit::Normal, cookie, &ok);
     if (ok) {
         feed->setAuthenticationCookie(nc);
         feed->save();
@@ -203,7 +204,7 @@ void FeedWidget::selectionChanged(const QItemSelection &sel, const QItemSelectio
     m_download->setEnabled(sel.count() > 0);
     m_item_view->setEnabled(sel.count() > 0);
     if (sel.count() > 0 && feed) {
-        Syndication::ItemPtr item = model->itemForIndex(m_item_list->selectionModel()->selectedRows().front());
+        const Syndication::ItemPtr item = model->itemForIndex(m_item_list->selectionModel()->selectedRows().front());
         if (item) {
             m_item_view->setHtml(item_template.subs(item->title())
                                      .subs(QLocale().toString(QDateTime::fromSecsSinceEpoch(item->datePublished()), QLocale::ShortFormat))

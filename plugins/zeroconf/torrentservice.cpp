@@ -56,11 +56,11 @@ void TorrentService::stop(bt::WaitJob *wjob)
 
 void TorrentService::start()
 {
-    bt::Uint16 port = bt::ServerInterface::getPort();
-    QString name = QStringLiteral("%1__%2%3")
-                       .arg(tc->getOwnPeerID().toString())
-                       .arg(QRandomGenerator::global()->bounded(26) + 65)
-                       .arg(QRandomGenerator::global()->bounded(26) + 65);
+    const bt::Uint16 port = bt::ServerInterface::getPort();
+    const QString name = QStringLiteral("%1__%2%3")
+                             .arg(tc->getOwnPeerID().toString())
+                             .arg(QRandomGenerator::global()->bounded(26) + 65)
+                             .arg(QRandomGenerator::global()->bounded(26) + 65);
     QStringList subtypes;
     subtypes << QLatin1Char('_') + tc->getInfoHash().toString() + QStringLiteral("._sub._bittorrent._tcp");
 
@@ -87,8 +87,8 @@ void TorrentService::onServiceAdded(KDNSSD::RemoteService::Ptr ptr)
 {
     // let us not connect to ourselves
     if (!ptr->serviceName().startsWith(tc->getOwnPeerID().toString())) {
-        QString host = ptr->hostName();
-        bt::Uint16 port = ptr->port();
+        const QString host = ptr->hostName();
+        const bt::Uint16 port = ptr->port();
         Out(SYS_ZCO | LOG_NOTICE) << "ZC: found local peer " << host << ":" << port << endl;
         // resolve host name before adding it
         // clang-format off

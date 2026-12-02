@@ -134,7 +134,7 @@ bool GUI::event(QEvent *e)
 
 QSize GUI::sizeHint() const
 {
-    QSize desktop_size = QGuiApplication::primaryScreen()->availableSize();
+    const QSize desktop_size = QGuiApplication::primaryScreen()->availableSize();
     return KParts::MainWindow::sizeHint().expandedTo(desktop_size);
 }
 
@@ -276,7 +276,7 @@ void GUI::openTorrent(bool silently)
     }
 
     if (urls.count() == 1 && !silently) {
-        QUrl url = urls.front();
+        const QUrl url = urls.front();
         if (url.isValid()) {
             load(url);
         }
@@ -308,13 +308,13 @@ void GUI::paste()
         return;
     }
 
-    QClipboard *cb = QApplication::clipboard();
-    QString text = cb->text(QClipboard::Clipboard);
+    const QClipboard *cb = QApplication::clipboard();
+    const QString text = cb->text(QClipboard::Clipboard);
     if (text.length() == 0) {
         return;
     }
 
-    QUrl url = QFile::exists(text) ? QUrl::fromLocalFile(text) : QUrl(text);
+    const QUrl url = QFile::exists(text) ? QUrl::fromLocalFile(text) : QUrl(text);
 
     if (url.isValid()) {
         load(url);
@@ -421,14 +421,15 @@ void GUI::setupActions()
 void GUI::update()
 {
     try {
-        CurrentStats stats = core->getStats();
+        const CurrentStats stats = core->getStats();
         status_bar->updateSpeed(stats.upload_speed, stats.download_speed);
         status_bar->updateTransfer(stats.bytes_uploaded, stats.bytes_downloaded);
         status_bar->updateDHTStatus(Globals::instance().getDHT().isRunning(), Globals::instance().getDHT().getStats());
 
         // All speed to Window status bar
         if (Settings::showTotalSpeedInTitle()) {
-            QString down_up_speed = i18n("D: %1 | U: %2", BytesPerSecToString((double)stats.download_speed), BytesPerSecToString((double)stats.upload_speed));
+            const QString down_up_speed =
+                i18n("D: %1 | U: %2", BytesPerSecToString((double)stats.download_speed), BytesPerSecToString((double)stats.upload_speed));
             setCaption(down_up_speed);
         } else {
             setCaption(core->getGroupManager()->allGroup()->groupName());
@@ -460,16 +461,16 @@ void GUI::loadState(KSharedConfigPtr cfg)
     central->loadState(cfg);
     torrent_activity->loadState(cfg);
 
-    KConfigGroup g = cfg->group(QStringLiteral("MainWindow"));
-    bool statusbar_hidden = g.readEntry("statusbar_hidden", false);
+    const KConfigGroup g = cfg->group(QStringLiteral("MainWindow"));
+    const bool statusbar_hidden = g.readEntry("statusbar_hidden", false);
     status_bar->setHidden(statusbar_hidden);
     show_status_bar_action->setChecked(!statusbar_hidden);
 
-    bool menubar_hidden = g.readEntry("menubar_hidden", false);
+    const bool menubar_hidden = g.readEntry("menubar_hidden", false);
     menuBar()->setHidden(menubar_hidden);
     show_menu_bar_action->setChecked(!menubar_hidden);
 
-    bool minimize_to_system_tray = Settings::alwaysMinimizeToSystemTray();
+    const bool minimize_to_system_tray = Settings::alwaysMinimizeToSystemTray();
 
     if (Settings::showSystemTrayIcon() && minimize_to_system_tray) {
         Out(SYS_GEN | LOG_DEBUG) << "Starting minimized" << endl;

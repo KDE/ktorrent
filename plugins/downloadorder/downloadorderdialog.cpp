@@ -30,7 +30,7 @@ DownloadOrderDialog::DownloadOrderDialog(DownloadOrderPlugin *plugin, bt::Torren
     setWindowTitle(i18n("File Download Order"));
     m_top_label->setText(i18n("File download order for <b>%1</b>:", tor->getDisplayName()));
 
-    DownloadOrderManager *dom = plugin->manager(tor);
+    const DownloadOrderManager *dom = plugin->manager(tor);
     const bool custom_order_enabled = dom != nullptr;
     m_custom_order_enabled->setChecked(custom_order_enabled);
     m_order->setEnabled(custom_order_enabled);
@@ -61,7 +61,7 @@ DownloadOrderDialog::DownloadOrderDialog(DownloadOrderPlugin *plugin, bt::Torren
     }
     m_order->setModel(model);
 
-    QSize s = KSharedConfig::openConfig()->group(QStringLiteral("DownloadOrderDialog")).readEntry("size", size());
+    const QSize s = KSharedConfig::openConfig()->group(QStringLiteral("DownloadOrderDialog")).readEntry("size", size());
     resize(s);
 
     connect(m_order->selectionModel(), &QItemSelectionModel::selectionChanged, this, &DownloadOrderDialog::updateMoveActions);
@@ -105,7 +105,7 @@ void DownloadOrderDialog::commitDownloadOrder()
 
 void DownloadOrderDialog::moveUp()
 {
-    QModelIndexList idx = m_order->selectionModel()->selectedRows();
+    const QModelIndexList idx = m_order->selectionModel()->selectedRows();
     // Index list is not in order if the user selected from bottom up
     const auto top_index = *std::min_element(idx.cbegin(), idx.cend(), [](const auto &lhs, const auto &rhs) -> bool {
         return lhs.row() < rhs.row();
@@ -116,7 +116,7 @@ void DownloadOrderDialog::moveUp()
 
 void DownloadOrderDialog::moveTop()
 {
-    QModelIndexList idx = m_order->selectionModel()->selectedRows();
+    const QModelIndexList idx = m_order->selectionModel()->selectedRows();
     // Index list is not in order if the user selected from bottom up
     const auto top_index = *std::min_element(idx.cbegin(), idx.cend(), [](const auto &lhs, const auto &rhs) -> bool {
         return lhs.row() < rhs.row();
@@ -127,7 +127,7 @@ void DownloadOrderDialog::moveTop()
 
 void DownloadOrderDialog::moveDown()
 {
-    QModelIndexList idx = m_order->selectionModel()->selectedRows();
+    const QModelIndexList idx = m_order->selectionModel()->selectedRows();
     // Index list is not in order if the user selected from bottom up
     const auto top_index = *std::min_element(idx.cbegin(), idx.cend(), [](const auto &lhs, const auto &rhs) -> bool {
         return lhs.row() < rhs.row();
@@ -138,7 +138,7 @@ void DownloadOrderDialog::moveDown()
 
 void DownloadOrderDialog::moveBottom()
 {
-    QModelIndexList idx = m_order->selectionModel()->selectedRows();
+    const QModelIndexList idx = m_order->selectionModel()->selectedRows();
     // Index list is not in order if the user selected from bottom up
     const auto top_index = *std::min_element(idx.cbegin(), idx.cend(), [](const auto &lhs, const auto &rhs) -> bool {
         return lhs.row() < rhs.row();
@@ -176,7 +176,7 @@ void DownloadOrderDialog::search(const QString &text)
     if (text.isEmpty()) {
         model->clearHighLights();
     } else {
-        QModelIndex idx = model->find(text);
+        const QModelIndex idx = model->find(text);
         if (idx.isValid()) {
             m_order->scrollTo(idx);
         }

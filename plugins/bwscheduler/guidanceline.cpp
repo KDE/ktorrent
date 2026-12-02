@@ -26,8 +26,8 @@ GuidanceLine::GuidanceLine(qreal x, qreal y, qreal text_offset)
     text = new QGraphicsTextItem(ZERO, this);
     text->setPos(text_offset, y);
 
-    QFontMetricsF fm(text->font());
-    qreal xe = text_offset + fm.horizontalAdvance(ZERO);
+    const QFontMetricsF fm(text->font());
+    const qreal xe = text_offset + fm.horizontalAdvance(ZERO);
     setLine(x, y, xe, y);
 }
 
@@ -41,8 +41,8 @@ void GuidanceLine::update(qreal nx, qreal ny, const QString &txt)
     y = ny;
     text->setPlainText(txt);
     text->setPos(text_offset, y);
-    QFontMetricsF fm(text->font());
-    qreal xe = text_offset + fm.horizontalAdvance(txt);
+    const QFontMetricsF fm(text->font());
+    const qreal xe = text_offset + fm.horizontalAdvance(txt);
     setLine(x, y, xe, y);
 }
 

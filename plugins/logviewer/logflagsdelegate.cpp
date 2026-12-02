@@ -35,7 +35,7 @@ QWidget *LogFlagsDelegate::createEditor(QWidget *parent, const QStyleOptionViewI
 
 void LogFlagsDelegate::setEditorData(QWidget *editor, const QModelIndex &index) const
 {
-    bt::Uint32 value = index.model()->data(index, Qt::EditRole).toUInt();
+    const bt::Uint32 value = index.model()->data(index, Qt::EditRole).toUInt();
     QComboBox *cb = static_cast<QComboBox *>(editor);
     switch (value) {
     case LOG_DEBUG:
@@ -58,7 +58,7 @@ void LogFlagsDelegate::setEditorData(QWidget *editor, const QModelIndex &index) 
 
 void LogFlagsDelegate::setModelData(QWidget *editor, QAbstractItemModel *model, const QModelIndex &index) const
 {
-    QComboBox *cb = static_cast<QComboBox *>(editor);
+    const QComboBox *cb = static_cast<QComboBox *>(editor);
     switch (cb->currentIndex()) {
     case 0:
         model->setData(index, LOG_ALL, Qt::EditRole);
@@ -83,7 +83,7 @@ QSize LogFlagsDelegate::sizeHint(const QStyleOptionViewItem &option, const QMode
     Q_UNUSED(option);
     Q_UNUSED(index);
 
-    QComboBox tmp;
+    const QComboBox tmp;
     return QSize(100, tmp.sizeHint().height());
 }
 }

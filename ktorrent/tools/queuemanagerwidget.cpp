@@ -138,9 +138,9 @@ void QueueManagerWidget::moveUpClicked()
     model->moveUp(rows.front(), rows.count());
 
     QItemSelection nsel;
-    int cols = model->columnCount(QModelIndex());
-    QModelIndex top_left = model->index(rows.front() - 1, 0);
-    QModelIndex bottom_right = model->index(rows.back() - 1, cols - 1);
+    const int cols = model->columnCount(QModelIndex());
+    const QModelIndex top_left = model->index(rows.front() - 1, 0);
+    const QModelIndex bottom_right = model->index(rows.back() - 1, cols - 1);
     nsel.select(top_left, bottom_right);
     view->selectionModel()->select(nsel, QItemSelectionModel::Select);
     if (!indexVisible(top_left)) {
@@ -158,7 +158,7 @@ void QueueManagerWidget::moveDownClicked()
         rows.append(idx.row());
     }
 
-    int rowcount = model->rowCount(QModelIndex());
+    const int rowcount = model->rowCount(QModelIndex());
     if (rows.isEmpty() || rows.back() == rowcount - 1) {
         return;
     }
@@ -166,9 +166,9 @@ void QueueManagerWidget::moveDownClicked()
     model->moveDown(rows.front(), rows.count());
 
     QItemSelection nsel;
-    int cols = model->columnCount(QModelIndex());
-    QModelIndex top_left = model->index(rows.front() + 1, 0);
-    QModelIndex bottom_right = model->index(rows.back() + 1, cols - 1);
+    const int cols = model->columnCount(QModelIndex());
+    const QModelIndex top_left = model->index(rows.front() + 1, 0);
+    const QModelIndex bottom_right = model->index(rows.back() + 1, cols - 1);
     nsel.select(top_left, bottom_right);
     view->selectionModel()->select(nsel, QItemSelectionModel::Select);
     if (!indexVisible(top_left)) {
@@ -193,7 +193,7 @@ void QueueManagerWidget::moveTopClicked()
     model->moveTop(rows.front(), rows.count());
 
     QItemSelection nsel;
-    int cols = model->columnCount(QModelIndex());
+    const int cols = model->columnCount(QModelIndex());
     nsel.select(model->index(0, 0), model->index(rows.count() - 1, cols - 1));
     view->selectionModel()->select(nsel, QItemSelectionModel::Select);
     view->scrollToTop();
@@ -209,7 +209,7 @@ void QueueManagerWidget::moveBottomClicked()
         rows.append(idx.row());
     }
 
-    int rowcount = model->rowCount(QModelIndex());
+    const int rowcount = model->rowCount(QModelIndex());
     if (rows.isEmpty() || rows.back() == rowcount - 1) {
         return;
     }
@@ -217,7 +217,7 @@ void QueueManagerWidget::moveBottomClicked()
     model->moveBottom(rows.front(), rows.count());
 
     QItemSelection nsel;
-    int cols = model->columnCount(QModelIndex());
+    const int cols = model->columnCount(QModelIndex());
     nsel.select(model->index(rowcount - rows.count(), 0), model->index(rowcount - 1, cols - 1));
     view->selectionModel()->select(nsel, QItemSelectionModel::Select);
     view->scrollToBottom();
@@ -228,7 +228,7 @@ void QueueManagerWidget::moveBottomClicked()
 void QueueManagerWidget::saveState(KSharedConfigPtr cfg)
 {
     KConfigGroup g = cfg->group(QStringLiteral("QueueManagerWidget"));
-    QByteArray s = view->header()->saveState();
+    const QByteArray s = view->header()->saveState();
     g.writeEntry("view_state", s.toBase64());
     g.writeEntry("search_text", search->text());
     g.writeEntry("search_bar_visible", show_search->isChecked());
@@ -239,13 +239,13 @@ void QueueManagerWidget::saveState(KSharedConfigPtr cfg)
 
 void QueueManagerWidget::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("QueueManagerWidget"));
-    QByteArray s = QByteArray::fromBase64(g.readEntry("view_state", QByteArray()));
+    const KConfigGroup g = cfg->group(QStringLiteral("QueueManagerWidget"));
+    const QByteArray s = QByteArray::fromBase64(g.readEntry("view_state", QByteArray()));
     if (!s.isEmpty()) {
         view->header()->restoreState(s);
     }
 
-    QString st = g.readEntry("search_text", QString());
+    const QString st = g.readEntry("search_text", QString());
     if (!st.isEmpty()) {
         search->setText(st);
     }
@@ -263,7 +263,7 @@ void QueueManagerWidget::update()
 
 void QueueManagerWidget::searchTextChanged(const QString &t)
 {
-    QModelIndex idx = model->find(t);
+    const QModelIndex idx = model->find(t);
     if (idx.isValid()) {
         view->scrollTo(idx, QAbstractItemView::PositionAtCenter);
     }
@@ -291,7 +291,7 @@ void QueueManagerWidget::showNotQueued(bool on)
 
 bool QueueManagerWidget::indexVisible(const QModelIndex &idx)
 {
-    QRect r = view->visualRect(idx);
+    const QRect r = view->visualRect(idx);
     return view->viewport()->rect().contains(r);
 }
 
@@ -314,7 +314,7 @@ void QueueManagerWidget::updateButtons()
         move_top->setEnabled(idx.front().row() != 0);
         move_up->setEnabled(idx.front().row() != 0);
 
-        int rows = model->rowCount(QModelIndex());
+        const int rows = model->rowCount(QModelIndex());
         move_down->setEnabled(idx.back().row() != rows - 1);
         move_bottom->setEnabled(idx.back().row() != rows - 1);
     }

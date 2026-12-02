@@ -47,9 +47,9 @@ void ScanForLostFilesThread::run()
                     NodeOperations::makePath(torrent_files, tor->getTorrentFile(i).getPathOnDisk(), false);
                 }
                 if (tor->getNumFiles()) {
-                    QString folderpath = tor->getTorrentFile(0).getPathOnDisk();
-                    int idx = folderpath.lastIndexOf(tor->getTorrentFile(0).getUserModifiedPath());
-                    QString out_folder = folderpath.left(idx - 1);
+                    const QString folderpath = tor->getTorrentFile(0).getPathOnDisk();
+                    const int idx = folderpath.lastIndexOf(tor->getTorrentFile(0).getUserModifiedPath());
+                    const QString out_folder = folderpath.left(idx - 1);
                     NodeOperations::makePath(torrent_folders, out_folder, true);
                 }
             } else {
@@ -62,7 +62,7 @@ void ScanForLostFilesThread::run()
 
     FNode *existing_files = new FNode();
     FNode *folder_node = NodeOperations::makePath(existing_files, m_root_folder, true);
-    QDir dir(m_root_folder);
+    const QDir dir(m_root_folder);
 
     if (!isInterruptionRequested()) {
         NodeOperations::fillFromDir(folder_node, dir);

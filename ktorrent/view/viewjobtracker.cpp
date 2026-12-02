@@ -23,7 +23,7 @@ ViewJobTracker::~ViewJobTracker()
 
 void ViewJobTracker::jobUnregistered(bt::Job *j)
 {
-    ActiveJobs::iterator i = widgets.find(j);
+    const ActiveJobs::iterator i = widgets.find(j);
     if (i == widgets.end()) {
         return;
     }

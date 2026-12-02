@@ -42,7 +42,7 @@ void FeedWidgetModel::setCurrentFeed(Feed *f)
 
     feed = f;
     if (feed) {
-        Syndication::FeedPtr ptr = feed->feedData();
+        const Syndication::FeedPtr ptr = feed->feedData();
         if (ptr) {
             items = ptr->items();
         }
@@ -98,7 +98,7 @@ QVariant FeedWidgetModel::data(const QModelIndex &index, int role) const
     }
 
     const Column column{index.column()};
-    Syndication::ItemPtr item = items.at(index.row());
+    const Syndication::ItemPtr item = items.at(index.row());
     if (role == Qt::DisplayRole) {
         switch (column) {
         case Column::TITLE:
@@ -154,11 +154,11 @@ QString TorrentUrlFromItem(Syndication::ItemPtr item)
     }
 
     // Search for magnets on item's link as some RSS feeds only use this item to post the magnet link.
-    QString link = item->link();
+    const QString link = item->link();
     if (!link.isEmpty()) {
         // Note that syndication library prepends the channel link to the item link by default, so
         // we need to extract the magnet from the string.
-        int magnetStartIndex = link.indexOf(QStringLiteral("magnet:"));
+        const int magnetStartIndex = link.indexOf(QStringLiteral("magnet:"));
         if (magnetStartIndex >= 0) {
             return link.right(link.size() - magnetStartIndex);
         }
@@ -169,7 +169,7 @@ QString TorrentUrlFromItem(Syndication::ItemPtr item)
     while (itr != props.end()) {
         const QDomElement &elem = itr.value();
         if (elem.nodeName() == QStringLiteral("torrent")) {
-            QDomElement uri = elem.firstChildElement(QStringLiteral("magnetURI"));
+            const QDomElement uri = elem.firstChildElement(QStringLiteral("magnetURI"));
             if (!uri.isNull()) {
                 return uri.text();
             }
@@ -188,7 +188,7 @@ void FeedWidgetModel::updated()
 
     beginResetModel();
     items.clear();
-    Syndication::FeedPtr ptr = feed->feedData();
+    const Syndication::FeedPtr ptr = feed->feedData();
     if (ptr) {
         items = ptr->items();
     }

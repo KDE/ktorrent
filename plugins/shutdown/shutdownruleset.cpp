@@ -166,7 +166,7 @@ void ShutdownRuleSet::load(const QString &file)
         return;
     }
 
-    QByteArray data = fptr.readAll();
+    const QByteArray data = fptr.readAll();
     BDecoder dec(data, false);
     try {
         clear();
@@ -218,7 +218,7 @@ void ShutdownRuleSet::load(const QString &file)
 
 bt::TorrentInterface *ShutdownRuleSet::torrentForHash(const QByteArray &hash)
 {
-    bt::SHA1Hash ih((const bt::Uint8 *)hash.data());
+    const bt::SHA1Hash ih((const bt::Uint8 *)hash.data());
     QueueManager *qman = core->getQueueManager();
     for (QueueManager::iterator i = qman->begin(); i != qman->end(); i++) {
         bt::TorrentInterface *t = *i;
@@ -245,7 +245,7 @@ QString ShutdownRuleSet::toolTip() const
         return i18n("Automatic shutdown not active");
     } else {
         QString msg;
-        Action action = currentAction();
+        const Action action = currentAction();
         switch (action) {
         case QUIT_APP:
             msg = i18n("Quit KTorrent");
@@ -298,7 +298,7 @@ bool ShutdownRule::downloadingFinished(bt::TorrentInterface *tor, QueueManager *
     } else {
         // target is all torrents, so check if all torrents have completed downloading
         for (QueueManager::iterator i = qman->begin(); i != qman->end(); i++) {
-            bt::TorrentInterface *t = *i;
+            const bt::TorrentInterface *t = *i;
             const bt::TorrentStats &stats = t->getStats();
             if (t != tor && !stats.completed && stats.running) {
                 return false;
@@ -326,7 +326,7 @@ bool ShutdownRule::seedingFinished(bt::TorrentInterface *tor, QueueManager *qman
     } else {
         // target is all torrents, so check if all torrents have completed seeding
         for (QueueManager::iterator i = qman->begin(); i != qman->end(); i++) {
-            bt::TorrentInterface *t = *i;
+            const bt::TorrentInterface *t = *i;
             if (t == tor) {
                 continue;
             }

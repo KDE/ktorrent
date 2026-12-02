@@ -133,8 +133,8 @@ int FileSelectDlg::execute(bt::TorrentInterface *tc, bool *start, bool *skip_che
 
     updateSizeLabels();
 
-    bool multi_file_torrent = tc->getStats().multi_file_torrent;
-    bool collapse_expand_enable = show_file_tree && multi_file_torrent;
+    const bool multi_file_torrent = tc->getStats().multi_file_torrent;
+    const bool collapse_expand_enable = show_file_tree && multi_file_torrent;
     m_collapse_all->setEnabled(collapse_expand_enable);
     m_expand_all->setEnabled(collapse_expand_enable);
 
@@ -184,8 +184,8 @@ void FileSelectDlg::accept()
         QStringList cf;
         if (tc->getStats().multi_file_torrent) {
             for (Uint32 i = 0; i < tc->getNumFiles(); i++) {
-                bt::TorrentFileInterface &file = tc->getTorrentFile(i);
-                QString path = cn + tld + bt::DirSeparator() + file.getUserModifiedPath();
+                const bt::TorrentFileInterface &file = tc->getTorrentFile(i);
+                const QString path = cn + tld + bt::DirSeparator() + file.getUserModifiedPath();
                 if (bt::Exists(path)) {
                     completed_files_found = true;
                     cf.append(file.getUserModifiedPath());
@@ -194,7 +194,7 @@ void FileSelectDlg::accept()
                 }
             }
         } else {
-            QString path = cn + tld;
+            const QString path = cn + tld;
             completed_files_found = bt::Exists(path);
         }
 
@@ -215,12 +215,12 @@ void FileSelectDlg::accept()
             }
 
             // better ask the user if (s)he wants to delete the already existing data
-            int ret = KMessageBox::questionTwoActionsList(nullptr,
-                                                          msg,
-                                                          cf,
-                                                          QString(),
-                                                          KGuiItem(i18nc("@action:button", "Import"), QStringLiteral("document-import")),
-                                                          KStandardGuiItem::cancel());
+            const int ret = KMessageBox::questionTwoActionsList(nullptr,
+                                                                msg,
+                                                                cf,
+                                                                QString(),
+                                                                KGuiItem(i18nc("@action:button", "Import"), QStringLiteral("document-import")),
+                                                                KStandardGuiItem::cancel());
             if (ret == KMessageBox::PrimaryAction) {
                 dn = cn;
             }
@@ -269,7 +269,7 @@ void FileSelectDlg::accept()
         bt::TorrentFileInterface &file = tc->getTorrentFile(i);
 
         // check for preexisting files
-        QString path = dn + tld + bt::DirSeparator() + file.getUserModifiedPath();
+        const QString path = dn + tld + bt::DirSeparator() + file.getUserModifiedPath();
         if (bt::Exists(path)) {
             file.setPreExisting(true);
         }
@@ -282,14 +282,14 @@ void FileSelectDlg::accept()
     }
 
     if (pe_ex.count() > 0) {
-        QString msg = i18n("You have deselected the following existing files. You will lose all data in these files, are you sure you want to do this?");
+        const QString msg = i18n("You have deselected the following existing files. You will lose all data in these files, are you sure you want to do this?");
         // better ask the user if (s)he wants to delete the already existing data
-        int ret = KMessageBox::warningTwoActionsList(nullptr,
-                                                     msg,
-                                                     pe_ex,
-                                                     QString(),
-                                                     KGuiItem(i18nc("@action:button", "Delete the Files")),
-                                                     KGuiItem(i18nc("@action:button", "Keep the Files")));
+        const int ret = KMessageBox::warningTwoActionsList(nullptr,
+                                                           msg,
+                                                           pe_ex,
+                                                           QString(),
+                                                           KGuiItem(i18nc("@action:button", "Delete the Files")),
+                                                           KGuiItem(i18nc("@action:button", "Keep the Files")));
         if (ret == KMessageBox::SecondaryAction) {
             for (Uint32 i = 0; i < tc->getNumFiles(); i++) {
                 bt::TorrentFileInterface &file = tc->getTorrentFile(i);
@@ -314,7 +314,7 @@ void FileSelectDlg::accept()
 
     QStringList conflicting;
     if (qman->checkFileConflicts(tc, conflicting)) {
-        QString err = i18n(
+        const QString err = i18n(
             "Opening the torrent <b>%1</b>, "
             "would share one or more files with the following torrents. "
             "Torrents are not allowed to write to the same files. "
@@ -340,7 +340,7 @@ void FileSelectDlg::accept()
 
     // Now add torrent to selected group
     if (m_cmbGroups->currentIndex() > 0) {
-        QString groupName = m_cmbGroups->currentText();
+        const QString groupName = m_cmbGroups->currentText();
 
         Group *group = gman->find(groupName);
         if (group) {
@@ -461,7 +461,7 @@ void FileSelectDlg::groupActivated(int idx)
     }
 
     // find the selected group
-    Group *g = gman->find(m_cmbGroups->itemText(idx));
+    const Group *g = gman->find(m_cmbGroups->itemText(idx));
     if (!g) {
         return;
     }
@@ -531,7 +531,7 @@ void FileSelectDlg::updateExistingFiles()
             if (bt::Exists(path + file.getUserModifiedPath())) {
                 found++;
                 if (!file.doNotDownload()) { // Do not include excluded files in the already downloaded calculation
-                    bt::Uint64 size = bt::FileSize(path + file.getUserModifiedPath());
+                    const bt::Uint64 size = bt::FileSize(path + file.getUserModifiedPath());
                     if (size <= file.getSize()) {
                         already_downloaded += file.getSize() - size;
                     } else {
@@ -549,7 +549,7 @@ void FileSelectDlg::updateExistingFiles()
             m_existing_found->setText(i18n("Existing files: <b>%1</b> of <b>%2</b>", found, tc->getNumFiles()));
         }
     } else {
-        QString path = m_downloadLocation->url().path() + QLatin1Char('/') + tc->getDisplayName();
+        const QString path = m_downloadLocation->url().path() + QLatin1Char('/') + tc->getDisplayName();
         if (!bt::Exists(path)) {
             m_existing_found->setText(i18n("Existing file: <b>No</b>"));
         } else {
@@ -567,8 +567,8 @@ void FileSelectDlg::downloadLocationChanged(const QString &path)
 
 void FileSelectDlg::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("FileSelectDlg"));
-    QSize s = g.readEntry("size", sizeHint());
+    const KConfigGroup g = cfg->group(QStringLiteral("FileSelectDlg"));
+    const QSize s = g.readEntry("size", sizeHint());
     resize(s);
     show_file_tree = g.readEntry("show_file_tree", true);
     m_tree->setChecked(show_file_tree);
@@ -597,7 +597,7 @@ void FileSelectDlg::loadState(KSharedConfigPtr cfg)
         m_move_when_completed_history->setEnabled(false);
     }
 
-    QByteArray state = g.readEntry("file_view", QByteArray());
+    const QByteArray state = g.readEntry("file_view", QByteArray());
     if (state.size() > 0) {
         m_file_view->header()->restoreState(state);
     }
@@ -672,7 +672,7 @@ void FileSelectDlg::setShowFileTree(bool on)
     }
 
     show_file_tree = on;
-    QByteArray hs = m_file_view->header()->saveState();
+    const QByteArray hs = m_file_view->header()->saveState();
 
     filter_model->setSourceModel(nullptr);
     delete model;

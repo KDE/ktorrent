@@ -75,25 +75,25 @@ void MediaController::metaDataChanged()
 {
     QString extra_data;
     QByteArray encoded = QFile::encodeName(current_file.path());
-    TagLib::FileRef ref(encoded.data(), true, TagLib::AudioProperties::Fast);
+    const TagLib::FileRef ref(encoded.data(), true, TagLib::AudioProperties::Fast);
     if (ref.isNull()) {
         info_label->setText(i18n("Playing: <b>%1</b>", current_file.name()));
         return;
     }
 
-    TagLib::Tag *tag = ref.tag();
+    const TagLib::Tag *tag = ref.tag();
     if (!tag) {
         info_label->setText(i18n("Playing: <b>%1</b>", current_file.name()));
         return;
     }
 
-    QString artist = t2q(tag->artist());
-    QString title = t2q(tag->title());
-    QString album = t2q(tag->album());
+    const QString artist = t2q(tag->artist());
+    const QString title = t2q(tag->title());
+    const QString album = t2q(tag->album());
 
-    bool has_artist = !artist.isEmpty();
-    bool has_title = !title.isEmpty();
-    bool has_album = !album.isEmpty();
+    const bool has_artist = !artist.isEmpty();
+    const bool has_title = !title.isEmpty();
+    const bool has_album = !album.isEmpty();
 
     if (has_artist && has_title && has_album) {
         extra_data = i18n("<b>%2</b> - <b>%1</b> (Album: <b>%3</b>)", title, artist, album);

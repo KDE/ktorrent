@@ -26,10 +26,10 @@ AddTrackersDialog::AddTrackersDialog(QWidget *parent, const QStringList &tracker
     trackers->setButtons(KEditListWidget::Add | KEditListWidget::Remove);
 
     // If we find any urls on the clipboard, add them
-    QClipboard *clipboard = QApplication::clipboard();
+    const QClipboard *clipboard = QApplication::clipboard();
     const QStringList urlStrings = clipboard->text().split(QRegularExpression(QLatin1String("\\s")));
     for (const QString &s : urlStrings) {
-        QUrl url(s);
+        const QUrl url(s);
         if (url.isValid() && (url.scheme() == QLatin1String("http") || url.scheme() == QLatin1String("https") || url.scheme() == QLatin1String("udp"))) {
             trackers->insertItem(s);
         }

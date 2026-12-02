@@ -31,8 +31,8 @@ DBusTorrent::DBusTorrent(bt::TorrentInterface *ti, QObject *parent)
     , stream(nullptr)
 {
     QDBusConnection sb = QDBusConnection::sessionBus();
-    QString path = QLatin1String("/torrent/") + ti->getInfoHash().toString();
-    QFlags<QDBusConnection::RegisterOption> flags = QDBusConnection::ExportScriptableSlots | QDBusConnection::ExportScriptableSignals;
+    const QString path = QLatin1String("/torrent/") + ti->getInfoHash().toString();
+    const QFlags<QDBusConnection::RegisterOption> flags = QDBusConnection::ExportScriptableSlots | QDBusConnection::ExportScriptableSignals;
     sb.registerObject(path, this, flags);
 
     connect(ti, &bt::TorrentInterface::finished, this, &DBusTorrent::onFinished);
@@ -139,7 +139,7 @@ uint DBusTorrent::leechersTotal() const
 
 QString DBusTorrent::currentTracker() const
 {
-    bt::TrackerInterface *t = ti->getTrackersList()->getCurrentTracker();
+    const bt::TrackerInterface *t = ti->getTrackersList()->getCurrentTracker();
     return t ? t->trackerURL().toDisplayString() : QString();
 }
 
@@ -147,7 +147,7 @@ QStringList DBusTorrent::trackers() const
 {
     const QList<bt::TrackerInterface *> trackers = ti->getTrackersList()->getTrackers();
     QStringList ret;
-    for (bt::TrackerInterface *t : trackers) {
+    for (const bt::TrackerInterface *t : trackers) {
         ret << t->trackerURL().toDisplayString();
     }
     return ret;
@@ -155,7 +155,7 @@ QStringList DBusTorrent::trackers() const
 
 void DBusTorrent::changeTracker(const QString &tracker_url)
 {
-    QUrl url(tracker_url);
+    const QUrl url(tracker_url);
     ti->getTrackersList()->setCurrentTracker(url);
 }
 
@@ -463,8 +463,8 @@ void DBusTorrent::setMaxShareRatio(double ratio)
 
 double DBusTorrent::seedTime() const
 {
-    Uint32 dl = ti->getRunningTimeDL();
-    Uint32 ul = ti->getRunningTimeUL();
+    const Uint32 dl = ti->getRunningTimeDL();
+    const Uint32 ul = ti->getRunningTimeUL();
     return (double)(ul - dl) / 3600.0;
 }
 

@@ -36,7 +36,7 @@ MissingFilesDlg::MissingFilesDlg(const QString &text, const QStringList &missing
 
     KGuiItem::assign(m_cancel, KStandardGuiItem::cancel());
 
-    QMimeDatabase mimeDatabase;
+    const QMimeDatabase mimeDatabase;
     for (const QString &s : missing) {
         QListWidgetItem *lwi = new QListWidgetItem(m_file_list);
         lwi->setText(s);
@@ -68,7 +68,7 @@ void MissingFilesDlg::selectNewPressed()
 {
     if (tc->getStats().multi_file_torrent) {
         QString recentDirClass;
-        QString dir =
+        const QString dir =
             QFileDialog::getExistingDirectory(this,
                                               i18n("Select the directory where the data now is."),
                                               KFileWidget::getStartUrl(QUrl(QStringLiteral("kfiledialog:///saveTorrentData")), recentDirClass).toLocalFile());
@@ -81,7 +81,7 @@ void MissingFilesDlg::selectNewPressed()
             KRecentDirs::add(recentDirClass, dir);
         }
 
-        QString old = tc->getStats().output_path;
+        const QString old = tc->getStats().output_path;
         tc->changeOutputDir(dir, bt::TorrentInterface::FULL_PATH);
         QStringList dummy;
         if (tc->hasMissingFiles(dummy)) {
@@ -116,7 +116,7 @@ void MissingFilesDlg::selectNewPressed()
         }
     } else {
         QString recentDirClass;
-        QString dir =
+        const QString dir =
             QFileDialog::getExistingDirectory(this,
                                               i18n("Select the directory where the data now is."),
                                               KFileWidget::getStartUrl(QUrl(QStringLiteral("kfiledialog:///saveTorrentData")), recentDirClass).toLocalFile());
@@ -129,7 +129,7 @@ void MissingFilesDlg::selectNewPressed()
             KRecentDirs::add(recentDirClass, dir);
         }
 
-        QString old = tc->getDataDir();
+        const QString old = tc->getDataDir();
         tc->changeOutputDir(dir);
         QStringList dummy;
         if (tc->hasMissingFiles(dummy)) {

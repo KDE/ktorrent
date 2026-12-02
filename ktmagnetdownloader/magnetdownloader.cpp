@@ -18,7 +18,7 @@ int main(int argc, char **argv)
         return 0;
     }
 
-    QApplication app(argc, argv);
+    const QApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("KTMagnetDownloader"));
     app.setQuitOnLastWindowClosed(false);
 
@@ -27,7 +27,7 @@ int main(int argc, char **argv)
         return -1;
     }
 
-    bt::MagnetLink mlink(QString::fromUtf8(argv[1]));
+    const bt::MagnetLink mlink(QString::fromUtf8(argv[1]));
     if (!mlink.isValid()) {
         fprintf(stderr, "Invalid magnet link %s\n\n", argv[1]);
         fprintf(stderr, "Usage: ktmagnetdownloader <magnet-link>\n");
@@ -40,7 +40,7 @@ int main(int argc, char **argv)
     log.setOutputToConsole(true);
     log << "Downloading " << mlink.toString() << bt::endl;
 
-    MagnetTest mtest(mlink);
+    const MagnetTest mtest(mlink);
 
     return app.exec();
 }

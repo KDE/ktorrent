@@ -39,8 +39,8 @@ UPnPWidget::UPnPWidget(UPnPMCastSocket *sock, QWidget *parent)
     m_devices->setModel(model);
 
     // load the state of the devices treewidget
-    KConfigGroup g = KSharedConfig::openConfig()->group(QStringLiteral("UPnPDevicesList"));
-    QByteArray s = QByteArray::fromBase64(g.readEntry("state", QByteArray()));
+    const KConfigGroup g = KSharedConfig::openConfig()->group(QStringLiteral("UPnPDevicesList"));
+    const QByteArray s = QByteArray::fromBase64(g.readEntry("state", QByteArray()));
     if (!s.isEmpty()) {
         m_devices->header()->restoreState(s);
     }
@@ -59,7 +59,7 @@ void UPnPWidget::shutdown(bt::WaitJob *job)
 {
     // save the state of the devices treewidget
     KConfigGroup g = KSharedConfig::openConfig()->group(QStringLiteral("UPnPDevicesList"));
-    QByteArray s = m_devices->header()->saveState();
+    const QByteArray s = m_devices->header()->saveState();
     g.writeEntry("state", s.toBase64());
 
     const net::PortList &pl = bt::Globals::instance().getPortList();
@@ -152,7 +152,7 @@ void UPnPWidget::portRemoved(const net::Port &port)
 void UPnPWidget::onCurrentDeviceChanged(const QModelIndex &current, const QModelIndex &previous)
 {
     Q_UNUSED(previous);
-    UPnPRouter *r = model->routerForIndex(current);
+    const UPnPRouter *r = model->routerForIndex(current);
     m_forward->setEnabled(r != nullptr);
     m_undo_forward->setEnabled(r != nullptr && model->rowCount(QModelIndex()) > 0);
 }

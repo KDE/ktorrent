@@ -70,7 +70,7 @@ Core::Core(kt::GUI *gui)
     connect(qman, &kt::QueueManager::queueOrdered, this, &Core::afterQueueReorder);
 
     data_dir = Settings::tempDir();
-    bool dd_not_exist = !bt::Exists(data_dir);
+    const bool dd_not_exist = !bt::Exists(data_dir);
     if (data_dir.isEmpty() || dd_not_exist) {
         data_dir = kt::DataDir();
         if (dd_not_exist) {
@@ -90,7 +90,7 @@ Core::Core(kt::GUI *gui)
     // Make sure network interface is set properly before server is initialized
     if (!Settings::networkInterface().isEmpty()) {
         //    QList<QNetworkInterface> iface_list = QNetworkInterface::allInterfaces();
-        QString iface = Settings::networkInterface();
+        const QString iface = Settings::networkInterface();
         SetNetworkInterface(iface);
     }
 
@@ -165,11 +165,11 @@ bool Core::startUTPServer(bt::Uint16 port)
 
 void Core::applySettings()
 {
-    bt::Uint16 port = Settings::port();
-    bt::Uint16 current_port = ServerInterface::getPort();
+    const bt::Uint16 port = Settings::port();
+    const bt::Uint16 current_port = ServerInterface::getPort();
 
-    bool utp_enabled = Settings::utpEnabled();
-    bool tcp_enabled = utp_enabled && Settings::onlyUseUtp() ? false : true;
+    const bool utp_enabled = Settings::utpEnabled();
+    const bool tcp_enabled = utp_enabled && Settings::onlyUseUtp() ? false : true;
 
     bt::Globals &globals = bt::Globals::instance();
 
@@ -246,7 +246,7 @@ bool Core::init(TorrentControl *tc, const QString &group, const QString &locatio
     if (!silently && !Settings::openAllTorrentsSilently()) {
         FileSelectDlg dlg(qman, gman, group, gui->getMainWindow());
         dlg.loadState(KSharedConfig::openConfig());
-        bool ret = dlg.execute(tc, &start_torrent, &skip_check, location) == QDialog::Accepted;
+        const bool ret = dlg.execute(tc, &start_torrent, &skip_check, location) == QDialog::Accepted;
         dlg.saveState(KSharedConfig::openConfig());
 
         if (!ret) {
@@ -263,7 +263,7 @@ bool Core::init(TorrentControl *tc, const QString &group, const QString &locatio
         Out(SYS_GEN | LOG_IMPORTANT) << "Torrent " << tc->getDisplayName() << " conflicts with the following torrents: " << endl;
         Out(SYS_GEN | LOG_IMPORTANT) << conflicting.join(QStringLiteral(", ")) << endl;
         if (!silently) {
-            QString err = i18n(
+            const QString err = i18n(
                 "Opening the torrent <b>%1</b>, would share one or more files with the following torrents. "
                 "Torrents are not allowed to write to the same files. ",
                 tc->getDisplayName());
@@ -331,8 +331,8 @@ bool Core::init(TorrentControl *tc, const QString &group, const QString &locatio
 
 bt::TorrentInterface *Core::loadFromData(const QByteArray &data, const QString &dir, const QString &group, LoadOptions options, const QUrl &url)
 {
-    bool silently = options.testFlag(CoreInterface::LoadOption::Silently);
-    QString tdir = findNewTorrentDir();
+    const bool silently = options.testFlag(CoreInterface::LoadOption::Silently);
+    const QString tdir = findNewTorrentDir();
     TorrentControl *tc = nullptr;
     try {
         tc = new TorrentControl();
@@ -368,7 +368,7 @@ bt::TorrentInterface *Core::loadFromData(const QByteArray &data, const QString &
 bt::TorrentInterface *Core::loadFromFile(const QString &target, const QString &dir, const QString &group, LoadOptions options)
 {
     try {
-        QByteArray data = bt::LoadFile(target);
+        const QByteArray data = bt::LoadFile(target);
         return loadFromData(data, dir, group, options, QUrl::fromLocalFile(target));
     } catch (bt::Error &err) {
         bt::Out(SYS_GEN | LOG_IMPORTANT) << err.toString() << endl;
@@ -384,7 +384,7 @@ bt::TorrentInterface *Core::loadFromFile(const QString &target, const QString &d
 void Core::downloadFinished(KJob *job)
 {
     KIO::StoredTransferJob *j = (KIO::StoredTransferJob *)job;
-    int err = j->error();
+    const int err = j->error();
     if (err == KIO::ERR_USER_CANCELED) {
         return;
     }
@@ -394,13 +394,13 @@ void Core::downloadFinished(KJob *job)
     } else {
         // load in the file (target is always local)
         QString group;
-        QMap<QUrl, QString>::iterator i = add_to_groups.find(j->url());
+        const QMap<QUrl, QString>::iterator i = add_to_groups.find(j->url());
         if (i != add_to_groups.end()) {
             group = i.value();
             add_to_groups.erase(i);
         }
 
-        QString dir = locationHint(group);
+        const QString dir = locationHint(group);
         if (dir != QString()) {
             loadFromData(j->data(), dir, group, CoreInterface::LoadOption::Default, j->url());
         }
@@ -409,20 +409,20 @@ void Core::downloadFinished(KJob *job)
 
 void Core::load(const QUrl &url, const QString &group, LoadOptions loadOptions)
 {
-    bool silently = loadOptions.testFlag(CoreInterface::LoadOption::Silently);
+    const bool silently = loadOptions.testFlag(CoreInterface::LoadOption::Silently);
     if (url.scheme() == QLatin1String("magnet")) {
         MagnetLinkLoadOptions options;
         options.silently = silently;
         options.group = group;
         load(bt::MagnetLink(url), options);
     } else if (url.isLocalFile()) {
-        QString path = url.toLocalFile();
-        QString dir = locationHint(group);
+        const QString path = url.toLocalFile();
+        const QString dir = locationHint(group);
         if (dir != QString()) {
             loadFromFile(path, dir, group, loadOptions);
         }
     } else {
-        KIO::Job *j = KIO::storedGet(url);
+        const KIO::Job *j = KIO::storedGet(url);
         if (silently) {
             connect(j, &KIO::Job::result, this, &Core::downloadFinishedSilently);
         } else {
@@ -437,7 +437,7 @@ void Core::load(const QUrl &url, const QString &group, LoadOptions loadOptions)
 void Core::downloadFinishedSilently(KJob *job)
 {
     KIO::StoredTransferJob *j = (KIO::StoredTransferJob *)job;
-    int err = j->error();
+    const int err = j->error();
     if (err == KIO::ERR_USER_CANCELED) {
         // do nothing
     } else if (err) {
@@ -458,7 +458,7 @@ void Core::downloadFinishedSilently(KJob *job)
         }
 
         QString group;
-        QMap<QUrl, QString>::iterator i = add_to_groups.find(j->url());
+        const QMap<QUrl, QString>::iterator i = add_to_groups.find(j->url());
         if (i != add_to_groups.end()) {
             group = i.value();
             add_to_groups.erase(i);
@@ -501,7 +501,7 @@ void Core::start(bt::TorrentInterface *tc)
     if (tc->getStats().paused) {
         tc->unpause();
     } else {
-        TorrentStartResponse reason = qman->start(tc);
+        const TorrentStartResponse reason = qman->start(tc);
         if (reason == NOT_ENOUGH_DISKSPACE || reason == QM_LIMITS_REACHED) {
             Q_EMIT canNotStart(tc, reason);
         }
@@ -561,7 +561,7 @@ QString Core::findNewTorrentDir() const
 {
     int i = 0;
     while (true) {
-        QDir d;
+        const QDir d;
         QString dir = data_dir % QLatin1String("tor") % QString::number(i) % QLatin1Char('/');
         if (!d.exists(dir)) {
             return dir;
@@ -603,7 +603,7 @@ void Core::loadExistingTorrent(const QString &tor_dir)
 
 void Core::loadTorrents()
 {
-    QDir dir(data_dir);
+    const QDir dir(data_dir);
     QStringList filters;
     filters << QStringLiteral("tor*");
     const QStringList sl = dir.entryList(filters, QDir::Dirs);
@@ -645,7 +645,7 @@ void Core::remove(bt::TorrentInterface *tc, bool data_to)
         removed_bytes_down += s.session_bytes_downloaded;
         stop(tc);
 
-        QString dir = tc->getTorDir();
+        const QString dir = tc->getTorDir();
 
         try {
             if (data_to) {
@@ -688,7 +688,7 @@ void Core::remove(QList<bt::TorrentInterface *> &todo, bool data_to)
         removed_bytes_up += s.session_bytes_uploaded;
         removed_bytes_down += s.session_bytes_downloaded;
 
-        QString dir = tc->getTorDir();
+        const QString dir = tc->getTorDir();
 
         try {
             if (data_to) {
@@ -870,10 +870,11 @@ void Core::startUpdateTimer()
             org::freedesktop::PowerManagement::Inhibit powerManagement(QStringLiteral("org.freedesktop.PowerManagement.Inhibit"),
                                                                        QStringLiteral("/org/freedesktop/PowerManagement/Inhibit"),
                                                                        QDBusConnection::sessionBus());
-            QDBusPendingReply<quint32> pendingReply = powerManagement.Inhibit(QStringLiteral("ktorrent"), i18n("KTorrent is running one or more torrents"));
+            const QDBusPendingReply<quint32> pendingReply =
+                powerManagement.Inhibit(QStringLiteral("ktorrent"), i18n("KTorrent is running one or more torrents"));
             auto pendingCallWatcher = new QDBusPendingCallWatcher(pendingReply, this);
             connect(pendingCallWatcher, &QDBusPendingCallWatcher::finished, this, [=](QDBusPendingCallWatcher *callWatcher) {
-                QDBusPendingReply<quint32> reply = *callWatcher;
+                const QDBusPendingReply<quint32> reply = *callWatcher;
                 if (reply.isValid()) {
                     sleep_suppression_cookie = reply.value();
                     Out(SYS_GEN | LOG_DEBUG) << "Suppressing sleep" << endl;
@@ -915,10 +916,10 @@ void Core::update()
                 org::freedesktop::PowerManagement::Inhibit powerManagement(QStringLiteral("org.freedesktop.PowerManagement.Inhibit"),
                                                                            QStringLiteral("/org/freedesktop/PowerManagement/Inhibit"),
                                                                            QDBusConnection::sessionBus());
-                auto pendingReply = powerManagement.UnInhibit(sleep_suppression_cookie);
+                const auto pendingReply = powerManagement.UnInhibit(sleep_suppression_cookie);
                 auto pendingCallWatcher = new QDBusPendingCallWatcher(pendingReply, this);
                 connect(pendingCallWatcher, &QDBusPendingCallWatcher::finished, this, [=](QDBusPendingCallWatcher *callWatcher) {
-                    QDBusPendingReply<void> reply = *callWatcher;
+                    const QDBusPendingReply<void> reply = *callWatcher;
                     if (reply.isValid()) {
                         sleep_suppression_cookie = 0;
                         Out(SYS_GEN | LOG_DEBUG) << "Stopped suppressing sleep" << endl;
@@ -973,7 +974,7 @@ CurrentStats Core::getStats()
     Uint64 bytes_dl = 0, bytes_ul = 0;
     Uint32 speed_dl = 0, speed_ul = 0;
 
-    for (bt::TorrentInterface *tc : std::as_const(*qman)) {
+    for (const bt::TorrentInterface *tc : std::as_const(*qman)) {
         const TorrentStats &s = tc->getStats();
         speed_dl += s.download_rate;
         speed_ul += s.upload_rate;
@@ -1061,8 +1062,8 @@ bool Core::checkMissingFiles(TorrentInterface *tc)
 
     QStringList not_mounted;
     while (!tc->isStorageMounted(not_mounted)) {
-        QString msg = i18n("One or more storage volumes are not mounted. In order to start this torrent, they need to be mounted.");
-        KGuiItem retry(i18n("Retry"), QStringLiteral("emblem-mounted"));
+        const QString msg = i18n("One or more storage volumes are not mounted. In order to start this torrent, they need to be mounted.");
+        const KGuiItem retry(i18n("Retry"), QStringLiteral("emblem-mounted"));
         if (KMessageBox::warningContinueCancelList(gui, msg, not_mounted, QString(), retry) == KMessageBox::Continue) {
             not_mounted.clear();
             continue;
@@ -1082,7 +1083,7 @@ bool Core::checkMissingFiles(TorrentInterface *tc)
     }
 
     if (tc->getStats().multi_file_torrent) {
-        QString msg = i18n(
+        const QString msg = i18n(
             "Several data files of the torrent \"%1\" are missing. \n"
             "Do you want to recreate them, or do you want to not download them?",
             tc->getStats().torrent_name);
@@ -1117,7 +1118,7 @@ bool Core::checkMissingFiles(TorrentInterface *tc)
             break;
         }
     } else {
-        QString msg = i18n(
+        const QString msg = i18n(
             "The file where the data is saved of the torrent \"%1\" is missing.\n"
             "Do you want to recreate it?",
             tc->getStats().torrent_name);
@@ -1267,7 +1268,7 @@ void Core::onMetadataDownloaded(const bt::MagnetLink &mlink, const QByteArray &d
     out->write(data);
     enc.end();
 
-    QUrl url(mlink.toString());
+    const QUrl url(mlink.toString());
 
     CoreInterface::LoadOptions loadOptions = CoreInterface::LoadOption::Default;
     if (options.silently) {
@@ -1285,8 +1286,8 @@ QString Core::locationHint(const QString &group) const
     QString dir;
 
     // First see if we can use the group settings
-    Group *g = gman->find(group);
-    QString group_save_location = g != nullptr ? g->groupPolicy().default_save_location : QString();
+    const Group *g = gman->find(group);
+    const QString group_save_location = g != nullptr ? g->groupPolicy().default_save_location : QString();
     if (!group_save_location.isEmpty() && bt::Exists(group_save_location)) {
         dir = g->groupPolicy().default_save_location;
     } else if (Settings::useSaveDir()) {

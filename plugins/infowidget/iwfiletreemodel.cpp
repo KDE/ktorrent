@@ -282,7 +282,7 @@ void IWFileTreeModel::setPriority(TorrentFileTreeModel::Node *n, Priority newpri
         Q_EMIT dataChanged(createIndex(n->row(), 0, n), createIndex(n->row(), 4, n));
     } else {
         bt::TorrentFileInterface *file = n->file;
-        Priority old = file->getPriority();
+        const Priority old = file->getPriority();
 
         // When recursing down the tree don't reinclude files
         if ((old == EXCLUDED || old == ONLY_SEED_PRIORITY) && !selected_node) {
@@ -333,7 +333,7 @@ void IWFileTreeModel::update(const QModelIndex &idx, bt::TorrentFileInterface *f
             // emit necessary signals
             QModelIndex parent = idx.parent();
             while (parent.isValid()) {
-                Node *nd = (Node *)parent.internalPointer();
+                const Node *nd = (Node *)parent.internalPointer();
                 i = createIndex(parent.row(), 4, nd);
                 Q_EMIT dataChanged(i, i);
                 parent = parent.parent();
@@ -355,13 +355,13 @@ void IWFileTreeModel::update()
 
     if (!tc->getStats().multi_file_torrent) {
         bool changed = false;
-        bool np = mmfile && tc->readyForPreview();
+        const bool np = mmfile && tc->readyForPreview();
         if (preview != np) {
             preview = np;
             changed = true;
         }
 
-        double perc = bt::Percentage(tc->getStats());
+        const double perc = bt::Percentage(tc->getStats());
         if (fabs(perc - percentage) > 0.001) {
             percentage = perc;
             changed = true;

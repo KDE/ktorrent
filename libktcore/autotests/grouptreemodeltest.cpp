@@ -28,13 +28,13 @@ private Q_SLOTS:
     {
         GroupManager groupManager;
         GroupTreeModel groupModel{&groupManager, this};
-        QAbstractItemModelTester testModel(&groupModel);
+        const QAbstractItemModelTester testModel(&groupModel);
 
-        QSignalSpy beginInsertRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeInserted);
-        QSignalSpy endInsertRowsSpy(&groupModel, &GroupTreeModel::rowsInserted);
-        QSignalSpy beginRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeRemoved);
-        QSignalSpy endRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsRemoved);
-        QSignalSpy dataChangedSpy(&groupModel, &GroupTreeModel::dataChanged);
+        const QSignalSpy beginInsertRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeInserted);
+        const QSignalSpy endInsertRowsSpy(&groupModel, &GroupTreeModel::rowsInserted);
+        const QSignalSpy beginRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeRemoved);
+        const QSignalSpy endRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsRemoved);
+        const QSignalSpy dataChangedSpy(&groupModel, &GroupTreeModel::dataChanged);
 
         QCOMPARE(beginInsertRowsSpy.count(), 0);
         QCOMPARE(endInsertRowsSpy.count(), 0);
@@ -63,13 +63,13 @@ private Q_SLOTS:
     {
         GroupManager groupManager;
         GroupTreeModel groupModel{&groupManager, this};
-        QAbstractItemModelTester testModel(&groupModel);
+        const QAbstractItemModelTester testModel(&groupModel);
 
-        QSignalSpy beginInsertRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeInserted);
-        QSignalSpy endInsertRowsSpy(&groupModel, &GroupTreeModel::rowsInserted);
-        QSignalSpy beginRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeRemoved);
-        QSignalSpy endRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsRemoved);
-        QSignalSpy dataChangedSpy(&groupModel, &GroupTreeModel::dataChanged);
+        const QSignalSpy beginInsertRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeInserted);
+        const QSignalSpy endInsertRowsSpy(&groupModel, &GroupTreeModel::rowsInserted);
+        const QSignalSpy beginRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeRemoved);
+        const QSignalSpy endRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsRemoved);
+        const QSignalSpy dataChangedSpy(&groupModel, &GroupTreeModel::dataChanged);
 
         QCOMPARE(beginInsertRowsSpy.count(), 0);
         QCOMPARE(endInsertRowsSpy.count(), 0);
@@ -98,13 +98,13 @@ private Q_SLOTS:
     {
         GroupManager groupManager;
         GroupTreeModel groupModel{&groupManager, this};
-        QAbstractItemModelTester testModel(&groupModel);
+        const QAbstractItemModelTester testModel(&groupModel);
 
-        QSignalSpy beginInsertRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeInserted);
-        QSignalSpy endInsertRowsSpy(&groupModel, &GroupTreeModel::rowsInserted);
-        QSignalSpy beginRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeRemoved);
-        QSignalSpy endRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsRemoved);
-        QSignalSpy dataChangedSpy(&groupModel, &GroupTreeModel::dataChanged);
+        const QSignalSpy beginInsertRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeInserted);
+        const QSignalSpy endInsertRowsSpy(&groupModel, &GroupTreeModel::rowsInserted);
+        const QSignalSpy beginRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeRemoved);
+        const QSignalSpy endRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsRemoved);
+        const QSignalSpy dataChangedSpy(&groupModel, &GroupTreeModel::dataChanged);
 
         QCOMPARE(beginInsertRowsSpy.count(), 0);
         QCOMPARE(endInsertRowsSpy.count(), 0);
@@ -151,13 +151,13 @@ private Q_SLOTS:
     {
         GroupManager groupManager;
         GroupTreeModel groupModel{&groupManager, this};
-        QAbstractItemModelTester testModel(&groupModel);
+        const QAbstractItemModelTester testModel(&groupModel);
 
-        QSignalSpy beginInsertRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeInserted);
-        QSignalSpy endInsertRowsSpy(&groupModel, &GroupTreeModel::rowsInserted);
-        QSignalSpy beginRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeRemoved);
-        QSignalSpy endRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsRemoved);
-        QSignalSpy dataChangedSpy(&groupModel, &GroupTreeModel::dataChanged);
+        const QSignalSpy beginInsertRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeInserted);
+        const QSignalSpy endInsertRowsSpy(&groupModel, &GroupTreeModel::rowsInserted);
+        const QSignalSpy beginRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsAboutToBeRemoved);
+        const QSignalSpy endRemoveRowsSpy(&groupModel, &GroupTreeModel::rowsRemoved);
+        const QSignalSpy dataChangedSpy(&groupModel, &GroupTreeModel::dataChanged);
 
         QCOMPARE(beginInsertRowsSpy.count(), 0);
         QCOMPARE(endInsertRowsSpy.count(), 0);

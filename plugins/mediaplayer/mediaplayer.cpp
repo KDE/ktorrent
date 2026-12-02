@@ -52,7 +52,7 @@ void MediaPlayer::play(kt::MediaFileRef file)
     Out(SYS_MPL | LOG_NOTICE) << "MediaPlayer: playing " << file.path() << endl;
     setMediaSource(file.createMediaSource());
 
-    MediaFile::Ptr ptr = file.mediaFile();
+    const MediaFile::Ptr ptr = file.mediaFile();
     if (ptr && ptr->isVideo()) {
         Out(SYS_MPL | LOG_DEBUG) << "Opening video widget !" << endl;
         Q_EMIT openVideo();

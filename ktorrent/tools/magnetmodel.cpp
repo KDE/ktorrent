@@ -53,7 +53,7 @@ bool MagnetModel::isStopped(int row) const
 
 void MagnetModel::onUpdateQueue(bt::Uint32 idx, bt::Uint32 count)
 {
-    int rows = mman->count();
+    const int rows = mman->count();
     if (currentRows < rows) { // add new rows
         insertRows(idx, rows - currentRows, QModelIndex());
     } else if (currentRows > rows) { // delete rows

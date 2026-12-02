@@ -45,7 +45,7 @@ void ZeroConfPlugin::load()
 void ZeroConfPlugin::unload()
 {
     LogSystemManager::instance().unregisterSystem(i18n("ZeroConf"));
-    CoreInterface *core = getCore();
+    const CoreInterface *core = getCore();
     disconnect(core, &CoreInterface::torrentAdded, this, &ZeroConfPlugin::torrentAdded);
     disconnect(core, &CoreInterface::torrentRemoved, this, &ZeroConfPlugin::torrentRemoved);
 

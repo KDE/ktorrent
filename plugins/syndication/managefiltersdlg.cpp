@@ -52,7 +52,7 @@ ManageFiltersDlg::ManageFiltersDlg(Feed *feed, FilterList *filters, SyndicationA
     m_active_filters->setModel(active);
     m_available_filters->setModel(available);
 
-    int nfilters = filters->rowCount(QModelIndex());
+    const int nfilters = filters->rowCount(QModelIndex());
     for (int i = 0; i < nfilters; i++) {
         Filter *f = filters->filterByRow(i);
         if (!f) {
@@ -81,7 +81,7 @@ ManageFiltersDlg::~ManageFiltersDlg()
 void ManageFiltersDlg::accept()
 {
     feed->clearFilters();
-    int nfilters = active->rowCount(QModelIndex());
+    const int nfilters = active->rowCount(QModelIndex());
     for (int i = 0; i < nfilters; i++) {
         Filter *f = active->filterByRow(i);
         if (!f) {
@@ -137,7 +137,7 @@ void ManageFiltersDlg::remove()
 
 void ManageFiltersDlg::removeAll()
 {
-    int nfilters = active->rowCount(QModelIndex());
+    const int nfilters = active->rowCount(QModelIndex());
     QList<Filter *> to_remove;
     for (int i = 0; i < nfilters; i++) {
         Filter *f = active->filterByRow(i);

@@ -103,17 +103,17 @@ void IPFilterPlugin::checkAutoUpdate()
         return;
     }
 
-    KConfigGroup g = KSharedConfig::openConfig()->group(QStringLiteral("IPFilterAutoUpdate"));
-    bool ok = g.readEntry("last_update_ok", false);
-    QDateTime now = QDateTime::currentDateTime();
+    const KConfigGroup g = KSharedConfig::openConfig()->group(QStringLiteral("IPFilterAutoUpdate"));
+    const bool ok = g.readEntry("last_update_ok", false);
+    const QDateTime now = QDateTime::currentDateTime();
     if (!ok) {
-        QDateTime last_update_attempt = g.readEntry("last_update_attempt", now);
+        const QDateTime last_update_attempt = g.readEntry("last_update_attempt", now);
         // if we cannot do it now, or the last attempt was less then 15 minute ago, try again in 15 minutes
         if (last_update_attempt.secsTo(now) < AUTO_UPDATE_RETRY_INTERVAL || !pref->doAutoUpdate()) {
             auto_update_timer.start(AUTO_UPDATE_RETRY_INTERVAL * 1000);
         }
     } else {
-        QDateTime last_updated = g.readEntry("last_updated", QDateTime());
+        const QDateTime last_updated = g.readEntry("last_updated", QDateTime());
         QDateTime next_update;
         if (last_updated.isNull()) {
             next_update = now.addDays(IPBlockingPluginSettings::autoUpdateInterval());

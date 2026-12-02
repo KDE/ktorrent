@@ -28,9 +28,9 @@ VideoChunkBar::~VideoChunkBar()
 void VideoChunkBar::setMediaFile(const kt::MediaFileRef &mf)
 {
     mfile = mf;
-    MediaFile::Ptr file = mfile.mediaFile();
+    const MediaFile::Ptr file = mfile.mediaFile();
     if (file && !file->fullyAvailable()) {
-        bt::TorrentFileStream::Ptr stream = file->stream();
+        const bt::TorrentFileStream::Ptr stream = file->stream();
         if (stream) {
             connect(stream.data(), &bt::TorrentFileStream::readyRead, this, &VideoChunkBar::updateChunkBar);
         }
@@ -42,9 +42,9 @@ void VideoChunkBar::setMediaFile(const kt::MediaFileRef &mf)
 
 void VideoChunkBar::updateBitSet()
 {
-    MediaFile::Ptr file = mfile.mediaFile();
+    const MediaFile::Ptr file = mfile.mediaFile();
     if (file) {
-        bt::TorrentFileStream::Ptr stream = file->stream();
+        const bt::TorrentFileStream::Ptr stream = file->stream();
         if (stream) {
             bitset = stream->chunksBitSet();
         } else {
@@ -65,12 +65,12 @@ void VideoChunkBar::updateChunkBar()
 void VideoChunkBar::timeElapsed(qint64 time)
 {
     Q_UNUSED(time);
-    MediaFile::Ptr file = mfile.mediaFile();
+    const MediaFile::Ptr file = mfile.mediaFile();
     if (!file) {
         return;
     }
 
-    bt::TorrentFileStream::Ptr stream = file->stream();
+    const bt::TorrentFileStream::Ptr stream = file->stream();
     if (!stream) {
         return;
     }
@@ -84,19 +84,19 @@ void VideoChunkBar::drawBarContents(QPainter *p)
 {
     ChunkBar::drawBarContents(p);
 
-    MediaFile::Ptr file = mfile.mediaFile();
+    const MediaFile::Ptr file = mfile.mediaFile();
     if (!file) {
         return;
     }
 
-    bt::TorrentFileStream::Ptr stream = file->stream();
+    const bt::TorrentFileStream::Ptr stream = file->stream();
     if (!stream) {
         return;
     }
 
     current_chunk = stream->currentChunk();
-    qreal f = (qreal)current_chunk / bitset.getNumBits();
-    int x = (int)(f * contentsRect().width());
+    const qreal f = (qreal)current_chunk / bitset.getNumBits();
+    const int x = (int)(f * contentsRect().width());
 
     QStyleOptionSlider option;
     option.orientation = Qt::Horizontal;

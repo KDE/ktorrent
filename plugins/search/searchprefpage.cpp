@@ -94,7 +94,7 @@ void SearchPrefPage::addClicked()
         name = QLatin1String("http://") + name;
     }
 
-    QUrl url(name);
+    const QUrl url(name);
     QString dir = kt::DataDir() + QLatin1String("searchengines/") + url.host();
     int idx = 1;
     while (bt::Exists(dir)) {
@@ -119,11 +119,11 @@ void SearchPrefPage::downloadJobFinished(KJob *j)
 {
     OpenSearchDownloadJob *osdj = (OpenSearchDownloadJob *)j;
     if (osdj->error()) {
-        QString msg = i18n(
+        const QString msg = i18n(
             "Opensearch is not supported by %1, you will need to enter the search URL manually. "
             "The URL should contain {searchTerms}, ktorrent will replace this by the thing you are searching for.",
             osdj->hostname());
-        QString url = QInputDialog::getText(this, i18n("Add a Search Engine"), msg);
+        const QString url = QInputDialog::getText(this, i18n("Add a Search Engine"), msg);
         if (!url.isEmpty()) {
             if (!url.contains(QLatin1String("{searchTerms}"))) {
                 KMessageBox::error(this, i18n("The URL %1 does not contain {searchTerms}.", url));
@@ -143,7 +143,7 @@ void SearchPrefPage::downloadJobFinished(KJob *j)
 
 void SearchPrefPage::removeClicked()
 {
-    QModelIndexList sel = m_engines->selectionModel()->selectedRows();
+    const QModelIndexList sel = m_engines->selectionModel()->selectedRows();
     engines->removeEngines(sel);
     m_remove_all->setEnabled(engines->rowCount(QModelIndex()) > 0);
     m_remove->setEnabled(m_engines->selectionModel()->selectedRows().count() > 0);

@@ -77,9 +77,9 @@ QVariant TorrentFileListModel::data(const QModelIndex &index, int role) const
         return QVariant();
     }
 
-    int r = index.row();
-    int nfiles = rowCount(QModelIndex());
-    bool multi = tc->getStats().multi_file_torrent;
+    const int r = index.row();
+    const int nfiles = rowCount(QModelIndex());
+    const bool multi = tc->getStats().multi_file_torrent;
     if (r >= nfiles) {
         return QVariant();
     }
@@ -142,7 +142,7 @@ QModelIndex TorrentFileListModel::index(int row, int column, const QModelIndex &
     if (!tc || !hasIndex(row, column, parent)) {
         return QModelIndex();
     } else {
-        bt::TorrentFileInterface *f = &tc->getTorrentFile(row);
+        const bt::TorrentFileInterface *f = &tc->getTorrentFile(row);
         return createIndex(row, column, f);
     }
 }
@@ -154,7 +154,7 @@ bool TorrentFileListModel::setData(const QModelIndex &index, const QVariant &val
     }
 
     if (role == Qt::CheckStateRole) {
-        Qt::CheckState newState = static_cast<Qt::CheckState>(value.toInt());
+        const Qt::CheckState newState = static_cast<Qt::CheckState>(value.toInt());
         bt::TorrentFileInterface &file = tc->getTorrentFile(index.row());
         if (newState == Qt::Checked) {
             if (file.getPriority() == ONLY_SEED_PRIORITY) {
@@ -173,7 +173,7 @@ bool TorrentFileListModel::setData(const QModelIndex &index, const QVariant &val
         Q_EMIT checkStateChanged();
         return true;
     } else if (role == Qt::EditRole) {
-        QString path = value.toString();
+        const QString path = value.toString();
         if (path.isEmpty()) {
             return false;
         }
@@ -182,7 +182,7 @@ bool TorrentFileListModel::setData(const QModelIndex &index, const QVariant &val
             bt::TorrentFileInterface &file = tc->getTorrentFile(index.row());
 
             // Check if we are not changing into somebody else's path
-            bt::Uint32 num_files = tc->getNumFiles();
+            const bt::Uint32 num_files = tc->getNumFiles();
             for (bt::Uint32 i = 0; i < num_files; i++) {
                 if ((int)i == index.row()) {
                     continue;
@@ -274,7 +274,7 @@ bt::TorrentFileInterface *TorrentFileListModel::indexToFile(const QModelIndex &i
         return nullptr;
     }
 
-    int r = idx.row();
+    const int r = idx.row();
     if (r >= rowCount(QModelIndex())) {
         return nullptr;
     } else {
@@ -288,7 +288,7 @@ QString TorrentFileListModel::dirPath(const QModelIndex &idx)
         return QString();
     }
 
-    int r = idx.row();
+    const int r = idx.row();
     if (r >= rowCount(QModelIndex())) {
         return QString();
     } else {

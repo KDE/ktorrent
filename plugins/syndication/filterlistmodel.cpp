@@ -27,7 +27,7 @@ void FilterListModel::addFilter(Filter *f)
 
 void FilterListModel::removeFilter(Filter *f)
 {
-    int idx = filters.indexOf(f);
+    const int idx = filters.indexOf(f);
     beginResetModel();
     filters.removeAll(f);
     if (idx >= 0) {
@@ -91,7 +91,7 @@ QVariant FilterListModel::data(const QModelIndex &index, int role) const
         return QVariant();
     }
 
-    Filter *f = filters.at(index.row());
+    const Filter *f = filters.at(index.row());
     if (!f) {
         return QVariant();
     }

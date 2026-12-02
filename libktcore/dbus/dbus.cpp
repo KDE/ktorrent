@@ -122,9 +122,9 @@ void DBus::torrentAdded(bt::TorrentInterface *tc)
 
 void DBus::torrentRemoved(bt::TorrentInterface *tc)
 {
-    DBusTorrent *db = torrent_map.find(tc->getInfoHash().toString());
+    const DBusTorrent *db = torrent_map.find(tc->getInfoHash().toString());
     if (db) {
-        QString ih = db->infoHash();
+        const QString ih = db->infoHash();
         Q_EMIT torrentRemoved(ih);
         torrent_map.erase(ih);
     }
@@ -132,18 +132,18 @@ void DBus::torrentRemoved(bt::TorrentInterface *tc)
 
 void DBus::finished(bt::TorrentInterface *tc)
 {
-    DBusTorrent *db = torrent_map.find(tc->getInfoHash().toString());
+    const DBusTorrent *db = torrent_map.find(tc->getInfoHash().toString());
     if (db) {
-        QString ih = db->infoHash();
+        const QString ih = db->infoHash();
         Q_EMIT finished(ih);
     }
 }
 
 void DBus::torrentStoppedByError(bt::TorrentInterface *tc, QString msg)
 {
-    DBusTorrent *db = torrent_map.find(tc->getInfoHash().toString());
+    const DBusTorrent *db = torrent_map.find(tc->getInfoHash().toString());
     if (db) {
-        QString ih = db->infoHash();
+        const QString ih = db->infoHash();
         Q_EMIT torrentStoppedByError(ih, msg);
     }
 }

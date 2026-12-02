@@ -74,8 +74,8 @@ void ScheduleGraphicsItem::update(const QRectF &r)
         text = i18n("Suspended");
     } else {
         setBrush(QBrush(SchedulerPluginSettings::itemColor()));
-        QString ds = item->download_limit == 0 ? i18n("Unlimited") : BytesPerSecToString(item->download_limit * 1024);
-        QString us = item->upload_limit == 0 ? i18n("Unlimited") : BytesPerSecToString(item->upload_limit * 1024);
+        const QString ds = item->download_limit == 0 ? i18n("Unlimited") : BytesPerSecToString(item->download_limit * 1024);
+        const QString us = item->upload_limit == 0 ? i18n("Unlimited") : BytesPerSecToString(item->upload_limit * 1024);
         text = i18n("%1 Down\n%2 Up", ds, us);
     }
 
@@ -85,7 +85,7 @@ void ScheduleGraphicsItem::update(const QRectF &r)
         text_item->setPlainText(text);
     }
 
-    QFontMetricsF fm(text_item->font());
+    const QFontMetricsF fm(text_item->font());
     text_item->setPos(QPointF(r.x(), r.y()));
     text_item->setZValue(4);
     text_item->setTextWidth(r.width());
@@ -104,14 +104,14 @@ QVariant ScheduleGraphicsItem::itemChange(GraphicsItemChange change, const QVari
     if (change == ItemPositionChange && scene()) {
         QPointF new_pos = value.toPointF();
         if (!constraints.contains(new_pos)) {
-            qreal x = constraints.x() - boundingRect().x();
+            const qreal x = constraints.x() - boundingRect().x();
             if (new_pos.x() < x) {
                 new_pos.setX(x);
             } else if (new_pos.x() + rect().width() > x + constraints.width()) {
                 new_pos.setX(x + constraints.width() - rect().width());
             }
 
-            qreal y = constraints.y() - boundingRect().y();
+            const qreal y = constraints.y() - boundingRect().y();
             if (new_pos.y() < y) {
                 new_pos.setY(y);
             } else if (new_pos.y() + rect().height() > y + constraints.height()) {
@@ -127,8 +127,8 @@ QVariant ScheduleGraphicsItem::itemChange(GraphicsItemChange change, const QVari
 
 QRectF ScheduleGraphicsItem::resize(QPointF scene_pos)
 {
-    qreal x = scene_pos.x();
-    qreal y = scene_pos.y();
+    const qreal x = scene_pos.x();
+    const qreal y = scene_pos.y();
 
     QRectF cur = rect();
     if (resize_edge & Top) {
@@ -138,14 +138,14 @@ QRectF ScheduleGraphicsItem::resize(QPointF scene_pos)
                 yn = constraints.y();
             }
 
-            qreal h = y - yn;
+            const qreal h = y - yn;
             cur.setY(yn);
             cur.setHeight(h);
             resize_edge |= kt::Bottom;
             resize_edge &= ~kt::Top;
         } else {
-            qreal yn = y < constraints.y() ? constraints.y() : y;
-            qreal h = cur.height() + (cur.y() - yn);
+            const qreal yn = y < constraints.y() ? constraints.y() : y;
+            const qreal h = cur.height() + (cur.y() - yn);
             cur.setY(yn);
             cur.setHeight(h);
         }
@@ -156,7 +156,7 @@ QRectF ScheduleGraphicsItem::resize(QPointF scene_pos)
                 yn = constraints.y();
             }
 
-            qreal h = cur.y() - yn;
+            const qreal h = cur.y() - yn;
             cur.setY(yn);
             cur.setHeight(h);
             resize_edge |= kt::Top;
@@ -176,14 +176,14 @@ QRectF ScheduleGraphicsItem::resize(QPointF scene_pos)
                 xn = constraints.x();
             }
 
-            qreal w = x - xn;
+            const qreal w = x - xn;
             cur.setX(xn);
             cur.setWidth(w);
             resize_edge |= kt::Right;
             resize_edge &= ~kt::Left;
         } else {
-            qreal xn = x < constraints.x() ? constraints.x() : x;
-            qreal w = cur.width() + (cur.x() - xn);
+            const qreal xn = x < constraints.x() ? constraints.x() : x;
+            const qreal w = cur.width() + (cur.x() - xn);
             cur.setX(xn);
             cur.setWidth(w);
         }
@@ -194,7 +194,7 @@ QRectF ScheduleGraphicsItem::resize(QPointF scene_pos)
                 xn = constraints.x();
             }
 
-            qreal w = cur.x() - xn;
+            const qreal w = cur.x() - xn;
             cur.setX(xn);
             cur.setWidth(w);
             resize_edge |= kt::Left;
@@ -215,12 +215,12 @@ void ScheduleGraphicsItem::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
     if (!resizing) {
         QGraphicsItem::mouseMoveEvent(event);
         ws->setShowGuidanceLines(true);
-        QPointF sp = pos() + rect().topLeft();
+        const QPointF sp = pos() + rect().topLeft();
         ws->updateGuidanceLines(sp.y(), sp.y() + rect().height());
 
         setCursor(ws->validMove(item, sp) ? Qt::DragMoveCursor : Qt::ForbiddenCursor);
     } else {
-        QRectF cur = resize(event->scenePos());
+        const QRectF cur = resize(event->scenePos());
         setRect(cur);
         if (text_item) {
             text_item->setPos(cur.x(), cur.y());
@@ -256,7 +256,7 @@ void ScheduleGraphicsItem::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
 
         if (event->button() & Qt::LeftButton) {
             if (original_pos != pos()) {
-                QPointF sp = pos() + rect().topLeft();
+                const QPointF sp = pos() + rect().topLeft();
                 ws->itemMoved(item, sp);
             }
         }
@@ -307,10 +307,10 @@ void ScheduleGraphicsItem::updateCursor()
 
 Uint32 ScheduleGraphicsItem::nearEdge(QPointF p)
 {
-    qreal y = rect().y();
-    qreal ye = y + rect().height();
-    qreal x = rect().x();
-    qreal xe = x + rect().width();
+    const qreal y = rect().y();
+    const qreal ye = y + rect().height();
+    const qreal x = rect().x();
+    const qreal xe = x + rect().width();
     Uint32 ret = 0;
     if (std::fabs(p.y() - y) < 4) {
         ret |= Top;

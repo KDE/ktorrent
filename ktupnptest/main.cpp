@@ -20,7 +20,7 @@
 
 int main(int argc, char **argv)
 {
-    QApplication app(argc, argv);
+    const QApplication app(argc, argv);
     KAboutData about(QStringLiteral("ktupnp"),
                      i18n("KTUPnPTest"),
                      QStringLiteral("1.0"),

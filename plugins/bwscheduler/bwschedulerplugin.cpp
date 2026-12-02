@@ -134,8 +134,8 @@ void BWSchedulerPlugin::setNormalLimits()
 
 void BWSchedulerPlugin::timerTriggered()
 {
-    QDateTime now = QDateTime::currentDateTime();
-    ScheduleItem *item = m_schedule->getCurrentItem(now);
+    const QDateTime now = QDateTime::currentDateTime();
+    const ScheduleItem *item = m_schedule->getCurrentItem(now);
     if (!item || !m_schedule->isEnabled()) {
         setNormalLimits();
         restartTimer();
@@ -184,7 +184,7 @@ void BWSchedulerPlugin::timerTriggered()
 
 void BWSchedulerPlugin::restartTimer()
 {
-    QDateTime now = QDateTime::currentDateTime();
+    const QDateTime now = QDateTime::currentDateTime();
     // now calculate the new interval
     int wait_time = m_schedule->getTimeToNextScheduleEvent(now) * 1000;
     Out(SYS_SCD | LOG_NOTICE) << "Timer will fire in " << wait_time << " ms" << endl;

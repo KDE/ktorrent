@@ -101,7 +101,7 @@ bool ViewModel::Item::update(int row, Column sort_column, QModelIndexList &to_up
     update_if_differs(leechers_connected_to, s.leechers_connected_to, Column::LEECHERS);
     update_if_differs(leechers_total, s.leechers_total, Column::LEECHERS);
 
-    auto la = std::max(s.last_download_activity_time, s.last_upload_activity_time);
+    const auto la = std::max(s.last_download_activity_time, s.last_upload_activity_time);
     if (last_activity < la) {
         last_activity = la;
         to_update.append(model->index(row, static_cast<int>(Column::LAST_ACTIVITY)));
@@ -124,7 +124,7 @@ bool ViewModel::Item::update(int row, Column sort_column, QModelIndexList &to_up
 
 QVariant ViewModel::Item::data(Column col) const
 {
-    static QLocale locale;
+    static const QLocale locale;
     const TorrentStats &s = tc->getStats();
     switch (col) {
     case Column::NAME:
@@ -179,9 +179,9 @@ QVariant ViewModel::Item::data(Column col) const
     case Column::TIME_ADDED:
         return locale.toString(time_added, QLocale::ShortFormat);
     case Column::LAST_ACTIVITY: {
-        KFormat kf;
-        auto msSinceLastActivity = QDateTime::currentMSecsSinceEpoch() - last_activity;
-        auto durationFormat = KFormat::AbbreviatedDuration | KFormat::HideSeconds;
+        const KFormat kf;
+        const auto msSinceLastActivity = QDateTime::currentMSecsSinceEpoch() - last_activity;
+        const auto durationFormat = KFormat::AbbreviatedDuration | KFormat::HideSeconds;
         return i18nc("1h 20m ago", "%1 ago", kf.formatDuration(msSinceLastActivity, durationFormat));
     }
     default:
@@ -387,7 +387,7 @@ void ViewModel::addTorrent(bt::TorrentInterface *ti)
 
     // Scroll to new torrent
     int idx = 0;
-    for (Item *item : std::as_const(torrents)) {
+    for (const Item *item : std::as_const(torrents)) {
         if (item->tc == ti) {
             view->scrollTo(index(idx, 0));
             break;
@@ -399,7 +399,7 @@ void ViewModel::addTorrent(bt::TorrentInterface *ti)
 void ViewModel::removeTorrent(bt::TorrentInterface *ti)
 {
     int idx = 0;
-    for (Item *item : std::as_const(torrents)) {
+    for (const Item *item : std::as_const(torrents)) {
         if (item->tc == ti) {
             removeRow(idx);
             update(view->viewDelegate(), true);
@@ -411,7 +411,7 @@ void ViewModel::removeTorrent(bt::TorrentInterface *ti)
 
 void ViewModel::emitDataChanged(int row, int col)
 {
-    QModelIndex idx = createIndex(row, col);
+    const QModelIndex idx = createIndex(row, col);
     Q_EMIT dataChanged(idx, idx);
     // Q_EMIT dataChanged(createIndex(row,0),createIndex(row,14));
 }
@@ -424,7 +424,7 @@ bool ViewModel::update(ViewDelegate *delegate, bool force_resort)
 
     int row = 0;
     for (Item *i : std::as_const(torrents)) {
-        bool hidden = !i->visible(group, filter_string);
+        const bool hidden = !i->visible(group, filter_string);
         if (!hidden && i->update(row, sort_column, update_list, this)) {
             resort = true;
         }
@@ -594,7 +594,7 @@ QVariant ViewModel::data(const QModelIndex &index, int role) const
         return QVariant();
     }
 
-    Item *item = reinterpret_cast<Item *>(index.internalPointer());
+    const Item *item = reinterpret_cast<Item *>(index.internalPointer());
     if (!item) {
         return QVariant();
     }
@@ -643,8 +643,8 @@ bool ViewModel::setData(const QModelIndex &index, const QVariant &value, int rol
         return false;
     }
 
-    QString name = value.toString();
-    Item *item = reinterpret_cast<Item *>(index.internalPointer());
+    const QString name = value.toString();
+    const Item *item = reinterpret_cast<Item *>(index.internalPointer());
     if (!item) {
         return false;
     }
@@ -694,7 +694,7 @@ QMimeData *ViewModel::mimeData(const QModelIndexList &indexes) const
 
         const bt::TorrentInterface *ti = torrentFromIndex(index);
         if (ti) {
-            QString hash = ti->getInfoHash().toString();
+            const QString hash = ti->getInfoHash().toString();
             if (!hashes.contains(hash)) {
                 hashes.append(hash);
             }
@@ -765,7 +765,7 @@ bt::TorrentInterface *ViewModel::torrentFromRow(int index) const
 
 void ViewModel::allTorrents(QList<bt::TorrentInterface *> &tlist) const
 {
-    for (Item *item : std::as_const(torrents)) {
+    for (const Item *item : std::as_const(torrents)) {
         if (item->visible(group, filter_string)) {
             tlist.append(item->tc);
         }
@@ -785,7 +785,7 @@ bool ViewModel::removeRows(int row, int count, const QModelIndex &parent)
     Q_UNUSED(parent);
     beginRemoveRows(QModelIndex(), row, row + count - 1);
     for (int i = 0; i < count; i++) {
-        Item *item = torrents[row + i];
+        const Item *item = torrents[row + i];
         delete item;
     }
     torrents.remove(row, count);

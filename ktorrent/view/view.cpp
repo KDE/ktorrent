@@ -91,7 +91,7 @@ View::View(Core *core, GUI *gui, QWidget *parent)
     header_menu->addSection(i18n("Columns"));
 
     for (int i = 0; i < model->columnCount(QModelIndex()); i++) {
-        QString col = model->headerData(i, Qt::Horizontal, Qt::DisplayRole).toString();
+        const QString col = model->headerData(i, Qt::Horizontal, Qt::DisplayRole).toString();
         QAction *act = new QAction(col, header_menu);
         header_menu->addAction(act);
         act->setCheckable(true);
@@ -293,7 +293,7 @@ void View::updateActions()
     QList<bt::TorrentInterface *> sel;
     getSelection(sel);
 
-    bool qm_enabled = !Settings::manuallyControlTorrents();
+    const bool qm_enabled = !Settings::manuallyControlTorrents();
     bool en_start = false;
     bool en_stop = false;
     bool en_remove = false;
@@ -421,10 +421,10 @@ void View::forceStartTorrents()
         return;
     }
 
-    QueueManager *qm = core->getQueueManager();
+    const QueueManager *qm = core->getQueueManager();
     if (qm->enabled()) {
         // Give everybody in the selection a high priority
-        int prio = qm->count();
+        const int prio = qm->count();
         int idx = 0;
         for (bt::TorrentInterface *tc : std::as_const(sel)) {
             tc->setPriority(prio + sel.count() - idx++);
@@ -463,16 +463,16 @@ void View::removeTorrents()
             const TorrentStats &s = tc->getStats();
             bool data_to = false;
             if (!s.completed) {
-                QString msg = i18n(
+                const QString msg = i18n(
                     "The torrent <b>%1</b> has not finished downloading, "
                     "do you want to delete the incomplete data, too?",
                     tc->getDisplayName());
-                int ret = KMessageBox::questionTwoActionsCancel(this,
-                                                                msg,
-                                                                i18n("Remove Download"),
-                                                                KGuiItem(i18n("Delete Data")),
-                                                                KGuiItem(i18n("Keep Data")),
-                                                                KStandardGuiItem::cancel());
+                const int ret = KMessageBox::questionTwoActionsCancel(this,
+                                                                      msg,
+                                                                      i18n("Remove Download"),
+                                                                      KGuiItem(i18n("Delete Data")),
+                                                                      KGuiItem(i18n("Keep Data")),
+                                                                      KStandardGuiItem::cancel());
                 if (ret == KMessageBox::Cancel) {
                     return;
                 } else if (ret == KMessageBox::PrimaryAction) {
@@ -493,11 +493,11 @@ void View::removeTorrentsAndData()
     }
 
     QStringList names;
-    for (bt::TorrentInterface *tc : std::as_const(sel)) {
+    for (const bt::TorrentInterface *tc : std::as_const(sel)) {
         names.append(tc->getDisplayName());
     }
 
-    QString msg = i18n("You will lose all the downloaded data of the following torrents. Are you sure you want to do this?");
+    const QString msg = i18n("You will lose all the downloaded data of the following torrents. Are you sure you want to do this?");
     if (KMessageBox::warningTwoActionsList(this, msg, names, i18n("Remove Torrent"), KStandardGuiItem::remove(), KStandardGuiItem::cancel())
         == KMessageBox::PrimaryAction) {
         core->remove(sel, true);
@@ -552,7 +552,7 @@ void View::previewTorrents()
 {
     QList<bt::TorrentInterface *> sel;
     getSelection(sel);
-    for (bt::TorrentInterface *tc : std::as_const(sel)) {
+    for (const bt::TorrentInterface *tc : std::as_const(sel)) {
         if (tc->readyForPreview() && !tc->getStats().multi_file_torrent) {
             openUrl(QUrl::fromLocalFile(tc->getStats().output_path));
         }
@@ -563,7 +563,7 @@ void View::openDataDir()
 {
     QList<bt::TorrentInterface *> sel;
     getSelection(sel);
-    for (bt::TorrentInterface *tc : std::as_const(sel)) {
+    for (const bt::TorrentInterface *tc : std::as_const(sel)) {
         if (tc->getStats().multi_file_torrent) {
             openUrl(QUrl::fromLocalFile(tc->getStats().output_path));
         } else {
@@ -576,7 +576,7 @@ void View::openTorDir()
 {
     QList<bt::TorrentInterface *> sel;
     getSelection(sel);
-    for (bt::TorrentInterface *tc : std::as_const(sel)) {
+    for (const bt::TorrentInterface *tc : std::as_const(sel)) {
         openUrl(QUrl::fromLocalFile(tc->getTorDir()));
     }
 }
@@ -590,7 +590,7 @@ void View::moveData()
     }
 
     QString recentDirClass;
-    QString dir =
+    const QString dir =
         QFileDialog::getExistingDirectory(this,
                                           i18n("Select a directory to move the data to."),
                                           KFileWidget::getStartUrl(QUrl(QStringLiteral("kfiledialog:///saveTorrentData")), recentDirClass).toLocalFile());
@@ -646,7 +646,7 @@ void View::renameTorrent()
         return;
     }
 
-    QModelIndex idx = indices.front();
+    const QModelIndex idx = indices.front();
     QTreeView::edit(model->index(idx.row(), 0));
     Q_EMIT editingItem(true);
 }
@@ -684,7 +684,7 @@ void View::showHeaderMenu(const QPoint &pos)
 
 void View::getSelection(QList<bt::TorrentInterface *> &sel)
 {
-    QModelIndexList indices = selectionModel()->selectedRows();
+    const QModelIndexList indices = selectionModel()->selectedRows();
     model->torrentsFromIndexList(indices, sel);
 }
 
@@ -700,7 +700,7 @@ void View::restoreState(const QByteArray &state)
     QMap<QAction *, int>::iterator i = column_idx_map.begin();
     while (i != column_idx_map.end()) {
         QAction *act = i.key();
-        bool hidden = header()->isSectionHidden(i.value());
+        const bool hidden = header()->isSectionHidden(i.value());
         act->setChecked(!hidden);
         if (!hidden && header()->sectionSize(i.value()) == 0) {
             header()->resizeSection(i.value(), 20);
@@ -723,7 +723,7 @@ void View::onCurrentItemChanged(const QModelIndex &current, const QModelIndex & 
 
 void View::onHeaderMenuItemTriggered(QAction *act)
 {
-    int idx = column_idx_map[act];
+    const int idx = column_idx_map[act];
     if (act->isChecked()) {
         header()->showSection(idx);
     } else {
@@ -746,7 +746,7 @@ void View::closeEditor(QWidget *editor, QAbstractItemDelegate::EndEditHint hint)
 
 bool View::edit(const QModelIndex &index, EditTrigger trigger, QEvent *event)
 {
-    bool ret = QTreeView::edit(index, trigger, event);
+    const bool ret = QTreeView::edit(index, trigger, event);
     if (ret) {
         Q_EMIT editingItem(true);
     }
@@ -760,7 +760,7 @@ void View::onDoubleClicked(const QModelIndex &index)
         return;
     }
 
-    bt::TorrentInterface *tc = model->torrentFromIndex(index);
+    const bt::TorrentInterface *tc = model->torrentFromIndex(index);
     if (tc) {
         if (tc->getStats().multi_file_torrent) {
             openUrl(QUrl::fromLocalFile(tc->getStats().output_path));
@@ -800,7 +800,7 @@ void View::onGroupRemoved(Group *g)
     }
 
     gui->getTorrentActivity()->part()->unplugActionList(QStringLiteral("view_groups_list"));
-    QMap<Group *, QAction *>::iterator i = group_actions.find(g);
+    const QMap<Group *, QAction *>::iterator i = group_actions.find(g);
     if (i != group_actions.end()) {
         delete i.value();
         group_actions.erase(i);
@@ -811,7 +811,7 @@ void View::onGroupRemoved(Group *g)
 
 void View::onGroupRenamed(Group *g)
 {
-    QMap<Group *, QAction *>::iterator j = group_actions.find(g);
+    const QMap<Group *, QAction *>::iterator j = group_actions.find(g);
     if (j != group_actions.end()) {
         j.value()->setText(g->groupName());
     }
@@ -819,7 +819,7 @@ void View::onGroupRenamed(Group *g)
 
 void View::addToGroupItemTriggered()
 {
-    QAction *s = (QAction *)sender();
+    const QAction *s = (QAction *)sender();
     Group *g = nullptr;
     QMap<Group *, QAction *>::iterator j = group_actions.begin();
     while (j != group_actions.end() && !g) {
@@ -862,7 +862,7 @@ void View::copyTorrentURL()
         return;
     }
 
-    bt::TorrentInterface *tc = sel.front();
+    const bt::TorrentInterface *tc = sel.front();
     if (!tc->loadUrl().isValid()) {
         return;
     }
@@ -884,13 +884,14 @@ void View::exportTorrent()
     QList<bt::TorrentInterface *> sel;
     getSelection(sel);
     if (sel.count() == 1) {
-        bt::TorrentInterface *tc = sel.front();
+        const bt::TorrentInterface *tc = sel.front();
 
         QString recentDirClass;
-        QString fn = QFileDialog::getSaveFileName(gui,
-                                                  QString(),
-                                                  KFileWidget::getStartUrl(QUrl(QLatin1String("kfiledialog:///exportTorrent")), recentDirClass).toLocalFile(),
-                                                  kt::TorrentFileFilter(false));
+        const QString fn =
+            QFileDialog::getSaveFileName(gui,
+                                         QString(),
+                                         KFileWidget::getStartUrl(QUrl(QLatin1String("kfiledialog:///exportTorrent")), recentDirClass).toLocalFile(),
+                                         kt::TorrentFileFilter(false));
 
         if (fn.isEmpty()) {
             return;

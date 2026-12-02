@@ -78,7 +78,7 @@ void ShutdownPlugin::shutdownComputer()
 void ShutdownPlugin::lock()
 {
     Out(SYS_GEN | LOG_NOTICE) << "Locking screen ..." << endl;
-    QString interface(QStringLiteral("org.freedesktop.ScreenSaver"));
+    const QString interface(QStringLiteral("org.freedesktop.ScreenSaver"));
     org::freedesktop::ScreenSaver screensaver(interface, QStringLiteral("/ScreenSaver"), QDBusConnection::sessionBus());
     screensaver.Lock();
 }

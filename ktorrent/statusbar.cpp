@@ -31,8 +31,8 @@ StatusBar::StatusBar(QWidget *parent)
     , dht_tasks(0)
     , dht_on(false)
 {
-    QString s = i18n("Speed down: %1 / up: %2", BytesPerSecToString((double)down_speed), BytesPerSecToString((double)up_speed));
-    QString t = i18n("Transferred down: %1 / up: %2", BytesToString(down_transfer), BytesToString(up_transfer));
+    const QString s = i18n("Speed down: %1 / up: %2", BytesPerSecToString((double)down_speed), BytesPerSecToString((double)up_speed));
+    const QString t = i18n("Transferred down: %1 / up: %2", BytesToString(down_transfer), BytesToString(up_transfer));
 
     dht_status = new QLabel(i18n("DHT: off"), this);
     dht_status->setFrameShape(QFrame::Box);
@@ -64,7 +64,7 @@ void StatusBar::updateSpeed(bt::Uint32 up, bt::Uint32 down)
 
     up_speed = up;
     down_speed = down;
-    QString s = i18n("Speed down: %1 / up: %2", BytesPerSecToString((double)down_speed), BytesPerSecToString((double)up_speed));
+    const QString s = i18n("Speed down: %1 / up: %2", BytesPerSecToString((double)down_speed), BytesPerSecToString((double)up_speed));
     speed->setText(s);
 }
 
@@ -76,7 +76,7 @@ void StatusBar::updateTransfer(bt::Uint64 up, bt::Uint64 down)
 
     up_transfer = up;
     down_transfer = down;
-    QString t = i18n("Transferred down: %1 / up: %2", BytesToString(down_transfer), BytesToString(up_transfer));
+    const QString t = i18n("Transferred down: %1 / up: %2", BytesToString(down_transfer), BytesToString(up_transfer));
     transfer->setText(t);
 }
 

@@ -14,7 +14,7 @@ namespace kt
 {
 static bool ValidCharacter(const QChar &c)
 {
-    ushort u = c.unicode();
+    const ushort u = c.unicode();
     return (u >= 'a' && u <= 'z') || (u >= 'A' && u <= 'Z') || (u >= '0' && u <= '9') || (u == '_');
 }
 
@@ -30,7 +30,7 @@ static bool ValidDBusName(const QString &s)
     }
 
     for (int i = 0; i < s.length(); i++) {
-        QChar c = ret[i];
+        const QChar c = ret[i];
         if (!ValidCharacter(c)) {
             return false;
         }
@@ -54,7 +54,7 @@ DBusGroup::DBusGroup(Group *g, GroupManager *gman, QObject *parent)
             }
         }
     }
-    QString path = QStringLiteral("/group/") + name;
+    const QString path = QStringLiteral("/group/") + name;
     QDBusConnection::sessionBus().registerObject(path, this, QDBusConnection::ExportScriptableSlots | QDBusConnection::ExportScriptableSignals);
 }
 

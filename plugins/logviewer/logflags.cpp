@@ -23,7 +23,7 @@ namespace kt
 LogFlags::LogFlags()
 {
     updateFlags();
-    LogSystemManager &lsman = LogSystemManager::instance();
+    const LogSystemManager &lsman = LogSystemManager::instance();
     connect(&lsman, &bt::LogSystemManager::registered, this, &LogFlags::registered);
     connect(&lsman, &bt::LogSystemManager::unregisted, this, &LogFlags::unregistered);
 }
@@ -49,7 +49,7 @@ bool LogFlags::checkFlags(unsigned int arg)
 
 void LogFlags::updateFlags()
 {
-    KConfigGroup cfg = KSharedConfig::openConfig()->group(QStringLiteral("LogFlags"));
+    const KConfigGroup cfg = KSharedConfig::openConfig()->group(QStringLiteral("LogFlags"));
     log_flags.clear();
     const LogSystemManager &lsman = LogSystemManager::instance();
     for (LogSystemManager::const_iterator i = lsman.begin(); i != lsman.end(); i++) {
@@ -147,7 +147,7 @@ bool LogFlags::setData(const QModelIndex &index, const QVariant &value, int role
         return false;
     }
 
-    bt::Uint32 flag = value.toUInt();
+    const bt::Uint32 flag = value.toUInt();
     if (flag != LOG_ALL && flag != LOG_NONE && flag != LOG_DEBUG && flag != LOG_NOTICE && flag != LOG_IMPORTANT) {
         return false;
     }
@@ -214,7 +214,7 @@ QString LogFlags::flagToString(bt::Uint32 flag) const
 
 void LogFlags::registered(const QString &sys)
 {
-    KConfigGroup cfg = KSharedConfig::openConfig()->group(QStringLiteral("LogFlags"));
+    const KConfigGroup cfg = KSharedConfig::openConfig()->group(QStringLiteral("LogFlags"));
 
     LogSystemManager &lsman = LogSystemManager::instance();
     LogFlag f;

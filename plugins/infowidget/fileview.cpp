@@ -166,7 +166,7 @@ void FileView::changeTC(bt::TorrentInterface *tc)
 
         view->setRootIsDecorated(!show_list_of_files && tc->getStats().multi_file_torrent);
         if (!show_list_of_files) {
-            auto i = expanded_state_map.constFind(tc);
+            const auto i = expanded_state_map.constFind(tc);
             if (i != expanded_state_map.constEnd()) {
                 model->loadExpandedState(proxy_model, view, i.value());
             } else {
@@ -198,7 +198,7 @@ void FileView::showContextMenu(const QPoint &p)
         return;
     }
 
-    bt::TorrentInterface *tc = curr_tc.data();
+    const bt::TorrentInterface *tc = curr_tc.data();
     const TorrentStats &s = tc->getStats();
 
     QModelIndexList sel = view->selectionModel()->selectedRows();
@@ -223,8 +223,8 @@ void FileView::showContextMenu(const QPoint &p)
         return;
     }
 
-    QModelIndex item = proxy_model->mapToSource(sel.front());
-    bt::TorrentFileInterface *file = model->indexToFile(item);
+    const QModelIndex item = proxy_model->mapToSource(sel.front());
+    const bt::TorrentFileInterface *file = model->indexToFile(item);
 
     download_first_action->setEnabled(false);
     download_last_action->setEnabled(false);
@@ -286,7 +286,7 @@ void FileView::open()
 void FileView::rename()
 {
     QModelIndexList selectedIndexes = view->selectionModel()->selectedRows();
-    QModelIndex index = proxy_model->mapToSource(selectedIndexes.first());
+    const QModelIndex index = proxy_model->mapToSource(selectedIndexes.first());
 
     QString path = preview_path;
     // if it ends with dir separator then QUrl::fileName() will be empty
@@ -294,8 +294,8 @@ void FileView::rename()
         path.removeLast();
     }
 
-    QUrl url{QUrl::fromUserInput(path)};
-    KFileItem item(url);
+    const QUrl url{QUrl::fromUserInput(path)};
+    const KFileItem item(url);
     auto renameDialog = new KIO::RenameFileDialog(KFileItemList({item}), nullptr);
     renameDialog->open();
     connect(renameDialog, &KIO::RenameFileDialog::renamingFinished, this, [this, index](const QList<QUrl> &urls) {
@@ -352,9 +352,9 @@ void FileView::deleteFiles()
         }
     }
 
-    QString msg = i18np("You will lose all data in this file, are you sure you want to do this?",
-                        "You will lose all data in these files, are you sure you want to do this?",
-                        n);
+    const QString msg = i18np("You will lose all data in this file, are you sure you want to do this?",
+                              "You will lose all data in these files, are you sure you want to do this?",
+                              n);
 
     if (KMessageBox::warningTwoActions(nullptr, msg, QString(), KStandardGuiItem::del(), KStandardGuiItem::cancel()) == KMessageBox::PrimaryAction) {
         changePriority(EXCLUDED);
@@ -373,7 +373,7 @@ void FileView::moveFiles()
         QMap<bt::TorrentFileInterface *, QString> moves;
 
         QString recentDirClass;
-        QString dir =
+        const QString dir =
             QFileDialog::getExistingDirectory(this,
                                               i18n("Select a directory to move the data to."),
                                               KFileWidget::getStartUrl(QUrl(QLatin1String("kfiledialog:///saveTorrentData")), recentDirClass).toLocalFile());
@@ -400,7 +400,7 @@ void FileView::moveFiles()
         }
     } else {
         QString recentDirClass;
-        QString dir =
+        const QString dir =
             QFileDialog::getExistingDirectory(this,
                                               i18n("Select a directory to move the data to."),
                                               KFileWidget::getStartUrl(QUrl(QStringLiteral("kfiledialog:///saveTorrentData")), recentDirClass).toLocalFile());
@@ -419,7 +419,7 @@ void FileView::moveFiles()
 
 void FileView::expandCollapseTree(const QModelIndex &idx, bool expand)
 {
-    int rowCount = proxy_model->rowCount(idx);
+    const int rowCount = proxy_model->rowCount(idx);
     for (int i = 0; i < rowCount; i++) {
         const QModelIndex &ridx = proxy_model->index(i, 0, idx);
         if (proxy_model->hasChildren(ridx)) {
@@ -465,7 +465,7 @@ void FileView::onDoubleClicked(const QModelIndex &index)
     int fileIndex = 0;
 
     if (s.multi_file_torrent) {
-        bt::TorrentFileInterface *file = model->indexToFile(proxy_model->mapToSource(index));
+        const bt::TorrentFileInterface *file = model->indexToFile(proxy_model->mapToSource(index));
         if (!file) {
             // directory
             pathToOpen = s.output_path + model->dirPath(proxy_model->mapToSource(index));
@@ -524,15 +524,15 @@ void FileView::saveState(KSharedConfigPtr cfg)
     }
 
     KConfigGroup g = cfg->group(QStringLiteral("FileView"));
-    QByteArray s = view->header()->saveState();
+    const QByteArray s = view->header()->saveState();
     g.writeEntry("state", s.toBase64());
     g.writeEntry("show_list_of_files", show_list_of_files);
 }
 
 void FileView::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("FileView"));
-    QByteArray s = g.readEntry("state", QByteArray());
+    const KConfigGroup g = cfg->group(QStringLiteral("FileView"));
+    const QByteArray s = g.readEntry("state", QByteArray());
     if (!s.isEmpty()) {
         QHeaderView *v = view->header();
         v->restoreState(QByteArray::fromBase64(s));
@@ -540,7 +540,7 @@ void FileView::loadState(KSharedConfigPtr cfg)
         header_state_loaded = true;
     }
 
-    bool show_list = g.readEntry("show_list_of_files", false);
+    const bool show_list = g.readEntry("show_list_of_files", false);
     if (show_list_of_files != show_list) {
         setShowListOfFiles(show_list);
     }
@@ -567,7 +567,7 @@ void FileView::setShowListOfFiles(bool on)
         return;
     }
 
-    QByteArray header_state = view->header()->saveState();
+    const QByteArray header_state = view->header()->saveState();
     show_list_of_files = on;
     if (!curr_tc) {
         // no torrent, but still need to change the model
@@ -603,7 +603,7 @@ void FileView::setShowListOfFiles(bool on)
     view->header()->restoreState(header_state);
 
     if (!on) {
-        auto i = expanded_state_map.constFind(tc);
+        const auto i = expanded_state_map.constFind(tc);
         if (i != expanded_state_map.constEnd()) {
             model->loadExpandedState(proxy_model, view, i.value());
         } else {
@@ -660,7 +660,7 @@ void FileView::checkFile()
         bt::Uint32 from = curr_tc.data()->getStats().total_chunks;
         bt::Uint32 to = 0;
         for (const QModelIndex &idx : sel) {
-            bt::TorrentFileInterface *tfi = model->indexToFile(proxy_model->mapToSource(idx));
+            const bt::TorrentFileInterface *tfi = model->indexToFile(proxy_model->mapToSource(idx));
             if (!tfi) {
                 continue;
             }

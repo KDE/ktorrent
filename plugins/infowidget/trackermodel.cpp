@@ -83,12 +83,12 @@ QVariant TrackerModel::data(const QModelIndex &index, int role) const
         return QVariant();
     }
 
-    Item *item = (Item *)index.internalPointer();
+    const Item *item = (Item *)index.internalPointer();
     if (!item) {
         return QVariant();
     }
 
-    bt::TrackerInterface *trk = item->trk;
+    const bt::TrackerInterface *trk = item->trk;
 
     const Column column{index.column()};
     if (role == Qt::CheckStateRole && column == Column::URL) {
@@ -111,7 +111,7 @@ bool TrackerModel::setData(const QModelIndex &index, const QVariant &value, int 
     }
 
     if (role == Qt::CheckStateRole) {
-        QUrl url = trackers.at(index.row())->trk->trackerURL();
+        const QUrl url = trackers.at(index.row())->trk->trackerURL();
         tc->getTrackersList()->setTrackerEnabled(url, (Qt::CheckState)value.toUInt() == Qt::Checked);
         return true;
     }
@@ -151,7 +151,7 @@ void TrackerModel::addTrackers(QList<bt::TrackerInterface *> &tracker_list)
         return;
     }
 
-    int row = trackers.count();
+    const int row = trackers.count();
     for (bt::TrackerInterface *trk : std::as_const(tracker_list)) {
         trackers.append(new Item(trk));
     }
@@ -173,8 +173,8 @@ bool TrackerModel::removeRows(int row, int count, const QModelIndex &parent)
     beginRemoveRows(QModelIndex(), row, row + count - 1);
     if (tc) {
         for (int i = 0; i < count; i++) {
-            Item *item = trackers.takeAt(row);
-            QUrl url = item->trk->trackerURL();
+            const Item *item = trackers.takeAt(row);
+            const QUrl url = item->trk->trackerURL();
             tc->getTrackersList()->removeTracker(url);
             delete item;
         }
@@ -276,7 +276,7 @@ QVariant TrackerModel::Item::displayData(Column column) const
     case Column::TIMES_DOWNLOADED:
         return times_downloaded >= 0 ? times_downloaded : QVariant();
     case Column::NEXT_UPDATE: {
-        int secs = time_to_next_update;
+        const int secs = time_to_next_update;
         if (secs) {
             return QTime(0, 0, 0, 0).addSecs(secs).toString(QStringLiteral("mm:ss"));
         } else {

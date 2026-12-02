@@ -70,7 +70,7 @@ LinkDownloader::~LinkDownloader()
 void LinkDownloader::downloadFinished(KJob *j)
 {
     unregisterJob();
-    KIO::StoredTransferJob *job = (KIO::StoredTransferJob *)j;
+    const KIO::StoredTransferJob *job = (KIO::StoredTransferJob *)j;
     if (job->error()) {
         Out(SYS_SYN | LOG_NOTICE) << "Failed to download " << url.toDisplayString() << " : " << job->errorString() << endl;
         if (verbose) {
@@ -99,7 +99,7 @@ void LinkDownloader::downloadFinished(KJob *j)
         return;
     }
     {
-        QMimeType data_type = QMimeDatabase().mimeTypeForData(job->data());
+        const QMimeType data_type = QMimeDatabase().mimeTypeForData(job->data());
         if (data_type.isValid() && data_type.name().contains(QStringLiteral("html"))) {
             handleHtmlPage(job->data());
         } else {
@@ -145,7 +145,7 @@ bool LinkDownloader::isTorrent(const QByteArray &data) const
 void LinkDownloader::handleHtmlPage(const QByteArray &data)
 {
     QRegExp rx(QLatin1String("href\\s*=\"([^\"]*)\""), Qt::CaseInsensitive);
-    QString str(QString::fromUtf8(data));
+    const QString str(QString::fromUtf8(data));
     int pos = 0;
     while ((pos = rx.indexIn(str, pos)) != -1) {
         QString href_link = rx.cap(1);
@@ -239,7 +239,7 @@ void LinkDownloader::tryNextLink()
 void LinkDownloader::torrentDownloadFinished(KJob *j)
 {
     unregisterJob();
-    KIO::StoredTransferJob *job = (KIO::StoredTransferJob *)j;
+    const KIO::StoredTransferJob *job = (KIO::StoredTransferJob *)j;
     if (j->error()) {
         if (links.count() == 0) {
             Out(SYS_SYN | LOG_NOTICE) << "Failed to download torrent: " << job->errorString() << endl;

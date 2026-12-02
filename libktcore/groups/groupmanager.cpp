@@ -189,7 +189,7 @@ QStringList GroupManager::customGroupNames()
 
 void GroupManager::saveGroups()
 {
-    QString fn = kt::DataDir() + QStringLiteral("groups");
+    const QString fn = kt::DataDir() + QStringLiteral("groups");
     bt::File fptr;
     if (!fptr.open(fn, QStringLiteral("wb"))) {
         bt::Out(SYS_GEN | LOG_DEBUG) << "Cannot open " << fn << " : " << fptr.errorString() << bt::endl;
@@ -214,7 +214,7 @@ void GroupManager::saveGroups()
 
 void GroupManager::loadGroups()
 {
-    QString fn = kt::DataDir() + QStringLiteral("groups");
+    const QString fn = kt::DataDir() + QStringLiteral("groups");
     bt::File fptr;
     if (!fptr.open(fn, QStringLiteral("rb"))) {
         bt::Out(SYS_GEN | LOG_DEBUG) << "Cannot open " << fn << " : " << fptr.errorString() << bt::endl;
@@ -222,7 +222,7 @@ void GroupManager::loadGroups()
     }
 
     try {
-        Uint32 fs = bt::FileSize(fn);
+        const Uint32 fs = bt::FileSize(fn);
         QByteArray data(fs, 0);
         fptr.read(data.data(), fs);
 

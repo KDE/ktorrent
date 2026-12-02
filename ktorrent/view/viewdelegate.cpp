@@ -88,9 +88,9 @@ ViewDelegate::~ViewDelegate()
 void ViewDelegate::extend(bt::TorrentInterface *tc, kt::Extender *widget, bool close_similar)
 {
     ExtenderBox *ext = nullptr;
-    ExtItr itr = extenders.find(tc);
+    const ExtItr itr = extenders.find(tc);
     if (itr == extenders.end()) {
-        QAbstractItemView *aiv = qobject_cast<QAbstractItemView *>(parent());
+        const QAbstractItemView *aiv = qobject_cast<QAbstractItemView *>(parent());
         ext = new ExtenderBox(aiv->viewport());
         extenders.insert(tc, ext);
     } else {
@@ -112,7 +112,7 @@ void ViewDelegate::extend(bt::TorrentInterface *tc, kt::Extender *widget, bool c
 
 void ViewDelegate::closeExtenders(bt::TorrentInterface *tc)
 {
-    ExtItr itr = extenders.find(tc);
+    const ExtItr itr = extenders.find(tc);
     if (itr != extenders.end()) {
         ExtenderBox *ext = itr.value();
         ext->clear();
@@ -126,7 +126,7 @@ void ViewDelegate::closeExtenders(bt::TorrentInterface *tc)
 
 void ViewDelegate::closeExtender(bt::TorrentInterface *tc, Extender *ext)
 {
-    ExtItr itr = extenders.find(tc);
+    const ExtItr itr = extenders.find(tc);
     if (itr != extenders.end()) {
         ExtenderBox *box = itr.value();
         box->remove(ext);
@@ -177,7 +177,7 @@ QSize ViewDelegate::maybeExtendedSize(const QStyleOptionViewItem &option, const 
         return size;
     }
 
-    ExtCItr itr = extenders.find(tc);
+    const ExtCItr itr = extenders.find(tc);
     const QWidget *ext = itr == extenders.end() ? nullptr : itr.value();
     if (!ext) {
         return size;
@@ -185,8 +185,8 @@ QSize ViewDelegate::maybeExtendedSize(const QStyleOptionViewItem &option, const 
 
     // add extender height to maximum height of any column in our row
     int item_height = size.height();
-    int row = index.row();
-    int this_column = index.column();
+    const int row = index.row();
+    const int this_column = index.column();
 
     // this is quite slow, but Qt is smart about when to call sizeHint().
     for (int column = 0; model->columnCount() < column; column++) {
@@ -194,7 +194,7 @@ QSize ViewDelegate::maybeExtendedSize(const QStyleOptionViewItem &option, const 
             continue;
         }
 
-        QModelIndex neighborIndex(index.sibling(row, column));
+        const QModelIndex neighborIndex(index.sibling(row, column));
         if (neighborIndex.isValid()) {
             item_height = std::max(item_height, QStyledItemDelegate::sizeHint(option, neighborIndex).height());
         }
@@ -234,7 +234,7 @@ void ViewDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
     }
 
     QWidget *extender = extenders[tc];
-    int extenderHeight = extender->sizeHint().height();
+    const int extenderHeight = extender->sizeHint().height();
 
     // an extender is present - make two rectangles: one to paint the original item, one for the extender
     QStyleOptionViewItem extOption(option);
@@ -260,8 +260,8 @@ void ViewDelegate::updateEditorGeometry(QWidget *editor, const QStyleOptionViewI
     if (!tc || !extenders.contains(tc)) {
         QStyledItemDelegate::updateEditorGeometry(editor, option, index);
     } else {
-        QWidget *extender = extenders[tc];
-        int extenderHeight = extender->sizeHint().height();
+        const QWidget *extender = extenders[tc];
+        const int extenderHeight = extender->sizeHint().height();
 
         QStyleOptionViewItem itemOption(option);
         initStyleOption(&itemOption, index);
@@ -276,7 +276,7 @@ QRect ViewDelegate::extenderRect(QWidget *extender, const QStyleOptionViewItem &
     rect.setTop(rect.bottom() + 1 - extender->sizeHint().height());
 
     rect.setLeft(0);
-    if (QTreeView *tv = qobject_cast<QTreeView *>(parent())) {
+    if (const QTreeView *tv = qobject_cast<QTreeView *>(parent())) {
         int steps = 0;
         for (QModelIndex idx(index.parent()); idx.isValid(); idx = idx.parent()) {
             steps++;
@@ -289,7 +289,7 @@ QRect ViewDelegate::extenderRect(QWidget *extender, const QStyleOptionViewItem &
         rect.setLeft(steps * tv->indentation());
     }
 
-    QAbstractScrollArea *container = qobject_cast<QAbstractScrollArea *>(parent());
+    const QAbstractScrollArea *container = qobject_cast<QAbstractScrollArea *>(parent());
     rect.setRight(container->viewport()->width() - 1);
     return rect;
 }
@@ -321,7 +321,7 @@ bool ViewDelegate::extended(bt::TorrentInterface *tc) const
 
 void ViewDelegate::hideExtender(bt::TorrentInterface *tc)
 {
-    ExtItr i = extenders.find(tc);
+    const ExtItr i = extenders.find(tc);
     if (i != extenders.end()) {
         i.value()->hide();
     }
@@ -332,7 +332,7 @@ void ViewDelegate::paintProgressBar(QPainter *painter, const QStyleOptionViewIte
     // first fill the cell background
     QApplication::style()->drawPrimitive(QStyle::PE_PanelItemViewItem, &option, painter);
 
-    int progress = index.data().toInt();
+    const int progress = index.data().toInt();
 
     QStyleOptionProgressBar progressBarOption;
     progressBarOption.palette = option.palette;

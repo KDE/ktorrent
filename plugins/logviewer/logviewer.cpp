@@ -89,7 +89,7 @@ void LogViewer::processPending()
     }
 
     for (const QString &line : std::as_const(tmp)) {
-        QTextCharFormat fm = output->currentCharFormat();
+        const QTextCharFormat fm = output->currentCharFormat();
         output->append(line);
         output->setCurrentCharFormat(fm);
     }
@@ -120,7 +120,7 @@ void LogViewer::showMenu(const QPoint &pos)
 void LogViewer::suspend(bool on)
 {
     suspended = on;
-    QTextCharFormat fm = output->currentCharFormat();
+    const QTextCharFormat fm = output->currentCharFormat();
     if (on) {
         output->append(i18n("<font color=\"#FF0000\">Logging output suspended</font>"));
     } else {

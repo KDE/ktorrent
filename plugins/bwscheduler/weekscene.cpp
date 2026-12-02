@@ -44,7 +44,7 @@ qreal LongestDayWidth(const QFontMetricsF &fm)
 {
     qreal wd = 0;
     for (int i = 1; i <= 7; i++) {
-        qreal w = fm.horizontalAdvance(QLocale::system().dayName(i));
+        const qreal w = fm.horizontalAdvance(QLocale::system().dayName(i));
         if (w > wd) {
             wd = w;
         }
@@ -54,7 +54,7 @@ qreal LongestDayWidth(const QFontMetricsF &fm)
 
 void WeekScene::updateStatusText(int up, int down, bool suspended, bool enabled)
 {
-    static KFormat format;
+    static const KFormat format;
     QString msg;
     if (suspended) {
         msg = i18n("Current schedule: suspended");
@@ -78,7 +78,7 @@ void WeekScene::updateStatusText(int up, int down, bool suspended, bool enabled)
 void WeekScene::addCalendar()
 {
     QGraphicsTextItem *tmp = addText(QStringLiteral("Dinges"));
-    QFontMetricsF fm(tmp->font());
+    const QFontMetricsF fm(tmp->font());
     removeItem(tmp);
     delete tmp;
 
@@ -92,19 +92,19 @@ void WeekScene::addCalendar()
     status->setPos(QPointF(0, 0));
     status->setZValue(2);
 
-    QPen pen(SchedulerPluginSettings::scheduleLineColor());
-    QBrush brush(SchedulerPluginSettings::scheduleBackgroundColor());
+    const QPen pen(SchedulerPluginSettings::scheduleLineColor());
+    const QBrush brush(SchedulerPluginSettings::scheduleBackgroundColor());
 
     for (int i = 0; i < 7; i++) {
         QGraphicsRectItem *item = addRect(xoff + day_width * i, yoff, day_width, 24 * hour_height, pen, brush);
         item->setZValue(1);
 
-        QString day = QLocale::system().dayName(i + 1);
+        const QString day = QLocale::system().dayName(i + 1);
 
         // make sure day is centered in the middle of the column
-        qreal dlen = fm.horizontalAdvance(day);
-        qreal mid = xoff + day_width * (i + 0.5);
-        qreal start = mid - dlen * 0.5;
+        const qreal dlen = fm.horizontalAdvance(day);
+        const qreal mid = xoff + day_width * (i + 0.5);
+        const qreal start = mid - dlen * 0.5;
 
         QGraphicsTextItem *t = addText(day);
         t->setPos(QPointF(start, fm.height() + 5));
@@ -141,14 +141,14 @@ void WeekScene::addCalendar()
 
 QGraphicsItem *WeekScene::addScheduleItem(ScheduleItem *item)
 {
-    QTime midnight(0, 0, 0, 0);
-    qreal x = xoff + (item->start_day - 1) * day_width;
+    const QTime midnight(0, 0, 0, 0);
+    const qreal x = xoff + (item->start_day - 1) * day_width;
     //      qreal min_h = hour_height / 60.0;
-    qreal y = timeToY(item->start);
-    qreal ye = timeToY(item->end);
+    const qreal y = timeToY(item->start);
+    const qreal ye = timeToY(item->end);
 
-    QRectF rect(x, y, day_width * (item->end_day - item->start_day + 1), ye - y);
-    QRectF cst(xoff, yoff, 7 * day_width, 24 * hour_height);
+    const QRectF rect(x, y, day_width * (item->end_day - item->start_day + 1), ye - y);
+    const QRectF cst(xoff, yoff, 7 * day_width, 24 * hour_height);
     ScheduleGraphicsItem *gi = new ScheduleGraphicsItem(item, rect, cst, this);
     addItem(gi);
     gi->update(rect);
@@ -184,23 +184,23 @@ void WeekScene::mousePressEvent(QGraphicsSceneMouseEvent *ev)
 
 qreal WeekScene::timeToY(const QTime &time)
 {
-    QTime midnight(0, 0, 0, 0);
-    qreal min_h = hour_height / 60.0;
+    const QTime midnight(0, 0, 0, 0);
+    const qreal min_h = hour_height / 60.0;
     return (midnight.secsTo(time) / 60.0) * min_h + yoff;
 }
 
 QTime WeekScene::yToTime(qreal y)
 {
     y = y - yoff; // get rid of offset
-    qreal min_h = hour_height / 60.0;
+    const qreal min_h = hour_height / 60.0;
     return QTime(0, 0, 0, 0).addSecs((y / min_h) * 60);
 }
 
 void WeekScene::itemMoved(ScheduleItem *item, const QPointF &np)
 {
-    QTime start = yToTime(np.y());
-    int d = item->start.secsTo(item->end); // duration in seconds
-    QTime end = start.addSecs(d);
+    const QTime start = yToTime(np.y());
+    const int d = item->start.secsTo(item->end); // duration in seconds
+    const QTime end = start.addSecs(d);
 
     int start_day = 1 + floor((np.x() + day_width * 0.5 - xoff) / day_width);
     if (start_day < 1) {
@@ -224,11 +224,11 @@ bool WeekScene::validMove(ScheduleItem *item, const QPointF &np)
         return true;
     }
 
-    QTime start = yToTime(np.y());
-    int d = item->start.secsTo(item->end); // duration in seconds
-    QTime end = start.addSecs(d);
+    const QTime start = yToTime(np.y());
+    const int d = item->start.secsTo(item->end); // duration in seconds
+    const QTime end = start.addSecs(d);
 
-    int start_day = 1 + floor((np.x() + day_width * 0.5 - xoff) / day_width);
+    const int start_day = 1 + floor((np.x() + day_width * 0.5 - xoff) / day_width);
     int end_day = start_day + (item->end_day - item->start_day);
     if (end_day > 7) {
         end_day = 7;
@@ -238,8 +238,8 @@ bool WeekScene::validMove(ScheduleItem *item, const QPointF &np)
 
 void WeekScene::itemResized(ScheduleItem *item, const QRectF &r)
 {
-    QTime start = yToTime(r.y());
-    QTime end = yToTime(r.y() + r.height());
+    const QTime start = yToTime(r.y());
+    const QTime end = yToTime(r.y() + r.height());
 
     int start_day = 1 + floor((r.x() + day_width * 0.5 - xoff) / day_width);
     int end_day = 1 + floor((r.x() + r.width() - day_width * 0.5 - xoff) / day_width);
@@ -260,24 +260,24 @@ void WeekScene::itemResized(ScheduleItem *item, const QRectF &r)
 
 bool WeekScene::validResize(ScheduleItem *item, const QRectF &r)
 {
-    QTime start = yToTime(r.y());
-    QTime end = yToTime(r.y() + r.height());
+    const QTime start = yToTime(r.y());
+    const QTime end = yToTime(r.y() + r.height());
     return schedule->validModify(item, start, end, item->start_day, item->end_day);
 }
 
 void WeekScene::itemChanged(ScheduleItem *item, QGraphicsItem *gi)
 {
     ScheduleGraphicsItem *sgi = (ScheduleGraphicsItem *)gi;
-    qreal x = xoff + (item->start_day - 1) * day_width;
-    qreal y = timeToY(item->start);
-    qreal ye = timeToY(item->end);
+    const qreal x = xoff + (item->start_day - 1) * day_width;
+    const qreal y = timeToY(item->start);
+    const qreal ye = timeToY(item->end);
     sgi->update(QRectF(x, y, day_width * (item->end_day - item->start_day + 1), ye - y));
 }
 
 void WeekScene::colorsChanged()
 {
     QPen pen(SchedulerPluginSettings::scheduleLineColor());
-    QBrush brush(SchedulerPluginSettings::scheduleBackgroundColor());
+    const QBrush brush(SchedulerPluginSettings::scheduleBackgroundColor());
 
     for (QGraphicsLineItem *line : std::as_const(lines)) {
         line->setPen(pen);

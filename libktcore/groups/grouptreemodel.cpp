@@ -70,8 +70,8 @@ bool GroupTreeModel::setData(const QModelIndex &index, const QVariant &value, in
         return false;
     }
 
-    Group *group = item->group;
-    QString new_name = value.toString();
+    const Group *group = item->group;
+    const QString new_name = value.toString();
     if (new_name.isEmpty() || gman->find(new_name)) {
         return false;
     }
@@ -94,7 +94,7 @@ int GroupTreeModel::rowCount(const QModelIndex &parent) const
         return 1;
     }
 
-    Item *item = (Item *)parent.internalPointer();
+    const Item *item = (Item *)parent.internalPointer();
     if (!item) {
         return 0;
     } else {
@@ -108,7 +108,7 @@ QModelIndex GroupTreeModel::parent(const QModelIndex &child) const
         return QModelIndex();
     }
 
-    Item *item = (Item *)child.internalPointer();
+    const Item *item = (Item *)child.internalPointer();
     if (!item || !item->parent) {
         return QModelIndex();
     } else {
@@ -127,7 +127,7 @@ QModelIndex GroupTreeModel::index(int row, int column, const QModelIndex &parent
         return QModelIndex();
     }
 
-    auto childItr = std::find_if(item->children.begin(), item->children.end(), [=](const auto &child) {
+    const auto childItr = std::find_if(item->children.begin(), item->children.end(), [=](const auto &child) {
         return child.row == row;
     });
 
@@ -173,7 +173,7 @@ Qt::ItemFlags GroupTreeModel::flags(const QModelIndex &index) const
         return Qt::NoItemFlags;
     }
 
-    Item *item = (Item *)index.internalPointer();
+    const Item *item = (Item *)index.internalPointer();
     if (item && item->group && !item->group->isStandardGroup()) {
         return Qt::ItemIsEnabled | Qt::ItemIsEditable | Qt::ItemIsDropEnabled;
     } else {
@@ -195,13 +195,13 @@ void GroupTreeModel::groupRemoved(Group *g)
 
 Group *GroupTreeModel::groupForIndex(const QModelIndex &index) const
 {
-    Item *item = (Item *)index.internalPointer();
+    const Item *item = (Item *)index.internalPointer();
     return item ? item->group : nullptr;
 }
 
 QModelIndex GroupTreeModel::findGroup(Group *g)
 {
-    QModelIndex idx = index(0, 0);
+    const QModelIndex idx = index(0, 0);
     return root.findGroup(g, idx);
 }
 
@@ -257,12 +257,12 @@ GroupTreeModel::Item::Item(const QString &name, kt::GroupTreeModel::Item *parent
 void GroupTreeModel::Item::insert(Group *g, const QModelIndex &idx)
 {
     QString group_path = g->groupPath();
-    QString item_path = path();
+    const QString item_path = path();
     if (!group_path.startsWith(item_path)) {
         return;
     }
 
-    QString remainder = group_path.remove(0, item_path.size());
+    const QString remainder = group_path.remove(0, item_path.size());
     if (remainder.isEmpty()) {
         group = g;
     } else {
@@ -273,9 +273,9 @@ void GroupTreeModel::Item::insert(Group *g, const QModelIndex &idx)
             child_name = remainder.section(QLatin1Char('/'), 1, 1);
         }
 
-        auto i = std::find(children.begin(), children.end(), child_name);
+        const auto i = std::find(children.begin(), children.end(), child_name);
         if (i == children.end()) {
-            int npos = children.size();
+            const int npos = children.size();
             model->beginInsertRows(idx, npos, npos);
             children.emplace_back(child_name, this, npos, model);
             children.back().insert(g, model->index(npos, 0, idx));
@@ -288,13 +288,13 @@ void GroupTreeModel::Item::insert(Group *g, const QModelIndex &idx)
 
 void GroupTreeModel::Item::insert(const QString &name, const QString &p, const QModelIndex &idx)
 {
-    QString item_path = path();
+    const QString item_path = path();
     if (!p.startsWith(item_path)) {
         return;
     }
 
     QString tmp = p;
-    QString remainder = tmp.remove(0, item_path.size());
+    const QString remainder = tmp.remove(0, item_path.size());
     if (remainder.isEmpty()) {
         display_name = name;
     } else {
@@ -305,9 +305,9 @@ void GroupTreeModel::Item::insert(const QString &name, const QString &p, const Q
             child_name = remainder.section(QLatin1Char('/'), 1, 1);
         }
 
-        auto i = std::find(children.begin(), children.end(), child_name);
+        const auto i = std::find(children.begin(), children.end(), child_name);
         if (i == children.end()) {
-            int npos = children.size();
+            const int npos = children.size();
             model->beginInsertRows(idx, npos, npos);
             children.emplace_back(child_name, this, npos, model);
             children.back().insert(name, p, model->index(npos, 0, idx));
@@ -321,20 +321,20 @@ void GroupTreeModel::Item::insert(const QString &name, const QString &p, const Q
 void GroupTreeModel::Item::remove(kt::Group *g, const QModelIndex &idx)
 {
     QString group_path = g->groupPath();
-    QString item_path = path();
+    const QString item_path = path();
     if (!group_path.startsWith(item_path)) {
         return;
     }
 
-    QString remainder = group_path.remove(0, item_path.size());
+    const QString remainder = group_path.remove(0, item_path.size());
     if (remainder.count(QLatin1Char('/')) == 1) {
-        auto i = std::find(children.begin(), children.end(), remainder.mid(1));
+        const auto i = std::find(children.begin(), children.end(), remainder.mid(1));
         if (i != children.end()) {
             model->removeRows(i->row, 1, idx);
         }
     } else {
-        QString child_name = remainder.section(QLatin1Char('/'), 1, 1);
-        auto i = std::find(children.begin(), children.end(), child_name);
+        const QString child_name = remainder.section(QLatin1Char('/'), 1, 1);
+        const auto i = std::find(children.begin(), children.end(), child_name);
         if (i != children.end()) {
             i->remove(g, model->index(i->row, 0, idx));
         }
@@ -393,9 +393,9 @@ QModelIndex GroupTreeModel::Item::findGroup(Group *g, const QModelIndex &idx)
 
 void GroupTreeModel::Item::dump()
 {
-    QString p = path();
-    int indentation = p.count(QLatin1Char('/')) - 1;
-    QString indent = QStringLiteral("\t").repeated(indentation);
+    const QString p = path();
+    const int indentation = p.count(QLatin1Char('/')) - 1;
+    const QString indent = QStringLiteral("\t").repeated(indentation);
     Out(SYS_GEN | LOG_DEBUG) << indent << path() << endl;
     if (group) {
         Out(SYS_GEN | LOG_DEBUG) << indent << group->groupName() << endl;

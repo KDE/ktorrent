@@ -80,7 +80,7 @@ void WebSeedsTab::addWebSeed()
     }
 
     bt::TorrentInterface *tc = curr_tc.data();
-    QUrl url(m_webseed->text());
+    const QUrl url(m_webseed->text());
     if (tc && url.isValid() && (url.scheme() == "http"_L1 || url.scheme() == "https"_L1)) {
         if (tc->addWebSeed(url)) {
             model->changeTC(tc);
@@ -138,7 +138,7 @@ void WebSeedsTab::selectionChanged(const QItemSelection &selected, const QItemSe
 
 void WebSeedsTab::onWebSeedTextChanged(const QString &ws)
 {
-    QUrl url(ws);
+    const QUrl url(ws);
     m_add->setEnabled(!curr_tc.isNull() && url.isValid() && (url.scheme() == "http"_L1 || url.scheme() == "https"_L1));
 }
 
@@ -152,14 +152,14 @@ void WebSeedsTab::update()
 void WebSeedsTab::saveState(KSharedConfigPtr cfg)
 {
     KConfigGroup g = cfg->group(QStringLiteral("WebSeedsTab"));
-    QByteArray s = m_webseed_list->header()->saveState();
+    const QByteArray s = m_webseed_list->header()->saveState();
     g.writeEntry("state", s.toBase64());
 }
 
 void WebSeedsTab::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("WebSeedsTab"));
-    QByteArray s = QByteArray::fromBase64(g.readEntry("state", QByteArray()));
+    const KConfigGroup g = cfg->group(QStringLiteral("WebSeedsTab"));
+    const QByteArray s = QByteArray::fromBase64(g.readEntry("state", QByteArray()));
     if (!s.isEmpty()) {
         m_webseed_list->header()->restoreState(s);
     }

@@ -57,7 +57,7 @@ StatusTab::StatusTab(QWidget *parent)
     connect(use_time_limit, &QCheckBox::toggled, this, &StatusTab::useTimeLimitToggled);
     connect(time_limit, &QDoubleSpinBox::valueChanged, this, &StatusTab::maxTimeChanged);
 
-    int h = (int)ceil(fontMetrics().height() * 1.25);
+    const int h = (int)ceil(fontMetrics().height() * 1.25);
     downloaded_bar->setFixedHeight(h);
     availability_bar->setFixedHeight(h);
 
@@ -111,7 +111,7 @@ void StatusTab::changeTC(bt::TorrentInterface *tc)
 
         comments->setText(words.join(QStringLiteral(" ")));
 
-        float ratio = tc->getMaxShareRatio();
+        const float ratio = tc->getMaxShareRatio();
         if (ratio > 0) {
             use_ratio_limit->setChecked(true);
             ratio_limit->setValue(ratio);
@@ -122,7 +122,7 @@ void StatusTab::changeTC(bt::TorrentInterface *tc)
             ratio_limit->setEnabled(false);
         }
 
-        float hours = tc->getMaxSeedTime();
+        const float hours = tc->getMaxSeedTime();
         if (hours > 0) {
             time_limit->setEnabled(true);
             use_time_limit->setChecked(true);
@@ -152,13 +152,13 @@ void StatusTab::update()
         return;
     }
 
-    bt::TorrentInterface *tc = curr_tc.data();
+    const bt::TorrentInterface *tc = curr_tc.data();
     const bt::TorrentStats &s = tc->getStats();
 
     downloaded_bar->updateBar();
     availability_bar->updateBar();
 
-    float ratio = s.shareRatio();
+    const float ratio = s.shareRatio();
     if (!ratio_limit->hasFocus()) {
         maxRatioUpdate();
     }
@@ -167,7 +167,7 @@ void StatusTab::update()
         maxSeedTimeUpdate();
     }
 
-    static QLocale locale;
+    static const QLocale locale;
     share_ratio->setText(QStringLiteral("<font color=\"%1\">%2</font>")
                              .arg(ratio <= Settings::greenRatio() ? QStringLiteral("#ff0000") : QStringLiteral("#1c9a1c"))
                              .arg(locale.toString(ratio, 'f', 2)));
@@ -176,7 +176,7 @@ void StatusTab::update()
     if (secs == 0) {
         avg_up_speed->setText(BytesPerSecToString(0));
     } else {
-        double r = (double)s.bytes_uploaded;
+        const double r = (double)s.bytes_uploaded;
         avg_up_speed->setText(BytesPerSecToString(r / secs));
     }
 
@@ -217,13 +217,13 @@ void StatusTab::useRatioLimitToggled(bool state)
         tc->setMaxShareRatio(0.00f);
         ratio_limit->setValue(0.00f);
     } else {
-        float msr = tc->getMaxShareRatio();
+        const float msr = tc->getMaxShareRatio();
         if (msr == 0.00f) {
             tc->setMaxShareRatio(1.00f);
             ratio_limit->setValue(1.00f);
         }
 
-        float sr = tc->getStats().shareRatio();
+        const float sr = tc->getStats().shareRatio();
         if (sr >= 1.00f) {
             // always add 1 to max share ratio to prevent stopping if torrent is running.
             tc->setMaxShareRatio(sr + 1.00f);
@@ -238,7 +238,7 @@ void StatusTab::maxRatioUpdate()
         return;
     }
 
-    float ratio = curr_tc.data()->getMaxShareRatio();
+    const float ratio = curr_tc.data()->getMaxShareRatio();
     if (ratio > 0.00f) {
         // only update when needed
         if (ratio_limit->isEnabled() && use_ratio_limit->isChecked() && ratio_limit->value() == ratio) {
@@ -266,7 +266,7 @@ void StatusTab::maxSeedTimeUpdate()
         return;
     }
 
-    float time = curr_tc.data()->getMaxSeedTime();
+    const float time = curr_tc.data()->getMaxSeedTime();
     if (time > 0.00f) {
         // only update when needed
         if (time_limit->isEnabled() && use_time_limit->isChecked() && time_limit->value() == time) {
@@ -297,9 +297,9 @@ void StatusTab::useTimeLimitToggled(bool on)
     bt::TorrentInterface *tc = curr_tc.data();
     time_limit->setEnabled(on);
     if (on) {
-        Uint32 dl = tc->getRunningTimeDL();
-        Uint32 ul = tc->getRunningTimeUL();
-        float hours = (ul - dl) / 3600.0f + 1.0; // add one hour to current seed time to not stop immediately
+        const Uint32 dl = tc->getRunningTimeDL();
+        const Uint32 ul = tc->getRunningTimeUL();
+        const float hours = (ul - dl) / 3600.0f + 1.0; // add one hour to current seed time to not stop immediately
         time_limit->setValue(hours);
         tc->setMaxSeedTime(hours);
     } else {

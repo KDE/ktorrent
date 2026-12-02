@@ -74,8 +74,8 @@ void MagnetGeneratorPlugin::generateMagnet()
         return;
     }
 
-    QUrl dn(tor->getStats().torrent_name);
-    SHA1Hash ih(tor->getInfoHash());
+    const QUrl dn(tor->getStats().torrent_name);
+    const SHA1Hash ih(tor->getInfoHash());
 
     QString uri = QStringLiteral("magnet:?xt=urn:btih:") + ih.toString();
 
@@ -92,7 +92,7 @@ void MagnetGeneratorPlugin::generateMagnet()
     if (MagnetGeneratorPluginSettings::torrenttracker()) {
         QList<bt::TrackerInterface *> trackers = tor->getTrackersList()->getTrackers();
         if (!trackers.isEmpty()) {
-            Tracker *trk = (Tracker *)trackers.first();
+            const Tracker *trk = (Tracker *)trackers.first();
 
             uri += QLatin1String("&tr=") + QString::fromLatin1(QUrl::toPercentEncoding(QUrl(trk->trackerURL()).toString(), QByteArrayLiteral("{}"), nullptr));
         }

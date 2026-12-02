@@ -58,12 +58,12 @@ TorrentFileTreeModel::Node::~Node()
 
 void TorrentFileTreeModel::Node::insert(const QString &path, bt::TorrentFileInterface *file, bt::Uint32 num_chunks)
 {
-    int p = path.indexOf(bt::DirSeparator());
+    const int p = path.indexOf(bt::DirSeparator());
     if (p == -1) {
         // the file is part of this directory
         children.append(new Node(this, file, path, num_chunks));
     } else {
-        QString subdir = path.left(p);
+        const QString subdir = path.left(p);
         for (Node *n : std::as_const(children)) {
             if (n->name == subdir) {
                 n->insert(path.mid(p + 1), file, num_chunks);
@@ -206,8 +206,8 @@ Qt::CheckState TorrentFileTreeModel::Node::checkState(const bt::TorrentInterface
         bool found_checked = false;
         bool found_unchecked = false;
         // directory
-        for (Node *n : std::as_const(children)) {
-            Qt::CheckState s = n->checkState(tc);
+        for (const Node *n : std::as_const(children)) {
+            const Qt::CheckState s = n->checkState(tc);
             if (s == Qt::PartiallyChecked) {
                 return s;
             } else if (s == Qt::Checked) {
@@ -241,7 +241,7 @@ void TorrentFileTreeModel::Node::saveExpandedState(const QModelIndex &index,
     enc->write((Uint32)(tv->isExpanded(pm->mapFromSource(index)) ? 1 : 0));
 
     int idx = 0;
-    for (Node *n : std::as_const(children)) {
+    for (const Node *n : std::as_const(children)) {
         if (!n->file) {
             enc->write(n->name.toUtf8());
             enc->beginDict();
@@ -266,13 +266,13 @@ void TorrentFileTreeModel::Node::loadExpandedState(const QModelIndex &index,
         return;
     }
 
-    BValueNode *v = dict->getValue("expanded");
+    const BValueNode *v = dict->getValue("expanded");
     if (v) {
         tv->setExpanded(pm->mapFromSource(index), v->data().toInt() == 1);
     }
 
     int idx = 0;
-    for (Node *n : std::as_const(children)) {
+    for (const Node *n : std::as_const(children)) {
         if (!n->file) {
             if (BDictNode *d = dict->getDict(n->name.toUtf8())) {
                 n->loadExpandedState(real_model->index(idx, 0, index), real_model, pm, tv, d);
@@ -332,7 +332,7 @@ void TorrentFileTreeModel::changeTorrent(bt::TorrentInterface *tc)
 
 void TorrentFileTreeModel::constructTree()
 {
-    bt::Uint32 num_chunks = tc->getStats().total_chunks;
+    const bt::Uint32 num_chunks = tc->getStats().total_chunks;
     if (!root) {
         root = new Node(nullptr, tc->getUserModifiedFileName(), num_chunks);
     }
@@ -362,7 +362,7 @@ int TorrentFileTreeModel::rowCount(const QModelIndex &parent) const
         return 1;
     }
 
-    Node *n = (Node *)parent.internalPointer();
+    const Node *n = (Node *)parent.internalPointer();
     return n->children.count();
 }
 
@@ -461,7 +461,7 @@ QModelIndex TorrentFileTreeModel::parent(const QModelIndex &index) const
         return QModelIndex();
     }
 
-    Node *child = static_cast<Node *>(index.internalPointer());
+    const Node *child = static_cast<Node *>(index.internalPointer());
     if (!child) {
         return QModelIndex();
     }
@@ -480,7 +480,7 @@ QModelIndex TorrentFileTreeModel::index(int row, int column, const QModelIndex &
         return QModelIndex();
     }
 
-    Node *p = nullptr;
+    const Node *p = nullptr;
 
     if (!parent.isValid()) {
         return createIndex(row, column, root);
@@ -501,7 +501,7 @@ bool TorrentFileTreeModel::setCheckState(const QModelIndex &index, Qt::CheckStat
         return false;
     }
 
-    Node *n = static_cast<Node *>(index.internalPointer());
+    const Node *n = static_cast<Node *>(index.internalPointer());
     if (!n) {
         return false;
     }
@@ -538,7 +538,7 @@ bool TorrentFileTreeModel::setCheckState(const QModelIndex &index, Qt::CheckStat
         }
         Q_EMIT dataChanged(createIndex(index.row(), 0), createIndex(index.row(), columnCount(index) - 1));
 
-        QModelIndex parent = index.parent();
+        const QModelIndex parent = index.parent();
         if (parent.isValid()) {
             Q_EMIT dataChanged(parent, parent); // parent needs to be updated to
         }
@@ -665,7 +665,7 @@ void TorrentFileTreeModel::invertCheck(const QModelIndex &idx)
         return;
     }
 
-    Node *n = static_cast<Node *>(idx.internalPointer());
+    const Node *n = static_cast<Node *>(idx.internalPointer());
     if (!n) {
         return;
     }
@@ -734,7 +734,7 @@ bt::TorrentFileInterface *TorrentFileTreeModel::indexToFile(const QModelIndex &i
         return nullptr;
     }
 
-    Node *n = (Node *)idx.internalPointer();
+    const Node *n = (Node *)idx.internalPointer();
     if (!n) {
         return nullptr;
     }
@@ -771,7 +771,7 @@ void TorrentFileTreeModel::changePriority(const QModelIndexList &indexes, bt::Pr
     }
 
     for (const QModelIndex &idx : indexes) {
-        Node *n = (Node *)idx.internalPointer();
+        const Node *n = (Node *)idx.internalPointer();
         if (!n) {
             continue;
         }

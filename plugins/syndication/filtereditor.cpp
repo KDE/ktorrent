@@ -59,9 +59,9 @@ FilterEditor::FilterEditor(Filter *filter, FilterList *filters, FeedList *feeds,
     m_se_no_duplicates->setEnabled(filter->useSeasonAndEpisodeMatching());
     m_se_no_duplicates->setChecked(filter->noDuplicateSeasonAndEpisodeMatches());
 
-    QString group = filter->group();
+    const QString group = filter->group();
     GroupManager *gman = core->getGroupManager();
-    QStringList groups = gman->customGroupNames();
+    const QStringList groups = gman->customGroupNames();
 
     m_add_to_group->setChecked(!group.isEmpty() && groups.count() > 0);
     m_add_to_group->setEnabled(groups.count() > 0);
@@ -71,7 +71,7 @@ FilterEditor::FilterEditor(Filter *filter, FilterList *filters, FeedList *feeds,
         m_group->setCurrentIndex(groups.indexOf(group));
     }
 
-    QString dl = filter->downloadLocation();
+    const QString dl = filter->downloadLocation();
     m_use_custom_download_location->setChecked(!dl.isEmpty());
     m_custom_download_location->setEnabled(!dl.isEmpty());
     if (!dl.isEmpty()) {
@@ -79,7 +79,7 @@ FilterEditor::FilterEditor(Filter *filter, FilterList *filters, FeedList *feeds,
     }
     m_custom_download_location->setMode(KFile::Directory);
 
-    QString mloc = filter->moveOnCompletionLocation();
+    const QString mloc = filter->moveOnCompletionLocation();
     m_move_on_completion->setChecked(!mloc.isEmpty());
     m_move_on_completion_location->setEnabled(!mloc.isEmpty());
     if (!mloc.isEmpty()) {
@@ -217,14 +217,14 @@ void FilterEditor::applyOnFilter(Filter *f)
 
     f->clearWordMatches();
     for (int i = 0; i < m_word_matches->count(); i++) {
-        QString p = m_word_matches->text(i);
+        const QString p = m_word_matches->text(i);
         f->addWordMatch(QRegExp(p, filter->caseSensitive() ? Qt::CaseSensitive : Qt::CaseInsensitive));
     }
     f->setUseRegularExpressions(m_reg_exp_syntax->isChecked());
 
     f->clearExclusionPatterns();
     for (int i = 0; i < m_exclusion_patterns->count(); i++) {
-        QString p = m_exclusion_patterns->text(i);
+        const QString p = m_exclusion_patterns->text(i);
         f->addExclusionPattern(QRegExp(p, filter->exclusionCaseSensitive() ? Qt::CaseSensitive : Qt::CaseInsensitive));
     }
     f->setExclusionUseRegularExpressions(m_exclusion_reg_exp->isChecked());
@@ -232,7 +232,7 @@ void FilterEditor::applyOnFilter(Filter *f)
 
 void FilterEditor::onOK()
 {
-    Filter *tmp = filters->filterByName(m_name->text());
+    const Filter *tmp = filters->filterByName(m_name->text());
     if (tmp && tmp != filter) {
         KMessageBox::error(this, i18n("There already is a filter named %1, filter names must be unique.", m_name->text()));
         return;
@@ -257,7 +257,7 @@ TestFilterModel::~TestFilterModel()
 
 bool TestFilterModel::filterAcceptsRow(int source_row, const QModelIndex &source_parent) const
 {
-    Syndication::ItemPtr item = feed_model->itemForIndex(feed_model->index(source_row, 0, source_parent));
+    const Syndication::ItemPtr item = feed_model->itemForIndex(feed_model->index(source_row, 0, source_parent));
     if (!item) {
         return true;
     } else {

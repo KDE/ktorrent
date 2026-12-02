@@ -60,7 +60,7 @@ bool IPFilterList::parseIPWithWildcards(const QString &str, bt::Uint32 &start, b
             mask |= 0xFF000000 >> (8 * i);
         } else {
             bool ok = false;
-            bt::Uint32 n = ip_comps[i].toUInt(&ok);
+            const bt::Uint32 n = ip_comps[i].toUInt(&ok);
             if (!ok || n > 255) {
                 return false;
             }
@@ -103,7 +103,7 @@ bool IPFilterList::addIPRange(const QString &str)
         return false;
     }
 
-    Entry e = {str, start.toIPv4Address(), end.toIPv4Address()};
+    const Entry e = {str, start.toIPv4Address(), end.toIPv4Address()};
     ip_list.append(e);
     insertRow(ip_list.count());
     return true;
@@ -111,9 +111,9 @@ bool IPFilterList::addIPRange(const QString &str)
 
 bool IPFilterList::add(const QString &str)
 {
-    int pos = ip_list.count();
+    const int pos = ip_list.count();
     beginInsertRows(QModelIndex(), pos, pos + 1);
-    bool ret = addIPRange(str) || addIP(str);
+    const bool ret = addIPRange(str) || addIP(str);
     endInsertRows();
     return ret;
 }
@@ -165,7 +165,7 @@ bool IPFilterList::setData(const QModelIndex &index, const QVariant &value, int 
     }
 
     Entry &e = ip_list[index.row()];
-    QString str = value.toString();
+    const QString str = value.toString();
     QStringList range = str.split(QLatin1Char('-'));
     if (range.count() != 2) {
         if (!parseIPWithWildcards(str, e.start, e.end)) {

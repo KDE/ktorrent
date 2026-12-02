@@ -131,7 +131,7 @@ QVariant PlayList::data(const QModelIndex &index, int role) const
         }
     }
 
-    TagLib::Tag *tag = ref->tag();
+    const TagLib::Tag *tag = ref->tag();
     if (!tag) {
         if (column == Column::TITLE) {
             return QFileInfo(file.path()).fileName();
@@ -143,7 +143,7 @@ QVariant PlayList::data(const QModelIndex &index, int role) const
     if (role == Qt::DisplayRole || role == Qt::UserRole) {
         switch (column) {
         case Column::TITLE: {
-            QString title = TStringToQString(tag->title());
+            const QString title = TStringToQString(tag->title());
             return title.isEmpty() ? QFileInfo(file.path()).fileName() : title;
         }
         case Column::ARTIST:
@@ -210,7 +210,7 @@ Qt::DropActions PlayList::supportedDropActions() const
 
 Qt::ItemFlags PlayList::flags(const QModelIndex &index) const
 {
-    Qt::ItemFlags defaultFlags = QAbstractItemModel::flags(index);
+    const Qt::ItemFlags defaultFlags = QAbstractItemModel::flags(index);
 
     if (index.isValid()) {
         return Qt::ItemIsDragEnabled | Qt::ItemIsDropEnabled | defaultFlags;
@@ -322,7 +322,7 @@ void PlayList::load(const QString &file)
     QTextStream in(&fptr);
     std::vector<PlayListItem> new_files;
     while (!in.atEnd()) {
-        QString file = in.readLine();
+        const QString file = in.readLine();
         auto ref = std::make_unique<TagLib::FileRef>(QFile::encodeName(file).data(), true, TagLib::AudioProperties::Fast);
         new_files.emplace_back(collection->find(file), std::move(ref));
     }

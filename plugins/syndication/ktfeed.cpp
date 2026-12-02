@@ -83,7 +83,7 @@ QDateTime Feed::getLastUpdated() const
 
 void Feed::save()
 {
-    QString file = dir + QStringLiteral("info");
+    const QString file = dir + QStringLiteral("info");
     File fptr;
     if (!fptr.open(file, QStringLiteral("wt"))) {
         Out(SYS_SYN | LOG_DEBUG) << "Failed to open " << file << " : " << fptr.errorString() << endl;
@@ -98,7 +98,7 @@ void Feed::save()
     }
     enc.write("filters");
     enc.beginList();
-    for (Filter *f : std::as_const(filters)) {
+    for (const Filter *f : std::as_const(filters)) {
         enc.write(f->filterID().toUtf8());
     }
     enc.end();
@@ -112,7 +112,7 @@ void Feed::save()
     enc.beginList();
     QMap<Filter *, QList<SeasonEpisodeItem>>::iterator i = downloaded_se_items.begin();
     while (i != downloaded_se_items.end()) {
-        Filter *f = i.key();
+        const Filter *f = i.key();
         const QList<SeasonEpisodeItem> &se = i.value();
         enc.write(f->filterID().toUtf8());
         enc.beginList();
@@ -133,14 +133,14 @@ void Feed::save()
 
 void Feed::load(FilterList *filter_list)
 {
-    QString file = dir + QStringLiteral("info");
+    const QString file = dir + QStringLiteral("info");
     QFile fptr(file);
     if (!fptr.open(QIODevice::ReadOnly)) {
         Out(SYS_SYN | LOG_DEBUG) << "Failed to open " << file << " : " << fptr.errorString() << endl;
         return;
     }
 
-    QByteArray data = fptr.readAll();
+    const QByteArray data = fptr.readAll();
     BDecoder dec(data, false);
     const std::unique_ptr<BDictNode> dict = dec.decodeDict();
     if (!dict) {
@@ -299,7 +299,7 @@ void Feed::removeFilter(Filter *f)
 
 bool Feed::needToDownload(Syndication::ItemPtr item, Filter *filter)
 {
-    bool m = filter->match(item);
+    const bool m = filter->match(item);
     if ((m && filter->downloadMatching()) || (!m && filter->downloadNonMatching())) {
         if (filter->useSeasonAndEpisodeMatching() && filter->noDuplicateSeasonAndEpisodeMatches()) {
             int s = 0;
@@ -310,7 +310,7 @@ bool Feed::needToDownload(Syndication::ItemPtr item, Filter *filter)
             } else {
                 // If we have already downloaded this season and episode, return
                 QList<SeasonEpisodeItem> &ses = downloaded_se_items[filter];
-                SeasonEpisodeItem se(s, e);
+                const SeasonEpisodeItem se(s, e);
                 if (ses.contains(se)) {
                     return false;
                 }
@@ -367,7 +367,7 @@ bool Feed::itemDownloadResponse(const QUrl &url, Status status)
     case Status::OK:
         // download complete
         {
-            auto attempted_item = tried_loading.take(url);
+            const auto attempted_item = tried_loading.take(url);
             loaded.insert(attempted_item.item_id);
             save();
             break;
@@ -535,7 +535,7 @@ QString Feed::filterNamesString() const
         return i18n("None");
     }
     QStringList names;
-    for (Filter *f : std::as_const(filters)) {
+    for (const Filter *f : std::as_const(filters)) {
         names << f->filterName();
     }
     return names.join(QStringLiteral(", "));

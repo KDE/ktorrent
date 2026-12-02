@@ -77,8 +77,8 @@ SpeedLimitsDlg::SpeedLimitsDlg(bt::TorrentInterface *current, Core *core, QWidge
 
         if (itr != qman->end()) {
             QItemSelectionModel *sel = m_speed_limits_view->selectionModel();
-            QModelIndex midx = pm->mapFromSource(model->index(idx, 0));
-            QModelIndex midx2 = pm->mapFromSource(model->index(idx, 4));
+            const QModelIndex midx = pm->mapFromSource(model->index(idx, 0));
+            const QModelIndex midx2 = pm->mapFromSource(model->index(idx, 4));
             sel->select(QItemSelection(midx, midx2), QItemSelectionModel::Select);
             m_speed_limits_view->scrollTo(midx);
         }
@@ -92,22 +92,22 @@ SpeedLimitsDlg::~SpeedLimitsDlg()
 void SpeedLimitsDlg::saveState()
 {
     KConfigGroup g = KSharedConfig::openConfig()->group(QStringLiteral("SpeedLimitsDlg"));
-    QByteArray s = m_speed_limits_view->header()->saveState();
+    const QByteArray s = m_speed_limits_view->header()->saveState();
     g.writeEntry("view_state", s.toBase64());
     g.writeEntry("size", size());
 }
 
 void SpeedLimitsDlg::loadState()
 {
-    KConfigGroup g = KSharedConfig::openConfig()->group(QStringLiteral("SpeedLimitsDlg"));
-    QByteArray s = QByteArray::fromBase64(g.readEntry("view_state", QByteArray()));
+    const KConfigGroup g = KSharedConfig::openConfig()->group(QStringLiteral("SpeedLimitsDlg"));
+    const QByteArray s = QByteArray::fromBase64(g.readEntry("view_state", QByteArray()));
     if (!s.isEmpty()) {
         m_speed_limits_view->header()->restoreState(s);
         m_speed_limits_view->header()->setSortIndicatorShown(true);
         m_speed_limits_view->header()->setSectionsClickable(true);
     }
 
-    QSize ws = g.readEntry("size", size());
+    const QSize ws = g.readEntry("size", size());
     resize(ws);
 }
 

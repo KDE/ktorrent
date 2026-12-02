@@ -70,10 +70,10 @@ bool Filter::getSeasonAndEpisode(const QString &title, int &season, int &episode
 
     for (const QString &format : std::as_const(se_formats)) {
         QRegExp exp(format, Qt::CaseInsensitive);
-        int pos = exp.indexIn(title);
+        const int pos = exp.indexIn(title);
         if (pos > -1) {
-            QString s = exp.cap(1); // Season
-            QString e = exp.cap(2); // Episode
+            const QString s = exp.cap(1); // Season
+            const QString e = exp.cap(2); // Episode
             bool ok = false;
             season = s.toInt(&ok);
             if (!ok) {
@@ -174,7 +174,7 @@ bool Filter::match(Syndication::ItemPtr item)
         }
 
         if (no_duplicate_se_matches) {
-            MatchedSeasonAndEpisode se = {season, episode};
+            const MatchedSeasonAndEpisode se = {season, episode};
             if (se_matches.contains(se)) {
                 return false;
             }
@@ -208,7 +208,7 @@ void Filter::removeExclusionPattern(const QRegExp &exp)
 
 bool Filter::stringToRange(const QString &s, Range &r)
 {
-    QString tmp = s.trimmed(); // Get rid of whitespace
+    const QString tmp = s.trimmed(); // Get rid of whitespace
     if (tmp.contains(QLatin1Char('-'))) {
         // It's a range
         QStringList parts = s.split(QStringLiteral("-"));
@@ -217,13 +217,13 @@ bool Filter::stringToRange(const QString &s, Range &r)
         }
 
         bool ok = false;
-        int start = parts[0].trimmed().toInt(&ok);
+        const int start = parts[0].trimmed().toInt(&ok);
         if (!ok || start < 0) {
             return false;
         }
 
         ok = false;
-        int end = parts[1].trimmed().toInt(&ok);
+        const int end = parts[1].trimmed().toInt(&ok);
         if (!ok || end < 0) {
             return false;
         }
@@ -233,7 +233,7 @@ bool Filter::stringToRange(const QString &s, Range &r)
     } else {
         // It's a number
         bool ok = false;
-        int num = tmp.toInt(&ok);
+        const int num = tmp.toInt(&ok);
         if (!ok || num < 0) {
             return false;
         }
@@ -330,7 +330,7 @@ void Filter::save(bt::BEncoder &enc)
 
 bool Filter::load(bt::BDictNode *dict)
 {
-    BValueNode *vn = dict->getValue("name");
+    const BValueNode *vn = dict->getValue("name");
     if (!vn) {
         return false;
     }

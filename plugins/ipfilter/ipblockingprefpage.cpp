@@ -96,7 +96,7 @@ void IPBlockingPrefPage::loadSettings()
 
 void IPBlockingPrefPage::downloadClicked()
 {
-    QUrl url = kcfg_filterURL->url();
+    const QUrl url = kcfg_filterURL->url();
 
     // block GUI so you cannot do stuff during conversion
     m_download->setEnabled(false);
@@ -173,9 +173,9 @@ void IPBlockingPrefPage::updateAutoUpdate()
         return;
     }
 
-    KConfigGroup g = KSharedConfig::openConfig()->group(QStringLiteral("IPFilterAutoUpdate"));
-    bool ok = g.readEntry("last_update_ok", true);
-    QDate last_updated = g.readEntry("last_updated", QDate());
+    const KConfigGroup g = KSharedConfig::openConfig()->group(QStringLiteral("IPFilterAutoUpdate"));
+    const bool ok = g.readEntry("last_update_ok", true);
+    const QDate last_updated = g.readEntry("last_updated", QDate());
 
     if (last_updated.isNull()) {
         m_last_updated->setText(i18n("No update done yet."));

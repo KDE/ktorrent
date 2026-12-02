@@ -153,16 +153,16 @@ void VideoWidget::mouseMoveEvent(QMouseEvent *event)
         return;
     }
 
-    bool streaming = player->isTorrentSource();
+    const bool streaming = player->isTorrentSource();
     if (slider->isVisible()) {
-        int bh = height() - slider->height();
-        int th = streaming ? chunk_bar->height() : 0;
+        const int bh = height() - slider->height();
+        const int th = streaming ? chunk_bar->height() : 0;
         if (event->position().y() < bh - 10 && event->position().y() > th + 10) { // use a 10 pixel safety buffer to avoid fibrilation
             setControlsVisible(false);
         }
     } else {
-        int bh = height() - slider->height();
-        int th = streaming ? chunk_bar->height() : 0;
+        const int bh = height() - slider->height();
+        const int th = streaming ? chunk_bar->height() : 0;
         if (event->position().y() >= bh || event->position().y() <= th) {
             setControlsVisible(true);
         }
@@ -189,11 +189,11 @@ void VideoWidget::inhibitScreenSaver(bool on)
                                                                QStringLiteral("/org/freedesktop/PowerManagement/Inhibit"),
                                                                QDBusConnection::sessionBus());
     if (on) {
-        QString msg = i18n("KTorrent is playing a video.");
-        auto pendingReply = screensaver.Inhibit(QStringLiteral("ktorrent"), msg);
+        const QString msg = i18n("KTorrent is playing a video.");
+        const auto pendingReply = screensaver.Inhibit(QStringLiteral("ktorrent"), msg);
         auto pendingCallWatcher = new QDBusPendingCallWatcher(pendingReply, this);
         connect(pendingCallWatcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *callWatcher) {
-            QDBusPendingReply<quint32> reply = *callWatcher;
+            const QDBusPendingReply<quint32> reply = *callWatcher;
             if (reply.isValid()) {
                 screensaver_cookie = reply.value();
                 Out(SYS_MPL | LOG_NOTICE) << "Screensaver inhibited (cookie " << screensaver_cookie << ")" << endl;
@@ -202,10 +202,10 @@ void VideoWidget::inhibitScreenSaver(bool on)
             }
         });
 
-        auto pendingReply2 = powerManagement.Inhibit(QStringLiteral("ktorrent"), msg);
+        const auto pendingReply2 = powerManagement.Inhibit(QStringLiteral("ktorrent"), msg);
         auto pendingCallWatcher2 = new QDBusPendingCallWatcher(pendingReply2, this);
         connect(pendingCallWatcher2, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *callWatcher) {
-            QDBusPendingReply<quint32> reply = *callWatcher;
+            const QDBusPendingReply<quint32> reply = *callWatcher;
             if (reply.isValid()) {
                 screensaver_cookie = reply.value();
                 Out(SYS_MPL | LOG_NOTICE) << "PowerManagement inhibited (cookie " << powermanagement_cookie << ")" << endl;
@@ -214,10 +214,10 @@ void VideoWidget::inhibitScreenSaver(bool on)
             }
         });
     } else {
-        auto pendingReply = screensaver.UnInhibit(screensaver_cookie);
+        const auto pendingReply = screensaver.UnInhibit(screensaver_cookie);
         auto pendingCallWatcher = new QDBusPendingCallWatcher(pendingReply, this);
         connect(pendingCallWatcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *callWatcher) {
-            QDBusPendingReply<void> reply = *callWatcher;
+            const QDBusPendingReply<void> reply = *callWatcher;
             if (reply.isValid()) {
                 screensaver_cookie = 0;
                 Out(SYS_MPL | LOG_NOTICE) << "Screensaver uninhibited" << endl;
@@ -226,10 +226,10 @@ void VideoWidget::inhibitScreenSaver(bool on)
             }
         });
 
-        auto pendingReply2 = powerManagement.UnInhibit(powermanagement_cookie);
+        const auto pendingReply2 = powerManagement.UnInhibit(powermanagement_cookie);
         auto pendingCallWatcher2 = new QDBusPendingCallWatcher(pendingReply2, this);
         connect(pendingCallWatcher2, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *callWatcher) {
-            QDBusPendingReply<void> reply = *callWatcher;
+            const QDBusPendingReply<void> reply = *callWatcher;
             if (reply.isValid()) {
                 powermanagement_cookie = 0;
                 Out(SYS_MPL | LOG_NOTICE) << "Power management uninhibited" << endl;
@@ -250,14 +250,14 @@ void VideoWidget::timerTick(qint64 time)
 
 QString VideoWidget::formatTime(qint64 cur, qint64 total)
 {
-    QTime ct(cur / (60 * 60 * 1000), (cur / (60 * 1000)) % 60, (cur / 1000) % 60, cur % 1000);
-    QTime tt(total / (60 * 60 * 1000), (total / (60 * 1000)) % 60, (total / 1000) % 60, total % 1000);
+    const QTime ct(cur / (60 * 60 * 1000), (cur / (60 * 1000)) % 60, (cur / 1000) % 60, cur % 1000);
+    const QTime tt(total / (60 * 60 * 1000), (total / (60 * 1000)) % 60, (total / 1000) % 60, total % 1000);
     return QStringLiteral(" %1 / %2 ").arg(ct.toString(QStringLiteral("hh:mm:ss")), tt.toString(QStringLiteral("hh:mm:ss")));
 }
 
 void VideoWidget::playing(const MediaFileRef &mfile)
 {
-    bool stream = player->isTorrentSource();
+    const bool stream = player->isTorrentSource();
     if (fullscreen && stream) {
         chunk_bar->setVisible(slider->isVisible());
     } else {

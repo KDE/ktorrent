@@ -40,7 +40,7 @@ QWidget *SpinBoxDelegate::createEditor(QWidget *parent, const QStyleOptionViewIt
 
 void SpinBoxDelegate::setEditorData(QWidget *editor, const QModelIndex &index) const
 {
-    int value = index.model()->data(index, Qt::EditRole).toInt();
+    const int value = index.model()->data(index, Qt::EditRole).toInt();
     QSpinBox *spinBox = static_cast<QSpinBox *>(editor);
     spinBox->setValue(value);
 }
@@ -49,7 +49,7 @@ void SpinBoxDelegate::setModelData(QWidget *editor, QAbstractItemModel *model, c
 {
     QSpinBox *spinBox = static_cast<QSpinBox *>(editor);
     spinBox->interpretText();
-    int value = spinBox->value();
+    const int value = spinBox->value();
 
     model->setData(index, value, Qt::EditRole);
 }

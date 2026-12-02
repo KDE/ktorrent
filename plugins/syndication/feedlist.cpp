@@ -38,7 +38,7 @@ FeedList::~FeedList()
 
 void FeedList::loadFeeds(FilterList *filter_list, DownloadQueue *activity)
 {
-    QDir dir(data_dir);
+    const QDir dir(data_dir);
     QStringList filters;
     filters << QStringLiteral("feed*");
     const QStringList sl = dir.entryList(filters, QDir::Dirs);
@@ -105,7 +105,7 @@ void FeedList::importOldFeeds()
 
         // check for duplicate URL's
         bool found = false;
-        for (Feed *f : std::as_const(feeds)) {
+        for (const Feed *f : std::as_const(feeds)) {
             if (f->feedUrl() == feed_url) {
                 found = true;
                 break;
@@ -250,7 +250,7 @@ void FeedList::removeFeeds(const QModelIndexList &idx)
 void FeedList::feedUpdated()
 {
     Feed *f = (Feed *)sender();
-    int idx = feeds.indexOf(f);
+    const int idx = feeds.indexOf(f);
     if (idx >= 0) {
         Q_EMIT dataChanged(index(idx, 0), index(idx, 0));
     }

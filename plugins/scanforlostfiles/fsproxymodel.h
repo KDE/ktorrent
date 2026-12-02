@@ -73,9 +73,9 @@ protected:
     bool filterAcceptsRow(int source_row, const QModelIndex &source_parent) const override
     {
         if (m_filter && m_filtered) {
-            QFileSystemModel *m = reinterpret_cast<QFileSystemModel *>(sourceModel());
-            QModelIndex i = m->index(source_row, 0, source_parent);
-            QString fpath = m->filePath(i);
+            const QFileSystemModel *m = reinterpret_cast<QFileSystemModel *>(sourceModel());
+            const QModelIndex i = m->index(source_row, 0, source_parent);
+            const QString fpath = m->filePath(i);
             return m_filter->contains(fpath);
         } else {
             return !m_filtered;

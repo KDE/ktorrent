@@ -47,7 +47,7 @@ void WeekView::onSelectionChanged()
 
     const QList<QGraphicsItem *> sel = scene->selectedItems();
     for (QGraphicsItem *s : sel) {
-        QMap<QGraphicsItem *, ScheduleItem *>::iterator i = item_map.find(s);
+        const QMap<QGraphicsItem *, ScheduleItem *>::iterator i = item_map.find(s);
         if (i != item_map.end()) {
             selection.append(i.value());
         }
@@ -88,7 +88,7 @@ void WeekView::removeSelectedItems()
 {
     const QList<QGraphicsItem *> sel = scene->selectedItems();
     for (QGraphicsItem *s : sel) {
-        QMap<QGraphicsItem *, ScheduleItem *>::iterator i = item_map.find(s);
+        const QMap<QGraphicsItem *, ScheduleItem *>::iterator i = item_map.find(s);
         if (i != item_map.end()) {
             ScheduleItem *si = i.value();
             scene->removeItem(s);
@@ -109,7 +109,7 @@ void WeekView::addScheduleItem(ScheduleItem *item)
 
 void WeekView::onDoubleClicked(QGraphicsItem *i)
 {
-    QMap<QGraphicsItem *, ScheduleItem *>::iterator itr = item_map.find(i);
+    const QMap<QGraphicsItem *, ScheduleItem *>::iterator itr = item_map.find(i);
     if (itr != item_map.end()) {
         Q_EMIT editItem(itr.value());
     }

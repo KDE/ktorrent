@@ -60,7 +60,7 @@ bool IPBlockList::blocked(const net::Address &addr) const
     }
 
     // Binary search the list of blocks which are sorted
-    quint32 ip = addr.toIPv4Address();
+    const quint32 ip = addr.toIPv4Address();
     int begin = 0;
     int end = blocks.size() - 1;
     while (true) {
@@ -70,7 +70,7 @@ bool IPBlockList::blocked(const net::Address &addr) const
             return blocks[begin].contains(ip) || blocks[end].contains(ip);
         }
 
-        int pivot = begin + (end - begin) / 2;
+        const int pivot = begin + (end - begin) / 2;
         if (blocks[pivot].contains(ip)) {
             return true;
         } else if (ip < blocks[pivot].ip1) {
@@ -91,7 +91,7 @@ bool IPBlockList::load(const QString &path)
     }
 
     // Note: the conversion process has sorted the blocks !
-    int num_blocks = file.size() / sizeof(IPBlock);
+    const int num_blocks = file.size() / sizeof(IPBlock);
     blocks.reserve(num_blocks);
     while (!file.atEnd() && blocks.size() < num_blocks) {
         IPBlock block;

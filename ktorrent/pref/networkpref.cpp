@@ -66,7 +66,7 @@ void NetworkPref::loadSettings()
 
 void NetworkPref::updateSettings()
 {
-    QString iface = combo_networkInterface->currentText();
+    const QString iface = combo_networkInterface->currentText();
     Settings::setNetworkInterface(iface);
 }
 

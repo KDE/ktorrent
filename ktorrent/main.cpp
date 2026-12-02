@@ -50,9 +50,9 @@ using namespace bt;
 bool GrabPIDLock()
 {
     // open the PID file in the /tmp directory and attempt to lock it
-    QString pid_file = QDir::tempPath() + QStringLiteral("/.ktorrent_kf5_%1.lock").arg(getuid());
+    const QString pid_file = QDir::tempPath() + QStringLiteral("/.ktorrent_kf5_%1.lock").arg(getuid());
 
-    int fd = open(QFile::encodeName(pid_file).data(), O_RDWR | O_CREAT, 0640);
+    const int fd = open(QFile::encodeName(pid_file).data(), O_RDWR | O_CREAT, 0640);
     if (fd < 0) {
         fprintf(stderr, "Failed to open KT lock file %s : %s\n", pid_file.toLatin1().constData(), strerror(errno));
         return false;
@@ -227,18 +227,18 @@ int main(int argc, char **argv)
 
         kt::GUI widget;
 
-        auto handleCmdLine = [&widget, &parser](const QStringList &arguments, const QString &workingDirectory) {
+        const auto handleCmdLine = [&widget, &parser](const QStringList &arguments, const QString &workingDirectory) {
             parser.parse(arguments);
-            QString oldCurrent = QDir::currentPath();
+            const QString oldCurrent = QDir::currentPath();
             if (!workingDirectory.isEmpty()) {
                 QDir::setCurrent(workingDirectory);
             }
 
-            bool silent = parser.isSet(QStringLiteral("silent"));
-            auto loadMethod = silent ? &kt::GUI::loadSilently : &kt::GUI::load;
+            const bool silent = parser.isSet(QStringLiteral("silent"));
+            const auto loadMethod = silent ? &kt::GUI::loadSilently : &kt::GUI::load;
             const auto positionalArguments = parser.positionalArguments();
             for (const QString &filePath : positionalArguments) {
-                QUrl url = QFile::exists(filePath) ? QUrl::fromLocalFile(filePath) : QUrl(filePath);
+                const QUrl url = QFile::exists(filePath) ? QUrl::fromLocalFile(filePath) : QUrl(filePath);
                 (widget.*loadMethod)(url);
             }
 

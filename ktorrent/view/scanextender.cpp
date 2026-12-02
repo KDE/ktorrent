@@ -20,7 +20,7 @@ ScanExtender::ScanExtender(bt::Job *job, QWidget *parent)
 {
     setupUi(this);
 
-    bt::DataCheckerJob *dcj = (bt::DataCheckerJob *)job;
+    const bt::DataCheckerJob *dcj = (bt::DataCheckerJob *)job;
     setAutomaticRemove(dcj->isAutoImport());
     connect(job, &bt::Job::result, this, &ScanExtender::finished);
 

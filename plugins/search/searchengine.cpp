@@ -127,7 +127,7 @@ bool SearchEngine::load(const QString &xml_file)
         return false;
     }
 
-    QByteArray source = fptr.readAll();
+    const QByteArray source = fptr.readAll();
     OpenSearchHandler hdlr(this);
 
     const bool success = hdlr.parse(source);
@@ -151,7 +151,7 @@ bool SearchEngine::load(const QString &xml_file)
         }
 
         if (!found) {
-            KJob *j = KIO::storedGet(QUrl(icon_url), KIO::Reload, KIO::HideProgressInfo);
+            const KJob *j = KIO::storedGet(QUrl(icon_url), KIO::Reload, KIO::HideProgressInfo);
             connect(j, &KJob::result, this, &SearchEngine::iconDownloadFinished);
         } else {
             // load the icon
@@ -173,7 +173,7 @@ void SearchEngine::iconDownloadFinished(KJob *job)
 {
     if (!job->error()) {
         QString icon_name = QUrl(icon_url).fileName();
-        KIO::StoredTransferJob *j = (KIO::StoredTransferJob *)job;
+        const KIO::StoredTransferJob *j = (KIO::StoredTransferJob *)job;
         QFile fptr(data_dir + icon_name);
         if (!fptr.open(QIODevice::WriteOnly)) {
             Out(SYS_SRC | LOG_NOTICE) << "Failed to save icon: " << fptr.errorString() << endl;

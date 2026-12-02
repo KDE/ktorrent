@@ -106,7 +106,7 @@ void ScheduleEditor::clear()
 
 void ScheduleEditor::save()
 {
-    QString fn = QFileDialog::getSaveFileName(this, QString(), i18n("KTorrent scheduler files") + QLatin1String(" (*.sched)"));
+    const QString fn = QFileDialog::getSaveFileName(this, QString(), i18n("KTorrent scheduler files") + QLatin1String(" (*.sched)"));
     if (!fn.isEmpty()) {
         try {
             schedule->save(fn);
@@ -118,7 +118,7 @@ void ScheduleEditor::save()
 
 void ScheduleEditor::load()
 {
-    QString fn = QFileDialog::getOpenFileName(this, QString(), i18n("KTorrent scheduler files") + QLatin1String(" (*.sched)"));
+    const QString fn = QFileDialog::getOpenFileName(this, QString(), i18n("KTorrent scheduler files") + QLatin1String(" (*.sched)"));
     if (!fn.isEmpty()) {
         Schedule *s = new Schedule();
         try {
@@ -158,7 +158,7 @@ void ScheduleEditor::removeItem()
 
 void ScheduleEditor::editItem(ScheduleItem *item)
 {
-    ScheduleItem tmp = *item;
+    const ScheduleItem tmp = *item;
 
     EditItemDlg dlg(schedule, item, false, this);
     if (dlg.exec() == QDialog::Accepted) {
@@ -180,7 +180,7 @@ void ScheduleEditor::editItem()
 
 void ScheduleEditor::onSelectionChanged()
 {
-    bool on = view->selectedItems().count() > 0;
+    const bool on = view->selectedItems().count() > 0;
     edit_item_action->setEnabled(on);
     remove_item_action->setEnabled(on);
 }

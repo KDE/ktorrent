@@ -52,7 +52,7 @@ QVariant DownloadOrderModel::data(const QModelIndex &index, int role) const
         return QVariant();
     }
 
-    Uint32 idx = order.at(index.row());
+    const Uint32 idx = order.at(index.row());
     if (idx >= tor->getNumFiles()) {
         return QVariant();
     }
@@ -96,7 +96,7 @@ void DownloadOrderModel::clearHighLights()
 
 Qt::ItemFlags DownloadOrderModel::flags(const QModelIndex &index) const
 {
-    Qt::ItemFlags defaultFlags = QAbstractListModel::flags(index);
+    const Qt::ItemFlags defaultFlags = QAbstractListModel::flags(index);
 
     if (index.isValid()) {
         return Qt::ItemIsDragEnabled | Qt::ItemIsDropEnabled | defaultFlags;
@@ -177,7 +177,7 @@ bool DownloadOrderModel::dropMimeData(const QMimeData *data, Qt::DropAction acti
     }
 
     // reinsert dragged files
-    for (Uint32 file : std::as_const(files)) {
+    for (const Uint32 file : std::as_const(files)) {
         order.insert(begin_row, file);
         begin_row++;
     }
@@ -272,12 +272,12 @@ struct AlbumTrackCompare {
 
     int getTrack(const QString &title)
     {
-        QRegularExpression rx(QLatin1String(R"(.*(\d+)\s.*\.\w*)"), QRegularExpression::CaseInsensitiveOption);
-        QRegularExpressionMatch match = rx.match(title);
+        const QRegularExpression rx(QLatin1String(R"(.*(\d+)\s.*\.\w*)"), QRegularExpression::CaseInsensitiveOption);
+        const QRegularExpressionMatch match = rx.match(title);
         if (match.hasMatch()) {
-            QString track = match.captured(1);
+            const QString track = match.captured(1);
             bool ok = false;
-            int track_number = track.toInt(&ok);
+            const int track_number = track.toInt(&ok);
             if (ok) {
                 return track_number;
             }
@@ -288,11 +288,11 @@ struct AlbumTrackCompare {
 
     bool operator()(Uint32 a, Uint32 b)
     {
-        QString a_path = tor->getTorrentFile(a).getUserModifiedPath();
-        QString b_path = tor->getTorrentFile(b).getUserModifiedPath();
+        const QString a_path = tor->getTorrentFile(a).getUserModifiedPath();
+        const QString b_path = tor->getTorrentFile(b).getUserModifiedPath();
 
-        int ta = getTrack(a_path);
-        int tb = getTrack(b_path);
+        const int ta = getTrack(a_path);
+        const int tb = getTrack(b_path);
         if (ta < 0 && tb < 0) {
             return a_path < b_path;
         } else if (ta < 0) {
@@ -327,11 +327,11 @@ struct SeasonEpisodeCompare {
                    << QStringLiteral("S(\\d+)\\.E(\\d+)") << QStringLiteral("Season\\s(\\d+).*Episode\\s(\\d+)");
 
         for (const QString &format : std::as_const(se_formats)) {
-            QRegularExpression rx(format, QRegularExpression::CaseInsensitiveOption);
-            QRegularExpressionMatch match = rx.match(title);
+            const QRegularExpression rx(format, QRegularExpression::CaseInsensitiveOption);
+            const QRegularExpressionMatch match = rx.match(title);
             if (match.hasMatch()) {
-                QString s = match.captured(1); // Season
-                QString e = match.captured(2); // Episode
+                const QString s = match.captured(1); // Season
+                const QString e = match.captured(2); // Episode
                 bool ok = false;
                 season = s.toInt(&ok);
                 if (!ok) {
@@ -352,12 +352,12 @@ struct SeasonEpisodeCompare {
 
     bool operator()(Uint32 a, Uint32 b)
     {
-        QString a_path = tor->getTorrentFile(a).getUserModifiedPath();
-        QString b_path = tor->getTorrentFile(b).getUserModifiedPath();
+        const QString a_path = tor->getTorrentFile(a).getUserModifiedPath();
+        const QString b_path = tor->getTorrentFile(b).getUserModifiedPath();
         int a_season = 0, a_episode = 0;
         int b_season = 0, b_episode = 0;
-        bool a_has_se = getSeasonAndEpisode(a_path, a_season, a_episode);
-        bool b_has_se = getSeasonAndEpisode(b_path, b_season, b_episode);
+        const bool a_has_se = getSeasonAndEpisode(a_path, a_season, a_episode);
+        const bool b_has_se = getSeasonAndEpisode(b_path, b_season, b_episode);
         if (a_has_se && b_has_se) {
             if (a_season == b_season) {
                 return a_episode < b_episode;

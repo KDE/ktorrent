@@ -25,8 +25,8 @@ CentralWidget::~CentralWidget()
 
 void CentralWidget::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("MainWindow"));
-    int idx = g.readEntry("current_activity", 0);
+    const KConfigGroup g = cfg->group(QStringLiteral("MainWindow"));
+    const int idx = g.readEntry("current_activity", 0);
     Activity *act = (Activity *)widget(idx);
     if (act) {
         setCurrentActivity(act);
@@ -51,7 +51,7 @@ void CentralWidget::saveState(KSharedConfigPtr cfg)
     g.writeEntry("current_activity", currentIndex());
 
     const QList<QAction *> actions = activity_switching_group->actions();
-    for (QAction *a : actions) {
+    for (const QAction *a : actions) {
         g.writeEntry(QLatin1String("Priority_") + a->objectName(), (int)a->priority());
     }
 }

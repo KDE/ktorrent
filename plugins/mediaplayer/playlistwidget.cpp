@@ -107,8 +107,8 @@ void PlayListWidget::onSelectionChanged(const QItemSelection &s, const QItemSele
 QModelIndex PlayListWidget::play()
 {
     QModelIndex pidx = view->currentIndex();
-    QModelIndex idx = proxy_model->mapToSource(pidx);
-    MediaFileRef file = play_list->fileForIndex(idx);
+    const QModelIndex idx = proxy_model->mapToSource(pidx);
+    const MediaFileRef file = play_list->fileForIndex(idx);
     if (!file.path().isEmpty()) {
         player->play(file);
     }
@@ -117,7 +117,7 @@ QModelIndex PlayListWidget::play()
 
 void PlayListWidget::doubleClicked(const QModelIndex &index)
 {
-    MediaFileRef file = play_list->fileForIndex(proxy_model->mapToSource(index));
+    const MediaFileRef file = play_list->fileForIndex(proxy_model->mapToSource(index));
     if (!file.path().isEmpty()) {
         Q_EMIT doubleClicked(file);
     }
@@ -126,15 +126,15 @@ void PlayListWidget::doubleClicked(const QModelIndex &index)
 void PlayListWidget::saveState(KSharedConfigPtr cfg)
 {
     KConfigGroup g = cfg->group(QStringLiteral("PlayListWidget"));
-    QHeaderView *v = view->header();
+    const QHeaderView *v = view->header();
     g.writeEntry("play_list_state", v->saveState());
     g.writeEntry("random_mode", random_mode->isChecked());
 }
 
 void PlayListWidget::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("PlayListWidget"));
-    QByteArray d = g.readEntry("play_list_state", QByteArray());
+    const KConfigGroup g = cfg->group(QStringLiteral("PlayListWidget"));
+    const QByteArray d = g.readEntry("play_list_state", QByteArray());
     if (!d.isEmpty()) {
         view->header()->restoreState(d);
     }
@@ -226,7 +226,7 @@ QModelIndex PlayListWidget::next(const QModelIndex &idx) const
 
 QModelIndex PlayListWidget::randomNext(const QModelIndex &idx) const
 {
-    int count = play_list->rowCount();
+    const int count = play_list->rowCount();
     if (count <= 1) {
         return QModelIndex();
     }
@@ -246,7 +246,7 @@ QString PlayListWidget::fileForIndex(const QModelIndex &index) const
 
 QModelIndex PlayListWidget::indexForFile(const QString &file) const
 {
-    int count = proxy_model->rowCount();
+    const int count = proxy_model->rowCount();
     for (int i = 0; i < count; i++) {
         QModelIndex idx = proxy_model->index(i, 0);
         if (fileForIndex(idx) == file) {

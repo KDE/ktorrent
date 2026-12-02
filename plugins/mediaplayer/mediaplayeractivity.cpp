@@ -140,7 +140,7 @@ void MediaPlayerActivity::setupActions()
 void MediaPlayerActivity::openVideo()
 {
     QString path = media_player->getCurrentSource().path();
-    int idx = path.lastIndexOf(bt::DirSeparator());
+    const int idx = path.lastIndexOf(bt::DirSeparator());
     if (idx >= 0) {
         path = path.mid(idx + 1);
     }
@@ -150,13 +150,13 @@ void MediaPlayerActivity::openVideo()
     }
 
     if (video) {
-        int idx = tabs->indexOf(video);
+        const int idx = tabs->indexOf(video);
         tabs->setTabText(idx, path);
         tabs->setCurrentIndex(idx);
     } else {
         video = new VideoWidget(media_player, ac, nullptr);
         connect(video, &VideoWidget::toggleFullScreen, this, &MediaPlayerActivity::setVideoFullScreen);
-        int idx = tabs->addTab(video, QIcon::fromTheme(QStringLiteral("video-x-generic")), path);
+        const int idx = tabs->addTab(video, QIcon::fromTheme(QStringLiteral("video-x-generic")), path);
         tabs->setTabToolTip(idx, i18n("Movie player"));
         tabs->setCurrentIndex(idx);
     }
@@ -196,8 +196,8 @@ void MediaPlayerActivity::play()
     } else {
         curr_item = play_list->play();
         if (curr_item.isValid()) {
-            bool random = play_list->randomOrder();
-            QModelIndex n = play_list->next(curr_item, random);
+            const bool random = play_list->randomOrder();
+            const QModelIndex n = play_list->next(curr_item, random);
             next_action->setEnabled(n.isValid());
         }
     }
@@ -206,11 +206,11 @@ void MediaPlayerActivity::play()
 void MediaPlayerActivity::play(const MediaFileRef &file)
 {
     media_player->play(file);
-    QModelIndex idx = play_list->indexForFile(file.path());
+    const QModelIndex idx = play_list->indexForFile(file.path());
     if (idx.isValid()) {
         curr_item = idx;
-        bool random = play_list->randomOrder();
-        QModelIndex n = play_list->next(curr_item, random);
+        const bool random = play_list->randomOrder();
+        const QModelIndex n = play_list->next(curr_item, random);
         next_action->setEnabled(n.isValid());
     }
 }
@@ -239,13 +239,13 @@ void MediaPlayerActivity::prev()
 
 void MediaPlayerActivity::next()
 {
-    bool random = play_list->randomOrder();
+    const bool random = play_list->randomOrder();
     QModelIndex n = play_list->next(curr_item, random);
     if (!n.isValid()) {
         return;
     }
 
-    QString path = play_list->fileForIndex(n);
+    const QString path = play_list->fileForIndex(n);
     if (bt::Exists(path)) {
         media_player->play(path);
         curr_item = n;
@@ -260,10 +260,10 @@ void MediaPlayerActivity::enableActions(unsigned int flags)
     stop_action->setEnabled(flags & kt::MEDIA_STOP);
     play_action->setEnabled(false);
 
-    QModelIndex idx = play_list->selectedItem();
+    const QModelIndex idx = play_list->selectedItem();
     if (idx.isValid()) {
-        PlayList *pl = play_list->playList();
-        MediaFileRef file = pl->fileForIndex(idx);
+        const PlayList *pl = play_list->playList();
+        const MediaFileRef file = pl->fileForIndex(idx);
         if (bt::Exists(file.path())) {
             play_action->setEnabled((flags & kt::MEDIA_PLAY) || file != media_player->getCurrentSource());
         } else {
@@ -290,19 +290,19 @@ void MediaPlayerActivity::onSelectionChanged(const MediaFileRef &file)
 
 void MediaPlayerActivity::randomPlayActivated(bool on)
 {
-    QModelIndex next = play_list->next(curr_item, on);
+    const QModelIndex next = play_list->next(curr_item, on);
     next_action->setEnabled(next.isValid());
 }
 
 void MediaPlayerActivity::playNextMedia()
 {
-    bool random = play_list->randomOrder();
+    const bool random = play_list->randomOrder();
     QModelIndex n = play_list->next(curr_item, random);
     if (!n.isValid()) {
         return;
     }
 
-    QString path = play_list->fileForIndex(n);
+    const QString path = play_list->fileForIndex(n);
     if (bt::Exists(path)) {
         media_player->play(path);
         curr_item = n;
@@ -366,8 +366,8 @@ void MediaPlayerActivity::saveState(KSharedConfigPtr cfg)
 
 void MediaPlayerActivity::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("MediaPlayerActivity"));
-    QByteArray d = g.readEntry("splitter_state", QByteArray());
+    const KConfigGroup g = cfg->group(QStringLiteral("MediaPlayerActivity"));
+    const QByteArray d = g.readEntry("splitter_state", QByteArray());
     if (!d.isEmpty()) {
         splitter->restoreState(d);
     }
@@ -377,7 +377,7 @@ void MediaPlayerActivity::loadState(KSharedConfigPtr cfg)
         play_list->playList()->load(kt::DataDir() + QLatin1String("playlist"));
     }
 
-    QModelIndex next = play_list->next(curr_item, play_list->randomOrder());
+    const QModelIndex next = play_list->next(curr_item, play_list->randomOrder());
     next_action->setEnabled(next.isValid());
 
     media_view->loadState(cfg);

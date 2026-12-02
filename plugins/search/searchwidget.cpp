@@ -50,7 +50,7 @@ SearchWidget::SearchWidget(SearchPlugin *sp)
     layout->setContentsMargins(0, 0, 0, 0);
     webview = new WebView(this, sp->getProxy());
 
-    KActionCollection *ac = sp->getSearchActivity()->part()->actionCollection();
+    const KActionCollection *ac = sp->getSearchActivity()->part()->actionCollection();
     sbar = new KToolBar(this);
     sbar->setToolButtonStyle(Qt::ToolButtonIconOnly);
 
@@ -163,7 +163,7 @@ void SearchWidget::search(const QString &text, int engine)
         search_engine->setCurrentIndex(engine);
     }
 
-    QUrl url = sp->getSearchEngineList()->search(engine, text);
+    const QUrl url = sp->getSearchEngineList()->search(engine, text);
 
     KCompletion *comp = search_text->completionObject();
     if (!search_text->contains(text)) {
@@ -223,20 +223,20 @@ void SearchWidget::magnetUrl(const QUrl &magnet_url)
     MagnetLinkLoadOptions options;
     options.silently = false;
     sp->getCore()->load(bt::MagnetLink(magnet_url.toString()), options);
-    QString msg = i18n("Downloading:<br/><b>%1</b>", magnet_url.toString());
+    const QString msg = i18n("Downloading:<br/><b>%1</b>", magnet_url.toString());
     KNotification::event(QStringLiteral("MagnetLinkDownloadStarted"), msg, QPixmap());
 }
 
 void SearchWidget::downloadTorrentFile(QWebEngineDownloadRequest *download)
 {
-    int ret = KMessageBox::questionTwoActionsCancel(nullptr,
+    const int ret = KMessageBox::questionTwoActionsCancel(nullptr,
 
-                                                    i18n("Do you want to download or save the torrent?"),
-                                                    i18n("Download Torrent"),
-                                                    KGuiItem(i18n("Download"), QStringLiteral("ktorrent")),
-                                                    KStandardGuiItem::save(),
-                                                    KStandardGuiItem::cancel(),
-                                                    QStringLiteral(":TorrentDownloadFinishedQuestion"));
+                                                          i18n("Do you want to download or save the torrent?"),
+                                                          i18n("Download Torrent"),
+                                                          KGuiItem(i18n("Download"), QStringLiteral("ktorrent")),
+                                                          KStandardGuiItem::save(),
+                                                          KStandardGuiItem::cancel(),
+                                                          QStringLiteral(":TorrentDownloadFinishedQuestion"));
 
     if (ret == KMessageBox::PrimaryAction) {
         sp->getCore()->load(download->url(), QString());
@@ -277,7 +277,7 @@ void SearchWidget::loadSearchHistory()
     Uint32 cnt = 0;
     QTextStream in(&fptr);
     while (!in.atEnd() && cnt < 50) {
-        QString line = in.readLine();
+        const QString line = in.readLine();
         if (line.isEmpty()) {
             break;
         }
@@ -300,7 +300,7 @@ void SearchWidget::saveSearchHistory()
     }
 
     QTextStream out(&fptr);
-    KCompletion *comp = search_text->completionObject();
+    const KCompletion *comp = search_text->completionObject();
     const QStringList items = comp->items();
     for (const QString &s : items) {
         out << s << Qt::endl;

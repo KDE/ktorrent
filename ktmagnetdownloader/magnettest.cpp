@@ -65,7 +65,7 @@ void MagnetTest::start()
     // Make sure network interface is set properly before server is initialized
     if (!Settings::networkInterface().isEmpty()) {
         // QList<QNetworkInterface> iface_list = QNetworkInterface::allInterfaces();
-        QString iface = Settings::networkInterface();
+        const QString iface = Settings::networkInterface();
         SetNetworkInterface(iface);
     }
 

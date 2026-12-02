@@ -99,7 +99,7 @@ void SearchActivity::saveCurrentSearches()
     std::sort(searches.begin(), searches.end(), IndexOfCompare<QTabWidget, SearchWidget>(tabs));
     bt::BEncoder enc(&fptr);
     enc.beginList();
-    for (SearchWidget *w : std::as_const(searches)) {
+    for (const SearchWidget *w : std::as_const(searches)) {
         enc.beginDict();
         enc.write("TEXT", w->getSearchText().toUtf8());
         enc.write("URL", w->getCurrentUrl().toDisplayString().toUtf8());
@@ -125,7 +125,7 @@ void SearchActivity::loadCurrentSearches()
         return;
     }
 
-    QByteArray data = fptr.readAll();
+    const QByteArray data = fptr.readAll();
     bt::BDecoder dec(data, false);
     try {
         const std::unique_ptr<bt::BListNode> search_list = dec.decodeList();
@@ -139,10 +139,10 @@ void SearchActivity::loadCurrentSearches()
                 continue;
             }
 
-            QString text = dict->getString("TEXT");
-            QString sbtext = dict->getString("SBTEXT");
-            int engine = dict->getInt("ENGINE");
-            QUrl url = QUrl(dict->getString("URL"));
+            const QString text = dict->getString("TEXT");
+            const QString sbtext = dict->getString("SBTEXT");
+            const int engine = dict->getInt("ENGINE");
+            const QUrl url = QUrl(dict->getString("URL"));
 
             SearchWidget *search = newSearchWidget(text);
             search->restore(url, text, sbtext, engine);
@@ -164,15 +164,15 @@ void SearchActivity::saveState(KSharedConfigPtr cfg)
 
 void SearchActivity::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("SearchActivity"));
-    int idx = g.readEntry("current_search", 0);
+    const KConfigGroup g = cfg->group(QStringLiteral("SearchActivity"));
+    const int idx = g.readEntry("current_search", 0);
     tabs->setCurrentIndex(idx);
 }
 
 void SearchActivity::find()
 {
-    QWidget *w = tabs->currentWidget();
-    for (SearchWidget *s : std::as_const(searches)) {
+    const QWidget *w = tabs->currentWidget();
+    for (const SearchWidget *s : std::as_const(searches)) {
         if (w == s) {
             //              s->find();
             break;
@@ -182,7 +182,7 @@ void SearchActivity::find()
 
 void SearchActivity::search()
 {
-    QWidget *w = tabs->currentWidget();
+    const QWidget *w = tabs->currentWidget();
     for (SearchWidget *s : std::as_const(searches)) {
         if (w == s) {
             s->search();
@@ -209,7 +209,7 @@ void SearchActivity::copy()
 SearchWidget *SearchActivity::newSearchWidget(const QString &text)
 {
     SearchWidget *search = new SearchWidget(sp);
-    int idx = tabs->addTab(search, QIcon::fromTheme(QLatin1String("edit-find")), text);
+    const int idx = tabs->addTab(search, QIcon::fromTheme(QLatin1String("edit-find")), text);
     if (!text.isEmpty()) {
         tabs->setTabToolTip(idx, i18n("Search for %1", text));
     }
@@ -228,7 +228,7 @@ SearchWidget *SearchActivity::newTab()
 
 void SearchActivity::openNewTab(const QUrl &url)
 {
-    QString text = url.host();
+    const QString text = url.host();
     SearchWidget *search = newSearchWidget(text);
     search->restore(url, text, QString(), 1);
     tabs->setCurrentWidget(search);
@@ -236,7 +236,7 @@ void SearchActivity::openNewTab(const QUrl &url)
 
 void SearchActivity::home()
 {
-    QWidget *w = tabs->currentWidget();
+    const QWidget *w = tabs->currentWidget();
     for (SearchWidget *s : std::as_const(searches)) {
         if (w == s) {
             s->home();
@@ -270,7 +270,7 @@ void SearchActivity::openTab()
 
 void SearchActivity::setTabTitle(SearchWidget *sw, const QString &title)
 {
-    int idx = tabs->indexOf(sw);
+    const int idx = tabs->indexOf(sw);
     if (idx >= 0) {
         tabs->setTabText(idx, title);
     }
@@ -278,7 +278,7 @@ void SearchActivity::setTabTitle(SearchWidget *sw, const QString &title)
 
 void SearchActivity::setTabIcon(SearchWidget *sw, const QIcon &icon)
 {
-    int idx = tabs->indexOf(sw);
+    const int idx = tabs->indexOf(sw);
     if (idx >= 0) {
         tabs->setTabIcon(idx, icon);
     }

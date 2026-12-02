@@ -92,7 +92,7 @@ void GroupView::addGroup()
 Group *GroupView::addNewGroup()
 {
     bool ok = false;
-    QString name = QInputDialog::getText(this, QString(), i18n("Please enter the group name."), QLineEdit::Normal, QString(), &ok);
+    const QString name = QInputDialog::getText(this, QString(), i18n("Please enter the group name."), QLineEdit::Normal, QString(), &ok);
 
     if (name.isEmpty() || name.length() == 0 || !ok) {
         return nullptr;
@@ -124,9 +124,9 @@ void GroupView::editGroupName()
 
 void GroupView::showContextMenu(const QPoint &p)
 {
-    Group *g = model->groupForIndex(selectionModel()->currentIndex());
+    const Group *g = model->groupForIndex(selectionModel()->currentIndex());
 
-    bool enable = gman->canRemove(g);
+    const bool enable = gman->canRemove(g);
     edit_group->setEnabled(enable);
     remove_group->setEnabled(enable);
     edit_group_policy->setEnabled(enable);
@@ -167,11 +167,11 @@ void GroupView::saveState(KSharedConfigPtr cfg)
 
 void GroupView::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("GroupView"));
+    const KConfigGroup g = cfg->group(QStringLiteral("GroupView"));
     QStringList default_expanded;
     default_expanded << QStringLiteral("/all") << QStringLiteral("/all/downloads") << QStringLiteral("/all/uploads") << QStringLiteral("/all/active")
                      << QStringLiteral("/all/passive") << QStringLiteral("/all/custom");
-    QStringList slist = g.readEntry("expanded", default_expanded);
+    const QStringList slist = g.readEntry("expanded", default_expanded);
     expandGroups(slist);
     setVisible(g.readEntry("visible", true));
     expand(model->index(0, 0));

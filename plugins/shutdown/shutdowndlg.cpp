@@ -84,7 +84,7 @@ void ShutdownDlg::accept()
         model->applyRules(indexToAction(m_action->currentIndex()), rules);
     } else {
         rules->clear();
-        Trigger trigger = m_time_to_execute->currentIndex() == 0 ? DOWNLOADING_COMPLETED : SEEDING_COMPLETED;
+        const Trigger trigger = m_time_to_execute->currentIndex() == 0 ? DOWNLOADING_COMPLETED : SEEDING_COMPLETED;
         rules->addRule(indexToAction(m_action->currentIndex()), ALL_TORRENTS, trigger);
     }
     QDialog::accept();
@@ -103,8 +103,8 @@ void ShutdownDlg::timeToExecuteChanged(int idx)
 
 kt::Action ShutdownDlg::indexToAction(int idx)
 {
-    int suspend_to_ram = m_action->findData(SUSPEND_TO_RAM);
-    int suspend_to_disk = m_action->findData(SUSPEND_TO_DISK);
+    const int suspend_to_ram = m_action->findData(SUSPEND_TO_RAM);
+    const int suspend_to_disk = m_action->findData(SUSPEND_TO_DISK);
 
     if (idx == 0) {
         return QUIT_APP;
@@ -123,8 +123,8 @@ kt::Action ShutdownDlg::indexToAction(int idx)
 
 int ShutdownDlg::actionToIndex(Action act)
 {
-    int suspend_to_ram = m_action->findData(SUSPEND_TO_RAM);
-    int suspend_to_disk = m_action->findData(SUSPEND_TO_DISK);
+    const int suspend_to_ram = m_action->findData(SUSPEND_TO_RAM);
+    const int suspend_to_disk = m_action->findData(SUSPEND_TO_DISK);
 
     switch (act) {
     case QUIT_APP:

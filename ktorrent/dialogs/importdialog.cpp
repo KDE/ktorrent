@@ -70,7 +70,7 @@ void ImportDialog::progress(quint32 num, quint32 total)
 void ImportDialog::finished()
 {
     QString data_dir = m_data_url->url().toLocalFile();
-    QString torrent_path = m_torrent_url->url().toLocalFile();
+    const QString torrent_path = m_torrent_url->url().toLocalFile();
     if (canceled || !dc_thread->getError().isEmpty()) {
         if (!canceled) {
             KMessageBox::error(this, dc_thread->getError());
@@ -98,14 +98,14 @@ void ImportDialog::finished()
         // copy the torrent file
         bt::CopyFile(torrent_path, tor_dir + QStringLiteral("torrent"));
 
-        Uint64 imported = calcImportedBytes(dc->getResult(), tor);
+        const Uint64 imported = calcImportedBytes(dc->getResult(), tor);
 
         // make the cache
         if (tor.isMultiFile()) {
             QList<Uint32> dnd_files;
 
             // first make tor_dir/dnd
-            QString dnd_dir = tor_dir + QStringLiteral("dnd") + bt::DirSeparator();
+            const QString dnd_dir = tor_dir + QStringLiteral("dnd") + bt::DirSeparator();
             if (!bt::Exists(dnd_dir)) {
                 MakeDir(dnd_dir);
             }
@@ -125,7 +125,7 @@ void ImportDialog::finished()
             QString durl = data_dir;
             // if (durl.endsWith(bt::DirSeparator()))
             durl.chop(1);
-            int ds = durl.lastIndexOf(bt::DirSeparator());
+            const int ds = durl.lastIndexOf(bt::DirSeparator());
             if (QStringView{durl}.sliced(ds + 1) == tor.getNameSuggestion()) {
                 durl.truncate(ds);
                 saveStats(tor_dir + QStringLiteral("stats"), durl, imported, false);
@@ -136,7 +136,7 @@ void ImportDialog::finished()
         } else {
             // single file, just symlink the data_url to tor_dir/cache
             QString durl = data_dir;
-            int ds = durl.lastIndexOf(bt::DirSeparator());
+            const int ds = durl.lastIndexOf(bt::DirSeparator());
             durl.truncate(ds);
             saveStats(tor_dir + QStringLiteral("stats"), durl, imported, false);
             saveFileMap(tor_dir, data_dir);
@@ -162,8 +162,8 @@ void ImportDialog::finished()
 void ImportDialog::import()
 {
     // get the urls
-    QUrl tor_url = m_torrent_url->url();
-    QUrl data_url = m_data_url->url();
+    const QUrl tor_url = m_torrent_url->url();
+    const QUrl data_url = m_data_url->url();
 
     // now we need to check the data
     std::unique_ptr<DataChecker> data_checker;
@@ -200,7 +200,7 @@ void ImportDialog::onTorrentGetReult(KJob *j)
     } else {
         // try to load the torrent
         try {
-            KIO::StoredTransferJob *stj = (KIO::StoredTransferJob *)j;
+            const KIO::StoredTransferJob *stj = (KIO::StoredTransferJob *)j;
             tor.load(stj->data(), false);
         } catch (Error &e) {
             KMessageBox::error(this, i18n("Cannot load the torrent file: %1", e.toString()));
@@ -219,10 +219,10 @@ void ImportDialog::onImport()
     m_torrent_url->setEnabled(false);
     m_data_url->setEnabled(false);
 
-    QUrl tor_url = m_torrent_url->url();
+    const QUrl tor_url = m_torrent_url->url();
     if (!tor_url.isLocalFile()) {
         // download the torrent file
-        KIO::StoredTransferJob *j = KIO::storedGet(tor_url);
+        const KIO::StoredTransferJob *j = KIO::storedGet(tor_url);
         connect(j, &KIO::StoredTransferJob::result, this, &ImportDialog::onTorrentGetReult);
     } else {
         // try to load the torrent
@@ -323,7 +323,7 @@ void ImportDialog::saveStats(const QString &stats_file, const QString &data_dir,
 Uint64 ImportDialog::calcImportedBytes(const bt::BitSet &chunks, const Torrent &tor)
 {
     Uint64 nb = 0;
-    Uint64 ls = tor.getLastChunkSize();
+    const Uint64 ls = tor.getLastChunkSize();
 
     for (Uint32 i = 0; i < chunks.getNumBits(); i++) {
         if (!chunks.get(i)) {
@@ -363,7 +363,7 @@ void ImportDialog::saveFileInfo(const QString &file_info_file, QList<Uint32> &dn
 
 void ImportDialog::saveFileMap(const Torrent &tor, const QString &tor_dir)
 {
-    QString file_map = tor_dir + QLatin1String("file_map");
+    const QString file_map = tor_dir + QLatin1String("file_map");
     QFile fptr(file_map);
     if (!fptr.open(QIODevice::WriteOnly)) {
         throw Error(i18n("Failed to create %1: %2", file_map, fptr.errorString()));
@@ -371,7 +371,7 @@ void ImportDialog::saveFileMap(const Torrent &tor, const QString &tor_dir)
 
     QTextStream out(&fptr);
 
-    Uint32 num = tor.getNumFiles();
+    const Uint32 num = tor.getNumFiles();
     for (Uint32 i = 0; i < num; i++) {
         const TorrentFile &tf = tor.getFile(i);
         out << tf.getPathOnDisk() << Qt::endl;
@@ -380,7 +380,7 @@ void ImportDialog::saveFileMap(const Torrent &tor, const QString &tor_dir)
 
 void ImportDialog::saveFileMap(const QString &tor_dir, const QString &ddir)
 {
-    QString file_map = tor_dir + QLatin1String("file_map");
+    const QString file_map = tor_dir + QLatin1String("file_map");
     QFile fptr(file_map);
     if (!fptr.open(QIODevice::WriteOnly)) {
         throw Error(i18n("Failed to create %1: %2", file_map, fptr.errorString()));

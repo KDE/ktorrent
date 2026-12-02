@@ -35,7 +35,7 @@ void StringCompletionModel::load()
 
     QSet<QString> strings;
     while (!fptr.atEnd()) {
-        QString line = QString::fromUtf8(fptr.readLine().trimmed());
+        const QString line = QString::fromUtf8(fptr.readLine().trimmed());
         if (line.length() > 0) {
             strings.insert(line);
         }

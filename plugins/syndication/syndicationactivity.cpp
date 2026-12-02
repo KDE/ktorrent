@@ -42,7 +42,7 @@ SyndicationActivity::SyndicationActivity(SyndicationPlugin *sp, DownloadQueue *q
     , sp(sp)
     , dl_queue(queue)
 {
-    QString ddir = kt::DataDir() + QStringLiteral("syndication/");
+    const QString ddir = kt::DataDir() + QStringLiteral("syndication/");
     if (!bt::Exists(ddir)) {
         bt::MakeDir(ddir, true);
     }
@@ -81,14 +81,14 @@ SyndicationActivity::~SyndicationActivity()
 void SyndicationActivity::loadState(KSharedConfigPtr cfg)
 {
     KConfigGroup g = cfg->group(QStringLiteral("SyndicationActivity"));
-    QString current = g.readEntry("current_feed", QString());
+    const QString current = g.readEntry("current_feed", QString());
 
     Feed *f = feed_list->feedForDirectory(current);
     if (f) {
         feed_widget->setFeed(f);
     }
 
-    QByteArray state = g.readEntry("splitter", QByteArray());
+    const QByteArray state = g.readEntry("splitter", QByteArray());
     splitter->restoreState(state);
     tab->loadState(g);
     feed_widget->loadState(g);
@@ -96,7 +96,7 @@ void SyndicationActivity::loadState(KSharedConfigPtr cfg)
 
 void SyndicationActivity::saveState(KSharedConfigPtr cfg)
 {
-    Feed *feed = feed_widget->getFeed();
+    const Feed *feed = feed_widget->getFeed();
 
     KConfigGroup g = cfg->group(QStringLiteral("SyndicationActivity"));
     g.writeEntry("current_feed", feed ? feed->directory() : QString());
@@ -109,12 +109,12 @@ void SyndicationActivity::saveState(KSharedConfigPtr cfg)
 void SyndicationActivity::addFeed()
 {
     bool ok = false;
-    QString url = QInputDialog::getText(sp->getGUI()->getMainWindow(),
-                                        i18n("Enter the URL"),
-                                        i18n("Please enter the URL of the RSS or Atom feed."),
-                                        QLineEdit::Normal,
-                                        QString(),
-                                        &ok);
+    const QString url = QInputDialog::getText(sp->getGUI()->getMainWindow(),
+                                              i18n("Enter the URL"),
+                                              i18n("Please enter the URL of the RSS or Atom feed."),
+                                              QLineEdit::Normal,
+                                              QString(),
+                                              &ok);
     if (!ok || url.isEmpty()) {
         return;
     }
@@ -135,14 +135,14 @@ void SyndicationActivity::addFeed()
 void SyndicationActivity::loadingComplete(Syndication::Loader *loader, Syndication::FeedPtr feed, Syndication::ErrorCode status)
 {
     if (status != Syndication::Success) {
-        QString error = SyndicationErrorString(status);
+        const QString error = SyndicationErrorString(status);
         KMessageBox::error(tab, i18n("Failed to load feed %1: %2", downloads[loader], error));
         downloads.remove(loader);
         return;
     }
 
     try {
-        QString ddir = kt::DataDir() + QStringLiteral("syndication/");
+        const QString ddir = kt::DataDir() + QStringLiteral("syndication/");
         Feed *f = new Feed(downloads[loader], feed, Feed::newFeedDir(ddir));
         connect(f, &Feed::downloadLink, dl_queue, &DownloadQueue::downloadLink);
         f->save();
@@ -158,7 +158,7 @@ void SyndicationActivity::removeFeed()
 {
     const QModelIndexList idx = tab->feedView()->selectedFeeds();
     for (const QModelIndex &i : idx) {
-        Feed *f = feed_list->feedForIndex(i);
+        const Feed *f = feed_list->feedForIndex(i);
         if (f && feed_widget->getFeed() == f) {
             feed_widget->setFeed(nullptr);
         }

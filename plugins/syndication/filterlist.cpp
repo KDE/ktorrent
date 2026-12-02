@@ -31,7 +31,7 @@ FilterList::~FilterList()
 
 void FilterList::filterEdited(Filter *f)
 {
-    int idx = filters.indexOf(f);
+    const int idx = filters.indexOf(f);
     if (idx < 0) {
         return;
     }
@@ -63,7 +63,7 @@ void FilterList::loadFilters(const QString &file)
         return;
     }
 
-    QByteArray data = fptr.readAll();
+    const QByteArray data = fptr.readAll();
     BDecoder dec(data, false);
     try {
         const std::unique_ptr<BListNode> ln = dec.decodeList();

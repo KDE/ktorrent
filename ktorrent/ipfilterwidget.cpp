@@ -79,12 +79,12 @@ void IPFilterWidget::setupConnections()
 void IPFilterWidget::add()
 {
     try {
-        std::regex rx(
+        const std::regex rx(
             "(([*]|[0-9]{1,3}).([*]|[0-9]{1,3}).([*]|[0-9]{1,3}).([*]|[0-9]{1,3}))"
             "|(([0-9]{1,3}).([0-9]{1,3}).([0-9]{1,3}).([0-9]{1,3})-"
             "([0-9]{1,3}).([0-9]{1,3}).([0-9]{1,3}).([0-9]{1,3}))");
 
-        QString ip = m_ip_to_add->text();
+        const QString ip = m_ip_to_add->text();
 
         if (!regex_match(ip.toStdString(), rx) || !filter_list->add(ip)) {
             KMessageBox::error(this,
@@ -101,7 +101,7 @@ void IPFilterWidget::add()
 
 void IPFilterWidget::remove()
 {
-    QModelIndexList idx = m_ip_list->selectionModel()->selectedRows();
+    const QModelIndexList idx = m_ip_list->selectionModel()->selectedRows();
     if (idx.count() == 0) {
         return;
     }
@@ -116,7 +116,7 @@ void IPFilterWidget::clear()
 
 void IPFilterWidget::open()
 {
-    QString lf = QFileDialog::getOpenFileName(this, i18n("Choose a file"), i18n("Text files") + QLatin1String(" (*.txt)"));
+    const QString lf = QFileDialog::getOpenFileName(this, i18n("Choose a file"), i18n("Text files") + QLatin1String(" (*.txt)"));
 
     if (lf.isEmpty()) {
         return;
@@ -129,7 +129,7 @@ void IPFilterWidget::open()
 
 void IPFilterWidget::save()
 {
-    QString sf = QFileDialog::getSaveFileName(this, i18n("Choose a filename to save under"), i18n("Text files") + QStringLiteral(" (*.txt)"));
+    const QString sf = QFileDialog::getSaveFileName(this, i18n("Choose a filename to save under"), i18n("Text files") + QStringLiteral(" (*.txt)"));
 
     if (sf.isEmpty()) {
         return;
@@ -169,7 +169,7 @@ void IPFilterWidget::loadFilter(const QString &fn)
 
     QTextStream stream(&dat);
     QString line;
-    std::regex rx(
+    const std::regex rx(
         "(([*]|[0-9]{1,3}).([*]|[0-9]{1,3}).([*]|[0-9]{1,3}).([*]|[0-9]{1,3}))"
         "|(([0-9]{1,3}).([0-9]{1,3}).([0-9]{1,3}).([0-9]{1,3})-"
         "([0-9]{1,3}).([0-9]{1,3}).([0-9]{1,3}).([0-9]{1,3}))");

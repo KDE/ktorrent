@@ -62,7 +62,7 @@ void ScanForLostFilesPlugin::unload()
 
 void ScanForLostFilesPlugin::updateScanForLostFiles()
 {
-    SFLFPosition p = (SFLFPosition)ScanForLostFilesPluginSettings::scanForLostFilesWidgetPosition();
+    const SFLFPosition p = (SFLFPosition)ScanForLostFilesPluginSettings::scanForLostFilesWidgetPosition();
     if (m_pos != p) {
         removeFromGUI();
         m_pos = p;

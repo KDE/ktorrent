@@ -74,7 +74,7 @@ void RecommendedSettingsDlg::saveState(KSharedConfigPtr cfg)
 
 void RecommendedSettingsDlg::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("RecommendedSettingsDlg"));
+    const KConfigGroup g = cfg->group(QStringLiteral("RecommendedSettingsDlg"));
     m_upload_bw->setValue(g.readEntry("upload_bw", 256));
     m_download_bw->setValue(g.readEntry("download_bw", 4000));
     m_chk_avg_speed_slot->setChecked(g.readEntry("avg_speed_slot_enabled", false));
@@ -90,8 +90,8 @@ void RecommendedSettingsDlg::loadState(KSharedConfigPtr cfg)
 
 void RecommendedSettingsDlg::calculate()
 {
-    Uint32 upload_rate = m_upload_bw->value() / 8;
-    Uint32 download_rate = m_download_bw->value() / 8;
+    const Uint32 upload_rate = m_upload_bw->value() / 8;
+    const Uint32 download_rate = m_download_bw->value() / 8;
 
     max_upload_speed = floor(upload_rate * 0.8);
     max_download_speed = floor(download_rate * 0.8);

@@ -50,7 +50,7 @@ ScanForLostFilesWidget::ScanForLostFilesWidget(ScanForLostFilesPlugin *plugin, Q
     });
 
     connect(actionOpen_file, &QAction::triggered, this, [this]() {
-        QModelIndex index = treeView->currentIndex();
+        const QModelIndex index = treeView->currentIndex();
         auto job = new KIO::OpenUrlJob(QUrl::fromLocalFile(m_model->filePath(m_proxy->mapToSource(index))));
         job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingEnabled, nullptr));
         job->start();
@@ -74,7 +74,7 @@ ScanForLostFilesWidget::ScanForLostFilesWidget(ScanForLostFilesPlugin *plugin, Q
     });
     if (CoreInterface *c = m_plugin->getCore()) {
         if (GroupManager *gm = c->getGroupManager()) {
-            if (Group *all = gm->allGroup()) {
+            if (const Group *all = gm->allGroup()) {
                 const QString default_save_location = all->groupPolicy().default_save_location;
                 if (!default_save_location.isEmpty()) {
                     reqFolder->setUrl(QUrl::fromLocalFile(default_save_location));
@@ -107,7 +107,7 @@ ScanForLostFilesWidget::~ScanForLostFilesWidget()
 
 void ScanForLostFilesWidget::directoryLoaded(const QString &path)
 {
-    QModelIndex m = m_model->index(path);
+    const QModelIndex m = m_model->index(path);
     if (m_model->canFetchMore(m)) {
         m_model->fetchMore(m);
     }
@@ -183,9 +183,9 @@ void ScanForLostFilesWidget::on_actionDelete_on_disk_triggered()
         }
     }
 
-    QString msg = i18np("You will lose all data in this file, are you sure you want to do this?",
-                        "You will lose all data in these files, are you sure you want to do this?",
-                        n);
+    const QString msg = i18np("You will lose all data in this file, are you sure you want to do this?",
+                              "You will lose all data in these files, are you sure you want to do this?",
+                              n);
 
     QList<QUrl> to_del;
     if (KMessageBox::warningTwoActions(nullptr, msg, QString(), KStandardGuiItem::del(), KStandardGuiItem::cancel()) == KMessageBox::PrimaryAction) {

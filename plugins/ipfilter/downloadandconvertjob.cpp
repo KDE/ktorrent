@@ -41,7 +41,7 @@ DownloadAndConvertJob::~DownloadAndConvertJob()
 
 void DownloadAndConvertJob::start()
 {
-    QString temp = kt::DataDir() + QStringLiteral("tmp-") + url.fileName();
+    const QString temp = kt::DataDir() + QStringLiteral("tmp-") + url.fileName();
     if (bt::Exists(temp)) {
         bt::Delete(temp, true);
     }
@@ -67,7 +67,7 @@ void DownloadAndConvertJob::convert(KJob *j)
         if (mode == Verbose) {
             j->uiDelegate()->showErrorMessage();
         } else {
-            QString msg = i18n("Automatic update of IP filter failed: %1", j->errorString());
+            const QString msg = i18n("Automatic update of IP filter failed: %1", j->errorString());
             Q_EMIT notification(msg);
         }
         setError(unzip ? UNZIP_FAILED : MOVE_FAILED);
@@ -102,7 +102,7 @@ void DownloadAndConvertJob::downloadFileFinished(KJob *j)
         if (mode == Verbose) {
             j->uiDelegate()->showErrorMessage();
         } else {
-            QString msg = i18n("Automatic update of IP filter failed: %1", j->errorString());
+            const QString msg = i18n("Automatic update of IP filter failed: %1", j->errorString());
             Q_EMIT notification(msg);
         }
 
@@ -111,11 +111,11 @@ void DownloadAndConvertJob::downloadFileFinished(KJob *j)
         return;
     }
 
-    QString temp = kt::DataDir() + QStringLiteral("tmp-") + url.fileName();
+    const QString temp = kt::DataDir() + QStringLiteral("tmp-") + url.fileName();
 
     // now determine if it's ZIP or TXT file
-    QMimeDatabase db;
-    QMimeType ptr = db.mimeTypeForFile(temp, QMimeDatabase::MatchContent);
+    const QMimeDatabase db;
+    const QMimeType ptr = db.mimeTypeForFile(temp, QMimeDatabase::MatchContent);
     Out(SYS_IPF | LOG_NOTICE) << "Mimetype: " << ptr.name() << endl;
     if (ptr.name() == QStringLiteral("application/zip")) {
         active_job = KIO::file_move(QUrl::fromLocalFile(temp),
@@ -124,7 +124,7 @@ void DownloadAndConvertJob::downloadFileFinished(KJob *j)
                                     KIO::HideProgressInfo | KIO::Overwrite);
         connect(active_job, &KJob::result, this, &DownloadAndConvertJob::extract);
     } else if (ptr.name() == QStringLiteral("application/x-7z-compressed")) {
-        QString msg = i18n("7z files are not supported");
+        const QString msg = i18n("7z files are not supported");
         if (mode == Verbose) {
             KMessageBox::error(nullptr, msg);
         } else {
@@ -144,7 +144,7 @@ void DownloadAndConvertJob::downloadFileFinished(KJob *j)
                                     KIO::HideProgressInfo | KIO::Overwrite);
         connect(active_job, &KJob::result, this, qOverload<KJob *>(&DownloadAndConvertJob::convert));
     } else {
-        QString msg = i18n("Cannot determine file type of <b>%1</b>", url.toDisplayString());
+        const QString msg = i18n("Cannot determine file type of <b>%1</b>", url.toDisplayString());
         if (mode == Verbose) {
             KMessageBox::error(nullptr, msg);
         } else {
@@ -164,7 +164,7 @@ void DownloadAndConvertJob::extract(KJob *j)
         if (mode == Verbose) {
             j->uiDelegate()->showErrorMessage();
         } else {
-            QString msg = i18n("Automatic update of IP filter failed: %1", j->errorString());
+            const QString msg = i18n("Automatic update of IP filter failed: %1", j->errorString());
             Q_EMIT notification(msg);
         }
         setError(MOVE_FAILED);
@@ -172,14 +172,14 @@ void DownloadAndConvertJob::extract(KJob *j)
         return;
     }
 
-    QString zipfile = kt::DataDir() + QStringLiteral("level1.zip");
+    const QString zipfile = kt::DataDir() + QStringLiteral("level1.zip");
     auto zip = std::make_unique<KZip>(zipfile);
     if (!zip->open(QIODevice::ReadOnly) || !zip->directory()) {
         Out(SYS_IPF | LOG_NOTICE) << "IP filter update failed: cannot open zip file " << zipfile << endl;
         if (mode == Verbose) {
             KMessageBox::error(nullptr, i18n("Cannot open zip file %1.", zipfile));
         } else {
-            QString msg = i18n("Automatic update of IP filter failed: cannot open zip file %1", zipfile);
+            const QString msg = i18n("Automatic update of IP filter failed: cannot open zip file %1", zipfile);
             Q_EMIT notification(msg);
         }
 
@@ -188,7 +188,7 @@ void DownloadAndConvertJob::extract(KJob *j)
         return;
     }
 
-    QString destination = kt::DataDir() + QStringLiteral("level1.txt");
+    const QString destination = kt::DataDir() + QStringLiteral("level1.txt");
     QStringList entries = zip->directory()->entries();
     if (entries.count() >= 1) {
         active_job = new bt::ExtractFileJob(std::move(zip), entries.front(), destination);
@@ -200,7 +200,7 @@ void DownloadAndConvertJob::extract(KJob *j)
         if (mode == Verbose) {
             KMessageBox::error(nullptr, i18n("Cannot find blocklist in zip file %1.", zipfile));
         } else {
-            QString msg = i18n("Automatic update of IP filter failed: cannot find blocklist in zip file %1", zipfile);
+            const QString msg = i18n("Automatic update of IP filter failed: cannot find blocklist in zip file %1", zipfile);
             Q_EMIT notification(msg);
         }
 
@@ -224,7 +224,7 @@ void DownloadAndConvertJob::makeBackupFinished(KJob *j)
         if (mode == Verbose) {
             j->uiDelegate()->showErrorMessage();
         } else {
-            QString msg = i18n("Automatic update of IP filter failed: %1", j->errorString());
+            const QString msg = i18n("Automatic update of IP filter failed: %1", j->errorString());
             Q_EMIT notification(msg);
         }
         setError(BACKUP_FAILED);
@@ -253,8 +253,8 @@ void DownloadAndConvertJob::convertRejected()
     convert_dlg->deleteLater();
     convert_dlg = nullptr;
     // shit happened move back backup stuff
-    QString dat_file = kt::DataDir() + QStringLiteral("level1.dat");
-    QString tmp_file = kt::DataDir() + QStringLiteral("level1.dat.tmp");
+    const QString dat_file = kt::DataDir() + QStringLiteral("level1.dat");
+    const QString tmp_file = kt::DataDir() + QStringLiteral("level1.dat.tmp");
 
     if (bt::Exists(tmp_file)) {
         active_job = KIO::file_copy(QUrl::fromLocalFile(tmp_file), QUrl::fromLocalFile(dat_file), -1, KIO::HideProgressInfo | KIO::Overwrite);
@@ -270,10 +270,10 @@ void DownloadAndConvertJob::convert()
 {
     if (bt::Exists(kt::DataDir() + QStringLiteral("level1.dat"))) {
         // make backup of data file, if stuff fails we can always go back
-        QString dat_file = kt::DataDir() + QStringLiteral("level1.dat");
-        QString tmp_file = kt::DataDir() + QStringLiteral("level1.dat.tmp");
+        const QString dat_file = kt::DataDir() + QStringLiteral("level1.dat");
+        const QString tmp_file = kt::DataDir() + QStringLiteral("level1.dat.tmp");
 
-        KIO::Job *job = KIO::file_copy(QUrl::fromLocalFile(dat_file), QUrl::fromLocalFile(tmp_file), -1, KIO::HideProgressInfo | KIO::Overwrite);
+        const KIO::Job *job = KIO::file_copy(QUrl::fromLocalFile(dat_file), QUrl::fromLocalFile(tmp_file), -1, KIO::HideProgressInfo | KIO::Overwrite);
         connect(job, &KIO::Job::result, this, &DownloadAndConvertJob::makeBackupFinished);
     } else {
         makeBackupFinished(nullptr);

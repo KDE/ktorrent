@@ -88,7 +88,7 @@ void SearchPlugin::search(const QString &text, int engine, bool external)
             engine = 0;
         }
 
-        QUrl url = engines->search(engine, text);
+        const QUrl url = engines->search(engine, text);
 
         if (SearchPluginSettings::useDefaultBrowser()) {
             auto *job = new KIO::OpenUrlJob(url, QApplication::activeWindow());

@@ -151,7 +151,7 @@ QVariant IWFileListModel::displayData(const QModelIndex &index) const
                 return i18nc("No preview available", "No");
             }
         case Column::PERCENT_COMPLETE: {
-            float percent = file->getDownloadPercentage();
+            const float percent = file->getDownloadPercentage();
             return ki18n("%1 %").subs(percent, 0, 'f', 2).toString();
         }
         default:
@@ -172,7 +172,7 @@ QVariant IWFileListModel::displayData(const QModelIndex &index) const
                 return i18nc("No preview available", "No");
             }
         case Column::PERCENT_COMPLETE: {
-            double percent = bt::Percentage(tc->getStats());
+            const double percent = bt::Percentage(tc->getStats());
             return ki18n("%1 %").subs(percent, 0, 'f', 2).toString();
         }
         default:
@@ -241,7 +241,7 @@ bool IWFileListModel::setData(const QModelIndex &index, const QVariant &value, i
         if (tc->getStats().multi_file_torrent) {
             bt::TorrentFileInterface &file = tc->getTorrentFile(index.row());
 
-            QFileInfo fi(file.getPathOnDisk());
+            const QFileInfo fi(file.getPathOnDisk());
             QString path = fi.absolutePath();
             if (!path.endsWith(bt::DirSeparator())) {
                 path += bt::DirSeparator();
@@ -249,7 +249,7 @@ bool IWFileListModel::setData(const QModelIndex &index, const QVariant &value, i
             path += value.toString();
 
             // Check if there is a sibling with the same name
-            bt::Uint32 num_files = tc->getNumFiles();
+            const bt::Uint32 num_files = tc->getNumFiles();
             for (bt::Uint32 i = 0; i < num_files; i++) {
                 if ((int)i == index.row()) {
                     continue;
@@ -268,7 +268,7 @@ bool IWFileListModel::setData(const QModelIndex &index, const QVariant &value, i
             file.setUserModifiedPath(path);
         } else {
             // change the name of the file or toplevel directory
-            QString path = value.toString();
+            const QString path = value.toString();
             tc->setUserModifiedFileName(path);
         }
         static_cast<TorrentControl *>(tc)->afterRename();
@@ -280,15 +280,15 @@ bool IWFileListModel::setData(const QModelIndex &index, const QVariant &value, i
         return false;
     }
 
-    int r = index.row();
+    const int r = index.row();
     if (r < 0 || r >= rowCount(QModelIndex())) {
         return false;
     }
 
     bt::TorrentFileInterface &file = tc->getTorrentFile(r);
     ;
-    Priority prio = (bt::Priority)value.toInt();
-    Priority old = file.getPriority();
+    const Priority prio = (bt::Priority)value.toInt();
+    const Priority old = file.getPriority();
 
     if (prio != old) {
         file.setPriority(prio);
@@ -305,7 +305,7 @@ void IWFileListModel::filePercentageChanged(bt::TorrentFileInterface *file, floa
         return;
     }
 
-    QModelIndex idx = createIndex(file->getIndex(), 4, file);
+    const QModelIndex idx = createIndex(file->getIndex(), 4, file);
     Q_EMIT dataChanged(idx, idx);
 }
 
@@ -316,7 +316,7 @@ void IWFileListModel::filePreviewChanged(bt::TorrentFileInterface *file, bool pr
         return;
     }
 
-    QModelIndex idx = createIndex(file->getIndex(), 3, file);
+    const QModelIndex idx = createIndex(file->getIndex(), 3, file);
     Q_EMIT dataChanged(idx, idx);
 }
 
@@ -328,13 +328,13 @@ void IWFileListModel::update()
 
     if (!tc->getStats().multi_file_torrent) {
         bool changed = false;
-        bool np = mmfile && tc->readyForPreview();
+        const bool np = mmfile && tc->readyForPreview();
         if (preview != np) {
             preview = np;
             changed = true;
         }
 
-        double perc = bt::Percentage(tc->getStats());
+        const double perc = bt::Percentage(tc->getStats());
         if (fabs(perc - percentage) > 0.001) {
             percentage = perc;
             changed = true;

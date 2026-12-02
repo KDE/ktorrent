@@ -71,7 +71,7 @@ void JobTracker::description(KJob *job, const QString &title, const std::pair<QS
         return;
     }
 
-    ActiveJobs::iterator i = widgets.find(j);
+    const ActiveJobs::iterator i = widgets.find(j);
     if (i != widgets.end()) {
         i.value()->description(title, field1, field2);
     }
@@ -84,7 +84,7 @@ void JobTracker::infoMessage(KJob *job, const QString &message)
         return;
     }
 
-    ActiveJobs::iterator i = widgets.find(j);
+    const ActiveJobs::iterator i = widgets.find(j);
     if (i != widgets.end()) {
         i.value()->infoMessage(message);
     }
@@ -97,7 +97,7 @@ void JobTracker::warning(KJob *job, const QString &message)
         return;
     }
 
-    ActiveJobs::iterator i = widgets.find(j);
+    const ActiveJobs::iterator i = widgets.find(j);
     if (i != widgets.end()) {
         i.value()->warning(message);
     }
@@ -110,7 +110,7 @@ void JobTracker::totalAmount(KJob *job, KJob::Unit unit, qulonglong amount)
         return;
     }
 
-    ActiveJobs::iterator i = widgets.find(j);
+    const ActiveJobs::iterator i = widgets.find(j);
     if (i != widgets.end()) {
         i.value()->totalAmount(unit, amount);
     }
@@ -123,7 +123,7 @@ void JobTracker::processedAmount(KJob *job, KJob::Unit unit, qulonglong amount)
         return;
     }
 
-    ActiveJobs::iterator i = widgets.find(j);
+    const ActiveJobs::iterator i = widgets.find(j);
     if (i != widgets.end()) {
         i.value()->processedAmount(unit, amount);
     }
@@ -136,7 +136,7 @@ void JobTracker::percent(KJob *job, long unsigned int percent)
         return;
     }
 
-    ActiveJobs::iterator i = widgets.find(j);
+    const ActiveJobs::iterator i = widgets.find(j);
     if (i != widgets.end()) {
         i.value()->percent(percent);
     }
@@ -149,7 +149,7 @@ void JobTracker::speed(KJob *job, long unsigned int value)
         return;
     }
 
-    ActiveJobs::iterator i = widgets.find(j);
+    const ActiveJobs::iterator i = widgets.find(j);
     if (i != widgets.end()) {
         i.value()->speed(value);
     }

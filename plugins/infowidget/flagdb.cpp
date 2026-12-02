@@ -17,12 +17,12 @@ bool kt::FlagDB::isFlagAvailable(const QString &country)
 const QIcon &kt::FlagDB::getFlag(const QString &country)
 {
     const QString &c = country.toLower();
-    auto it = db.constFind(c);
+    const auto it = db.constFind(c);
     if (it != db.constEnd()) {
         return *it;
     }
 
-    QIcon icon(new KCountryFlagEmojiIconEngine(country));
+    const QIcon icon(new KCountryFlagEmojiIconEngine(country));
 
     return (db[c] = (!icon.isNull()) ? icon : nullPixmap);
 }

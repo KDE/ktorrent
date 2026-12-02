@@ -86,7 +86,7 @@ void SearchEngineList::convertSearchEnginesFile()
     QTextStream in(&fptr);
 
     while (!in.atEnd()) {
-        QString line = in.readLine();
+        const QString line = in.readLine();
 
         if (line.startsWith(QLatin1Char('#')) || line.startsWith(QLatin1Char(' ')) || line.isEmpty()) {
             continue;
@@ -137,7 +137,7 @@ QString SearchEngineList::getEngineName(bt::Uint32 engine) const
 
 void SearchEngineList::openSearchDownloadJobFinished(KJob *j)
 {
-    OpenSearchDownloadJob *osdj = (OpenSearchDownloadJob *)j;
+    const OpenSearchDownloadJob *osdj = (OpenSearchDownloadJob *)j;
     if (!osdj->error()) {
         SearchEngine *se = new SearchEngine(osdj->directory());
         if (!se->load(osdj->directory() + QStringLiteral("opensearch.xml"))) {
@@ -164,9 +164,9 @@ void SearchEngineList::addEngine(const QString &dir, const QString &url)
         throw bt::Error(i18n("Cannot open %1: %2", dir + QStringLiteral("opensearch.xml"), fptr.errorString()));
     }
 
-    QUrl kurl(url);
+    const QUrl kurl(url);
     QTextStream out(&fptr);
-    QString xml_template = QStringLiteral(
+    const QString xml_template = QStringLiteral(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
         "<OpenSearchDescription xmlns=\"http://a9.com/-/spec/opensearch/1.1/\">\n"
         "<ShortName>%1</ShortName>\n"
@@ -234,7 +234,7 @@ void SearchEngineList::addDefaults()
     beginResetModel();
     for (const QUrl &u : std::as_const(default_opensearch_urls)) {
         Out(SYS_SRC | LOG_DEBUG) << "Setting up default engine " << u.toDisplayString() << endl;
-        QString dir = data_dir + u.host() + QLatin1Char('/');
+        const QString dir = data_dir + u.host() + QLatin1Char('/');
         if (!bt::Exists(dir)) {
             OpenSearchDownloadJob *j = new OpenSearchDownloadJob(u, dir, m_proxy);
             connect(j, &OpenSearchDownloadJob::result, this, &SearchEngineList::openSearchDownloadJobFinished);
@@ -320,7 +320,7 @@ QVariant SearchEngineList::data(const QModelIndex &index, int role) const
         return QVariant();
     }
 
-    SearchEngine *se = engines.at(index.row());
+    const SearchEngine *se = engines.at(index.row());
     if (!se) {
         return QVariant();
     }
@@ -349,7 +349,7 @@ bool SearchEngineList::removeRows(int row, int count, const QModelIndex &parent)
     Q_UNUSED(parent);
     beginRemoveRows(QModelIndex(), row, row + count - 1);
     for (int i = 0; i < count; i++) {
-        SearchEngine *se = engines.takeAt(row);
+        const SearchEngine *se = engines.takeAt(row);
         bt::Touch(se->engineDir() + QLatin1String("removed"));
         delete se;
     }

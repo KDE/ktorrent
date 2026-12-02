@@ -67,7 +67,7 @@ GroupSwitcher::~GroupSwitcher()
 
 void GroupSwitcher::loadState(KSharedConfig::Ptr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("GroupSwitcher"));
+    const KConfigGroup g = cfg->group(QStringLiteral("GroupSwitcher"));
 
     QStringList default_groups;
     default_groups << QStringLiteral("/all") << QStringLiteral("/all/downloads") << QStringLiteral("/all/uploads");
@@ -93,7 +93,7 @@ void GroupSwitcher::loadState(KSharedConfig::Ptr cfg)
 
     current_tab = g.readEntry("current_tab", 0);
     if (current_tab >= 0 && current_tab < tabs.count()) {
-        Tab &ct = tabs[current_tab];
+        const Tab &ct = tabs[current_tab];
         ct.action->setChecked(true);
         view->setGroup(ct.group);
         view->restoreState(ct.view_settings);
@@ -130,7 +130,7 @@ void GroupSwitcher::addTab(Group *group)
         return;
     }
 
-    QString name = group->groupName() + QStringLiteral(" %1/%2").arg(group->runningTorrents()).arg(group->totalTorrents());
+    const QString name = group->groupName() + QStringLiteral(" %1/%2").arg(group->runningTorrents()).arg(group->totalTorrents());
     QAction *action = tool_bar->addAction(group->groupIcon(), name);
     action->setCheckable(true);
     action_group->addAction(action);
@@ -203,7 +203,7 @@ void GroupSwitcher::currentGroupChanged(Group *group)
     for (Tab &tab : tabs) {
         if (tab.action->isChecked()) {
             tab.group = group;
-            QString name = group->groupName() + QStringLiteral(" %1/%2").arg(group->runningTorrents()).arg(group->totalTorrents());
+            const QString name = group->groupName() + QStringLiteral(" %1/%2").arg(group->runningTorrents()).arg(group->totalTorrents());
             tab.action->setText(name);
             tab.action->setIcon(group->groupIcon());
             edit_group_policy->setEnabled(!group->isStandardGroup());
@@ -214,7 +214,7 @@ void GroupSwitcher::currentGroupChanged(Group *group)
 
 void GroupSwitcher::updateGroupCount()
 {
-    for (Tab &tab : tabs) {
+    for (const Tab &tab : tabs) {
         tab.action->setText(tab.group->groupName() + QStringLiteral(" %1/%2").arg(tab.group->runningTorrents()).arg(tab.group->totalTorrents()));
     }
 }

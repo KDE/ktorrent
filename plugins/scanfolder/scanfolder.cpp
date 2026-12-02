@@ -55,7 +55,7 @@ void ScanFolder::scanDir(const QString &path)
         return;
     }
 
-    QDir dir(path);
+    const QDir dir(path);
     if (!recursive && dir != QDir(scan_directory.toLocalFile())) {
         return;
     }

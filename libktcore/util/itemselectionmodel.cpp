@@ -19,7 +19,7 @@ ItemSelectionModel::~ItemSelectionModel()
 
 void ItemSelectionModel::select(const QModelIndex &index, QItemSelectionModel::SelectionFlags command)
 {
-    QItemSelection sel(index, index);
+    const QItemSelection sel(index, index);
     select(sel, command);
 }
 
@@ -77,10 +77,10 @@ void ItemSelectionModel::clear()
 void ItemSelectionModel::sorted()
 {
     QItemSelection ns;
-    int rows = model()->rowCount(QModelIndex());
-    int cols = model()->columnCount(QModelIndex());
+    const int rows = model()->rowCount(QModelIndex());
+    const int cols = model()->columnCount(QModelIndex());
     for (int i = 0; i < rows; i++) {
-        QModelIndex idx = model()->index(i, 0, QModelIndex());
+        const QModelIndex idx = model()->index(i, 0, QModelIndex());
         void *item = idx.internalPointer();
         if (item && selection.contains(item)) {
             ns.select(idx, model()->index(i, cols - 1, QModelIndex()));

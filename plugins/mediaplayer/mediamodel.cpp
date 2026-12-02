@@ -52,10 +52,10 @@ QVariant MediaModel::data(const QModelIndex &index, int role) const
         return QVariant();
     }
 
-    MediaFile::Ptr mf = items.at(index.row());
+    const MediaFile::Ptr mf = items.at(index.row());
     switch (role) {
     case Qt::ToolTipRole: {
-        QString preview = mf->previewAvailable() ? i18n("Available") : i18n("Pending");
+        const QString preview = mf->previewAvailable() ? i18n("Available") : i18n("Pending");
         return i18n("<b>%1</b><br/>Preview: %2<br/>Downloaded: %3 %", mf->name(), preview, mf->downloadPercentage());
     } break;
     case Qt::DisplayRole:
@@ -106,7 +106,7 @@ void MediaModel::onTorrentAdded(bt::TorrentInterface *tc)
         int cnt = 0;
         for (Uint32 i = 0; i < tc->getNumFiles(); i++) {
             if (tc->getTorrentFile(i).isMultimedia()) {
-                MediaFile::Ptr p(new MediaFile(tc, i));
+                const MediaFile::Ptr p(new MediaFile(tc, i));
                 items.append(p);
                 cnt++;
             }
@@ -116,7 +116,7 @@ void MediaModel::onTorrentAdded(bt::TorrentInterface *tc)
             insertRows(items.count() - 1, cnt, QModelIndex());
         }
     } else if (tc->isMultimedia()) {
-        MediaFile::Ptr p(new MediaFile(tc));
+        const MediaFile::Ptr p(new MediaFile(tc));
         items.append(p);
         insertRow(items.count() - 1);
     }
@@ -127,7 +127,7 @@ void MediaModel::onTorrentRemoved(bt::TorrentInterface *tc)
     int row = 0;
     int start = -1;
     int cnt = 0;
-    for (MediaFile::Ptr mf : std::as_const(items)) {
+    for (const MediaFile::Ptr mf : std::as_const(items)) {
         if (mf->torrent() == tc) {
             if (start == -1) {
                 // start of the range
@@ -161,7 +161,7 @@ MediaFileRef MediaModel::fileForIndex(const QModelIndex &idx) const
 QModelIndex MediaModel::indexForPath(const QString &path) const
 {
     Uint32 idx = 0;
-    for (MediaFile::Ptr mf : std::as_const(items)) {
+    for (const MediaFile::Ptr mf : std::as_const(items)) {
         if (mf->path() == path) {
             return index(idx, 0, QModelIndex());
         }
@@ -173,7 +173,7 @@ QModelIndex MediaModel::indexForPath(const QString &path) const
 
 MediaFileRef MediaModel::find(const QString &path)
 {
-    for (MediaFile::Ptr mf : std::as_const(items)) {
+    for (const MediaFile::Ptr mf : std::as_const(items)) {
         if (mf->path() == path) {
             return MediaFileRef(mf);
         }
@@ -209,7 +209,7 @@ QMimeData *MediaModel::mimeData(const QModelIndexList &indexes) const
             continue;
         }
 
-        MediaFile::Ptr p = items.at(idx.row());
+        const MediaFile::Ptr p = items.at(idx.row());
         urls << QUrl::fromLocalFile(p->path());
     }
     data->setUrls(urls);

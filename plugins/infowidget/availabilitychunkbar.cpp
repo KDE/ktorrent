@@ -38,7 +38,7 @@ const bt::BitSet &AvailabilityChunkBar::getBitSet() const
 void AvailabilityChunkBar::setTC(bt::TorrentInterface *tc)
 {
     curr_tc = tc;
-    QSize s = contentsRect().size();
+    const QSize s = contentsRect().size();
     // Out() << "Pixmap : " << s.width() << " " << s.height() << endl;
     pixmap = QPixmap(s);
     pixmap.fill(palette().color(QPalette::Active, QPalette::Base));

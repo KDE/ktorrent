@@ -54,7 +54,7 @@ bool PeerViewModel::Item::changed() const
 {
     const PeerInterface::Stats &s = peer->getStats();
     // clang-format off
-    bool ret =
+    bool const ret =
         s.download_rate != stats.download_rate ||
         s.upload_rate != stats.upload_rate ||
         s.choked != stats.choked ||
@@ -216,7 +216,7 @@ void PeerViewModel::peerRemoved(bt::PeerInterface *peer)
 {
     int row = 0;
     bool found = false;
-    for (Item *i : std::as_const(items)) {
+    for (const Item *i : std::as_const(items)) {
         if (i->peer == peer) {
             found = true;
             break;
@@ -243,7 +243,7 @@ void PeerViewModel::update()
     int lowest = -1;
     int highest = -1;
 
-    for (Item *i : std::as_const(items)) {
+    for (const Item *i : std::as_const(items)) {
         if (i->changed()) {
             if (lowest == -1) {
                 lowest = idx;
@@ -379,7 +379,7 @@ QVariant PeerViewModel::data(const QModelIndex &index, int role) const
     }
 
     const Column column{index.column()};
-    Item *item = items[index.row()];
+    const Item *item = items[index.row()];
     if (role == Qt::DisplayRole) {
         return item->data(column);
     } else if (role == Qt::UserRole) {

@@ -26,7 +26,7 @@ EditItemDlg::EditItemDlg(kt::Schedule *schedule, ScheduleItem *item, bool new_it
     connect(m_suspended, &QCheckBox::toggled, this, &EditItemDlg::suspendedChanged);
     connect(m_screensaver_limits, &QCheckBox::toggled, this, &EditItemDlg::screensaverLimitsToggled);
 
-    QLocale locale(QLocale::system());
+    const QLocale locale(QLocale::system());
     for (int i = 1; i <= 7; i++) {
         m_start_day->addItem(locale.dayName(i));
         m_end_day->addItem(locale.dayName(i));

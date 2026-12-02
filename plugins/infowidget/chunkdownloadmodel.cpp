@@ -27,7 +27,7 @@ bool ChunkDownloadModel::Item::changed() const
 {
     ChunkDownloadInterface::Stats s;
     cd->getStats(s);
-    bool ret = s.pieces_downloaded != stats.pieces_downloaded || s.download_speed != stats.download_speed || s.current_peer_id != stats.current_peer_id;
+    const bool ret = s.pieces_downloaded != stats.pieces_downloaded || s.download_speed != stats.download_speed || s.current_peer_id != stats.current_peer_id;
 
     stats = s;
     return ret;
@@ -116,7 +116,7 @@ void ChunkDownloadModel::downloadRemoved(bt::ChunkDownloadInterface *cd)
 {
     int row = 0;
     bool found = false;
-    for (Item *item : std::as_const(items)) {
+    for (const Item *item : std::as_const(items)) {
         if (item->cd == cd) {
             found = true;
             break;
@@ -152,7 +152,7 @@ void ChunkDownloadModel::update()
     int lowest = -1;
     int highest = -1;
 
-    for (Item *i : std::as_const(items)) {
+    for (const Item *i : std::as_const(items)) {
         if (i->changed()) {
             if (lowest == -1) {
                 lowest = idx;

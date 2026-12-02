@@ -69,9 +69,9 @@ ChunkBar::~ChunkBar()
 void ChunkBar::updateBar(bool force)
 {
     const BitSet &bs = getBitSet();
-    QSize s = contentsRect().size();
+    const QSize s = contentsRect().size();
 
-    bool changed = !(curr == bs);
+    const bool changed = !(curr == bs);
 
     if (changed || pixmap.isNull() || pixmap.width() != s.width() || force) {
         pixmap = QPixmap(s);
@@ -92,7 +92,7 @@ void ChunkBar::paintEvent(QPaintEvent *ev)
 void ChunkBar::drawContents(QPainter *p)
 {
     // first draw background
-    bool enable = isEnabled();
+    const bool enable = isEnabled();
     p->setBrush(palette().color(enable ? QPalette::Active : QPalette::Inactive, QPalette::Base));
     p->setPen(Qt::NoPen); // p->setPen(QPen(Qt::red));
     p->drawRect(contentsRect());
@@ -103,10 +103,10 @@ void ChunkBar::drawContents(QPainter *p)
 
 void ChunkBar::drawBarContents(QPainter *p)
 {
-    Uint32 w = contentsRect().width();
+    const Uint32 w = contentsRect().width();
     const BitSet &bs = getBitSet();
     curr = bs;
-    QColor highlight_color = palette().color(QPalette::Active, QPalette::Highlight);
+    const QColor highlight_color = palette().color(QPalette::Active, QPalette::Highlight);
     if (bs.allOn()) {
         drawAllOn(p, highlight_color, contentsRect());
     } else if (curr.getNumBits() > w) {

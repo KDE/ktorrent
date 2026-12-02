@@ -99,7 +99,7 @@ void TabBarWidget::addTab(QWidget *ti, const QString &text, const QString &icon,
 
 void TabBarWidget::removeTab(QWidget *ti)
 {
-    QMap<QWidget *, QAction *>::iterator itr = widget_to_action.find(ti);
+    const QMap<QWidget *, QAction *>::iterator itr = widget_to_action.find(ti);
     if (itr == widget_to_action.end()) {
         return;
     }
@@ -120,7 +120,7 @@ void TabBarWidget::removeTab(QWidget *ti)
         widget_stack->hide();
         hide();
     } else {
-        QMap<QWidget *, QAction *>::iterator itr = widget_to_action.find(widget_stack->currentWidget());
+        const QMap<QWidget *, QAction *>::iterator itr = widget_to_action.find(widget_stack->currentWidget());
         if (itr != widget_to_action.end()) {
             QAction *act = itr.value();
             act->setChecked(true);
@@ -130,7 +130,7 @@ void TabBarWidget::removeTab(QWidget *ti)
 
 void TabBarWidget::changeTabIcon(QWidget *ti, const QString &icon)
 {
-    QMap<QWidget *, QAction *>::iterator itr = widget_to_action.find(ti);
+    const QMap<QWidget *, QAction *>::iterator itr = widget_to_action.find(ti);
     if (itr == widget_to_action.end()) {
         return;
     }
@@ -140,7 +140,7 @@ void TabBarWidget::changeTabIcon(QWidget *ti, const QString &icon)
 
 void TabBarWidget::changeTabText(QWidget *ti, const QString &text)
 {
-    QMap<QWidget *, QAction *>::iterator itr = widget_to_action.find(ti);
+    const QMap<QWidget *, QAction *>::iterator itr = widget_to_action.find(ti);
     if (itr == widget_to_action.end()) {
         return;
     }
@@ -204,9 +204,9 @@ void TabBarWidget::saveState(KSharedConfigPtr cfg, const QString &group)
 
 void TabBarWidget::loadState(KSharedConfigPtr cfg, const QString &group)
 {
-    KConfigGroup g = cfg->group(group);
+    const KConfigGroup g = cfg->group(group);
 
-    bool tmp = g.readEntry("shrunken", true);
+    const bool tmp = g.readEntry("shrunken", true);
     if (tmp != shrunken) {
         if (tmp) {
             shrink();
@@ -215,7 +215,7 @@ void TabBarWidget::loadState(KSharedConfigPtr cfg, const QString &group)
         }
     }
 
-    QString ctab = g.readPathEntry("current_tab", QString());
+    const QString ctab = g.readPathEntry("current_tab", QString());
     for (QMap<QWidget *, QAction *>::const_iterator i = widget_to_action.cbegin(); i != widget_to_action.cend(); i++) {
         if (i.value()->text() == ctab) {
             widget_stack->setCurrentWidget(i.key());

@@ -46,9 +46,9 @@ bool MediaViewFilter::filterAcceptsRow(int source_row, const QModelIndex &source
         return QSortFilterProxyModel::filterAcceptsRow(source_row, source_parent);
     }
 
-    MediaModel *model = (MediaModel *)sourceModel();
+    const MediaModel *model = (MediaModel *)sourceModel();
     MediaFileRef ref = model->fileForIndex(model->index(source_row));
-    MediaFile::Ptr file = ref.mediaFile();
+    const MediaFile::Ptr file = ref.mediaFile();
     if (file->fullyAvailable()) {
         return QSortFilterProxyModel::filterAcceptsRow(source_row, source_parent);
     } else {
@@ -119,7 +119,7 @@ void MediaView::onDoubleClicked(const QModelIndex &index)
         return;
     }
 
-    QModelIndex idx = filter->mapToSource(index);
+    const QModelIndex idx = filter->mapToSource(index);
     if (!idx.isValid()) {
         return;
     }
@@ -134,7 +134,7 @@ void MediaView::showIncompleteChanged(bool on)
 
 void MediaView::loadState(KSharedConfig::Ptr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("MediaView"));
+    const KConfigGroup g = cfg->group(QStringLiteral("MediaView"));
     show_incomplete->setChecked(g.readEntry("show_incomplete", false));
     search_box->setText(g.readEntry("search_text", QString()));
 }

@@ -32,8 +32,8 @@ DownloadQueue::DownloadQueue(SyndicationPlugin *plugin, QObject *parent)
 
 DownloadQueue::~DownloadQueue()
 {
-    for (auto &iter : download_queues) {
-        for (auto &queued_download : iter) {
+    for (const auto &iter : download_queues) {
+        for (const auto &queued_download : iter) {
             if (queued_download.created) {
                 queued_download.downloader->kill();
                 delete queued_download.downloader;
@@ -87,7 +87,7 @@ void DownloadQueue::downloadLink(const QUrl &url, const QString &group, const QS
 
     // Find queue entry corresponding to url
     auto &host_queue = download_queues[url_host_name];
-    auto match = std::find_if(host_queue.begin(), host_queue.end(), [&url](QueuedDownload &dl_entry) -> bool {
+    const auto match = std::find_if(host_queue.begin(), host_queue.end(), [&url](QueuedDownload &dl_entry) -> bool {
         return dl_entry.link_params.url == url;
     });
     // Operate on matching entry
@@ -113,7 +113,7 @@ void DownloadQueue::createLinkDownloader(QueuedDownload &download_entry)
     LinkDownloader *dlr = new LinkDownloader(m_plugin->getCore(), download_entry.link_params);
     download_entry.created = true;
     download_entry.downloader = dlr;
-    QMetaObject::Connection signal_connection = connect(dlr, &LinkDownloader::finished, this, &DownloadQueue::handleLinkDownloadFinished);
+    const QMetaObject::Connection signal_connection = connect(dlr, &LinkDownloader::finished, this, &DownloadQueue::handleLinkDownloadFinished);
     connect(dlr, &LinkDownloader::entryDownloadFinished, this, [this, signal_connection](LinkDownloader *downloader, bool success) {
         disconnect(signal_connection);
         handleLinkDownloadFinished(downloader, success);
@@ -150,7 +150,7 @@ void DownloadQueue::handleLinkDownloadFinished(LinkDownloader *downloader, bool 
 {
     const QString hostName = downloader->getUrl().host();
     auto &host_queue = download_queues[hostName];
-    auto match = std::find_if(host_queue.begin(), host_queue.end(), [downloader](QueuedDownload &dl_entry) -> bool {
+    const auto match = std::find_if(host_queue.begin(), host_queue.end(), [downloader](QueuedDownload &dl_entry) -> bool {
         return dl_entry.downloader == downloader;
     });
     if (match == host_queue.end()) {

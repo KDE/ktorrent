@@ -55,7 +55,7 @@ private Q_SLOTS:
     void testUpdateWithNoMagnets()
     {
         MagnetManager mman;
-        QSignalSpy update_queue_spy{&mman, &MagnetManager::updateQueue};
+        const QSignalSpy update_queue_spy{&mman, &MagnetManager::updateQueue};
 
         mman.update();
         QVERIFY(update_queue_spy.isEmpty());
@@ -64,7 +64,7 @@ private Q_SLOTS:
     void testAddAndRemoveOneMagnetUnfinished()
     {
         MagnetManager mman;
-        QSignalSpy update_queue_spy{&mman, &MagnetManager::updateQueue};
+        const QSignalSpy update_queue_spy{&mman, &MagnetManager::updateQueue};
 
         mman.addMagnet(mlink1, default_options, false);
         QCOMPARE(update_queue_spy.count(), 1);
@@ -83,7 +83,7 @@ private Q_SLOTS:
     void testAddSameMagnetTwice()
     {
         MagnetManager mman;
-        QSignalSpy update_queue_spy{&mman, &MagnetManager::updateQueue};
+        const QSignalSpy update_queue_spy{&mman, &MagnetManager::updateQueue};
 
         mman.addMagnet(mlink1, default_options, false);
         QCOMPARE(update_queue_spy.count(), 1);
@@ -106,7 +106,7 @@ private Q_SLOTS:
     void testAddAndRemoveTwoMagnets()
     {
         MagnetManager mman;
-        QSignalSpy update_queue_spy{&mman, &MagnetManager::updateQueue};
+        const QSignalSpy update_queue_spy{&mman, &MagnetManager::updateQueue};
 
         mman.addMagnet(mlink1, default_options, false);
         QCOMPARE(update_queue_spy.count(), 1);
@@ -136,7 +136,7 @@ private Q_SLOTS:
     void testRemoveMultipleMagnetsAtOnce()
     {
         MagnetManager mman;
-        QSignalSpy update_queue_spy{&mman, &MagnetManager::updateQueue};
+        const QSignalSpy update_queue_spy{&mman, &MagnetManager::updateQueue};
 
         mman.addMagnet(mlink1, default_options, false);
         mman.addMagnet(mlink2, default_options, false);
@@ -170,8 +170,8 @@ private Q_SLOTS:
     void testMetadataDownloaded()
     {
         MagnetManager mman;
-        QSignalSpy update_queue_spy{&mman, &MagnetManager::updateQueue};
-        QSignalSpy metadata_downloaded_spy{&mman, &MagnetManager::metadataDownloaded};
+        const QSignalSpy update_queue_spy{&mman, &MagnetManager::updateQueue};
+        const QSignalSpy metadata_downloaded_spy{&mman, &MagnetManager::metadataDownloaded};
 
         mman.addMagnet(mlink1, default_options, false);
         mman.addMagnet(mlink2, default_options, false);

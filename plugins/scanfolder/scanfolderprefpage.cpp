@@ -105,7 +105,7 @@ void ScanFolderPrefPage::addPressed()
 void ScanFolderPrefPage::removePressed()
 {
     const QList<QListWidgetItem *> sel = m_folders->selectedItems();
-    for (QListWidgetItem *i : sel) {
+    for (const QListWidgetItem *i : sel) {
         folders.removeAll(i->text());
         delete i;
     }

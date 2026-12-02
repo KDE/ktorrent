@@ -20,7 +20,7 @@ PropertiesDlg::PropertiesDlg(bt::TorrentInterface *tc, QWidget *parent)
     connect(m_buttonBox, &QDialogButtonBox::accepted, this, &PropertiesDlg::accept);
     connect(m_buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
 
-    QString folder = tc->getMoveWhenCompletedDir();
+    const QString folder = tc->getMoveWhenCompletedDir();
     if (QFile::exists(folder)) {
         move_on_completion_enabled->setChecked(true);
         move_on_completion_url->setUrl(QUrl::fromLocalFile(folder));

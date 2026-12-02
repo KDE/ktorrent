@@ -54,7 +54,7 @@ void OpenSearchDownloadJob::getFinished(KJob *j)
         return;
     }
 
-    QString str = QString::fromUtf8(((KIO::StoredTransferJob *)j)->data());
+    const QString str = QString::fromUtf8(((KIO::StoredTransferJob *)j)->data());
 
     if (url.path() != QStringLiteral("/opensearch.xml")) {
         // try to find the link tags
@@ -62,7 +62,7 @@ void OpenSearchDownloadJob::getFinished(KJob *j)
         QRegularExpressionMatchIterator i = rx.globalMatch(str);
 
         while (i.hasNext()) {
-            QString link_tag = i.next().captured(1);
+            const QString link_tag = i.next().captured(1);
             // exit when we find the description
             if (checkLinkTagContent(link_tag)) {
                 return;
@@ -96,7 +96,7 @@ bool OpenSearchDownloadJob::startXMLDownload(const QUrl &url)
     }
 
     // href is the opensearch description, so lets try to download it
-    KIO::Job *j = KIO::copy(url, QUrl::fromLocalFile(dir + QLatin1String("opensearch.xml")), KIO::HideProgressInfo);
+    const KIO::Job *j = KIO::copy(url, QUrl::fromLocalFile(dir + QLatin1String("opensearch.xml")), KIO::HideProgressInfo);
     connect(j, &KIO::Job::result, this, &OpenSearchDownloadJob::xmlFileDownloadFinished);
     return true;
 }

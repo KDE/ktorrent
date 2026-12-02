@@ -35,7 +35,7 @@ QueueManagerModel::QueueManagerModel(QueueManager *qman, QObject *parent)
         connect(tc, &bt::TorrentInterface::statusChanged, this, &QueueManagerModel::onTorrentStatusChanged);
 
         if (visible(tc)) {
-            Item item = {tc, 0};
+            const Item item = {tc, 0};
             queue.append(item);
         }
     }
@@ -59,12 +59,12 @@ void QueueManagerModel::softReset()
 
 void QueueManagerModel::updateQueue()
 {
-    int count = queue.count();
+    const int count = queue.count();
     queue.clear();
 
     for (bt::TorrentInterface *tc : std::as_const(*qman)) {
         if (visible(tc)) {
-            Item item = {tc, 0};
+            const Item item = {tc, 0};
             queue.append(item);
         }
     }
@@ -141,7 +141,7 @@ void QueueManagerModel::onTorrentStatusChanged(bt::TorrentInterface *tc)
             queue.removeAt(r);
             removeRow(r);
         } else {
-            QModelIndex idx = index(r, 2);
+            const QModelIndex idx = index(r, 2);
             Q_EMIT dataChanged(idx, idx);
         }
         return;
@@ -231,7 +231,7 @@ QVariant QueueManagerModel::data(const QModelIndex &index, int role) const
                 return QVariant();
             }
 
-            Int64 stalled_time = queue.at(index.row()).stalled_time;
+            const Int64 stalled_time = queue.at(index.row()).stalled_time;
             if (stalled_time >= 1) {
                 return i18n("%1", DurationToString(stalled_time));
             } else {
@@ -265,7 +265,7 @@ QVariant QueueManagerModel::data(const QModelIndex &index, int role) const
 
 Qt::ItemFlags QueueManagerModel::flags(const QModelIndex &index) const
 {
-    Qt::ItemFlags defaultFlags = QAbstractTableModel::flags(index);
+    const Qt::ItemFlags defaultFlags = QAbstractTableModel::flags(index);
 
     if (index.isValid()) {
         return Qt::ItemIsDragEnabled | Qt::ItemIsDropEnabled | defaultFlags;
@@ -324,7 +324,7 @@ bool QueueManagerModel::dropMimeData(const QMimeData *data, Qt::DropAction actio
     }
 
     int from = dragged_items.front();
-    int count = dragged_items.count();
+    const int count = dragged_items.count();
     if (from < begin_row) {
         while (from < begin_row) {
             for (int i = count - 1; i >= 0; i--) {
@@ -461,10 +461,10 @@ void QueueManagerModel::updatePriorities()
 
 void QueueManagerModel::update()
 {
-    TimeStamp now = bt::CurrentTime();
+    const TimeStamp now = bt::CurrentTime();
     int r = 0;
     for (Item &i : queue) {
-        bt::TorrentInterface *tc = i.tc;
+        const bt::TorrentInterface *tc = i.tc;
         if (!tc->getStats().running) {
             if (i.stalled_time != -1) {
                 i.stalled_time = -1;
@@ -502,7 +502,7 @@ QModelIndex QueueManagerModel::find(const QString &text)
 
     int idx = 0;
     for (const Item &i : std::as_const(queue)) {
-        bt::TorrentInterface *tc = i.tc;
+        const bt::TorrentInterface *tc = i.tc;
         if (tc->getDisplayName().contains(text, Qt::CaseInsensitive)) {
             return index(idx, 0);
         }

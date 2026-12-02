@@ -42,7 +42,7 @@ void DownloadOrderManager::save()
     }
 
     QTextStream out(&fptr);
-    for (Uint32 file : std::as_const(order)) {
+    for (const Uint32 file : std::as_const(order)) {
         out << file << Qt::endl;
     }
 }
@@ -61,9 +61,9 @@ void DownloadOrderManager::load()
 
     QTextStream in(&fptr);
     while (!in.atEnd()) {
-        QString file = in.readLine();
+        const QString file = in.readLine();
         bool ok = false;
-        Uint32 idx = file.toUInt(&ok);
+        const Uint32 idx = file.toUInt(&ok);
         if (ok && idx < tor->getNumFiles()) {
             order.append(idx);
         }
@@ -80,7 +80,7 @@ void DownloadOrderManager::load()
 Uint32 DownloadOrderManager::nextIncompleteFile()
 {
     // Look for the next file in the order which is not 100 % complete
-    for (Uint32 file : std::as_const(order)) {
+    for (const Uint32 file : std::as_const(order)) {
         // skip file if it is complete
         if (std::fabs(100.0f - tor->getTorrentFile(file).getDownloadPercentage()) < 0.01) {
             continue;
@@ -103,10 +103,10 @@ void DownloadOrderManager::chunkDownloaded(bt::TorrentInterface *me, Uint32 chun
         return;
     }
 
-    bt::TorrentFileInterface &high_priority_file = tor->getTorrentFile(current_high_priority_file);
-    bool in_high_priority_file_range = chunk >= high_priority_file.getFirstChunk() && chunk <= high_priority_file.getLastChunk();
-    bt::TorrentFileInterface &normal_priority_file = tor->getTorrentFile(current_normal_priority_file);
-    bool in_normal_priority_file_range = chunk >= normal_priority_file.getFirstChunk() && chunk <= normal_priority_file.getLastChunk();
+    const bt::TorrentFileInterface &high_priority_file = tor->getTorrentFile(current_high_priority_file);
+    const bool in_high_priority_file_range = chunk >= high_priority_file.getFirstChunk() && chunk <= high_priority_file.getLastChunk();
+    const bt::TorrentFileInterface &normal_priority_file = tor->getTorrentFile(current_normal_priority_file);
+    const bool in_normal_priority_file_range = chunk >= normal_priority_file.getFirstChunk() && chunk <= normal_priority_file.getLastChunk();
     if (in_high_priority_file_range || in_normal_priority_file_range) {
         // Check if high or normal are complete
         if (std::fabs(100.0f - high_priority_file.getDownloadPercentage()) < 0.01 || std::fabs(100.0f - normal_priority_file.getDownloadPercentage()) < 0.01) {
@@ -121,7 +121,7 @@ void DownloadOrderManager::update()
         return;
     }
 
-    Uint32 next_file = nextIncompleteFile();
+    const Uint32 next_file = nextIncompleteFile();
     if (next_file >= tor->getNumFiles()) {
         return;
     }
@@ -133,7 +133,7 @@ void DownloadOrderManager::update()
     bool normal_found = false;
     bool high_found = false;
     // set the priority of the file to FIRST and all the other files to NORMAL
-    for (Uint32 file : std::as_const(order)) {
+    for (const Uint32 file : std::as_const(order)) {
         TorrentFileInterface &tf = tor->getTorrentFile(file);
         if (tf.getPriority() < LAST_PRIORITY) {
             continue;

@@ -166,8 +166,8 @@ void TorrentCreatorDlg::removeTrackerPressed()
 void TorrentCreatorDlg::moveUpPressed()
 {
     const QList<QListWidgetItem *> sel = m_tracker_list->selectedItems();
-    for (QListWidgetItem *s : sel) {
-        int r = m_tracker_list->row(s);
+    for (const QListWidgetItem *s : sel) {
+        const int r = m_tracker_list->row(s);
         if (r > 0) {
             m_tracker_list->insertItem(r - 1, m_tracker_list->takeItem(r));
             m_tracker_list->setCurrentRow(r - 1);
@@ -178,8 +178,8 @@ void TorrentCreatorDlg::moveUpPressed()
 void TorrentCreatorDlg::moveDownPressed()
 {
     const QList<QListWidgetItem *> sel = m_tracker_list->selectedItems();
-    for (QListWidgetItem *s : sel) {
-        int r = m_tracker_list->row(s);
+    for (const QListWidgetItem *s : sel) {
+        const int r = m_tracker_list->row(s);
         if (r + 1 < m_tracker_list->count()) {
             m_tracker_list->insertItem(r + 1, m_tracker_list->takeItem(r));
             m_tracker_list->setCurrentRow(r + 1);
@@ -228,7 +228,7 @@ void TorrentCreatorDlg::trackerTextChanged(const QString &str)
 
 void TorrentCreatorDlg::trackerSelectionChanged()
 {
-    bool enable_buttons = m_tracker_list->selectedItems().count() > 0;
+    const bool enable_buttons = m_tracker_list->selectedItems().count() > 0;
     m_remove_tracker->setEnabled(enable_buttons);
     m_move_up->setEnabled(enable_buttons);
     m_move_down->setEnabled(enable_buttons);
@@ -236,7 +236,7 @@ void TorrentCreatorDlg::trackerSelectionChanged()
 
 void TorrentCreatorDlg::addWebSeedPressed()
 {
-    QUrl url(m_webseed->text());
+    const QUrl url(m_webseed->text());
     if (!url.isValid()) {
         KMessageBox::error(this, i18n("Invalid URL: %1", url.toDisplayString()));
         return;
@@ -275,7 +275,7 @@ void TorrentCreatorDlg::accept()
     }
 
     if (m_tracker_list->count() == 0 && !m_dht->isChecked()) {
-        QString msg = i18n(
+        const QString msg = i18n(
             "You have not added a tracker, "
             "are you sure you want to create this torrent?");
         if (KMessageBox::warningTwoActions(gui, msg, QString(), KGuiItem(i18nc("@action:button", "Create")), KStandardGuiItem::cancel())
@@ -289,10 +289,10 @@ void TorrentCreatorDlg::accept()
         return;
     }
 
-    QUrl url = m_url->url();
-    Uint32 chunk_size_table[] = {32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384};
+    const QUrl url = m_url->url();
+    const Uint32 chunk_size_table[] = {32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384};
 
-    int chunk_size = chunk_size_table[m_chunk_size->currentIndex()];
+    const int chunk_size = chunk_size_table[m_chunk_size->currentIndex()];
     QString name = url.toLocalFile();
     name = QFileInfo(name).isDir() ? QDir(name).dirName() : url.fileName();
 
@@ -300,19 +300,19 @@ void TorrentCreatorDlg::accept()
 
     if (m_dht->isChecked()) {
         for (int i = 0; i < m_node_list->topLevelItemCount(); ++i) {
-            QTreeWidgetItem *item = m_node_list->topLevelItem(i);
+            const QTreeWidgetItem *item = m_node_list->topLevelItem(i);
             trackers.append(item->text(0) + QLatin1Char(',') + item->text(1));
         }
     } else {
         for (int i = 0; i < m_tracker_list->count(); ++i) {
-            QListWidgetItem *item = m_tracker_list->item(i);
+            const QListWidgetItem *item = m_tracker_list->item(i);
             trackers.append(item->text());
         }
     }
 
     QList<QUrl> webseeds;
     for (int i = 0; i < m_webseed_list->count(); ++i) {
-        QListWidgetItem *item = m_webseed_list->item(i);
+        const QListWidgetItem *item = m_webseed_list->item(i);
         webseeds.append(QUrl(item->text()));
     }
 
@@ -359,7 +359,7 @@ void TorrentCreatorDlg::hashCalculationDone()
     mktor->saveTorrent(s);
     bt::TorrentInterface *tc = core->createTorrent(mktor, m_start_seeding->isChecked());
     if (m_group->currentIndex() > 0 && tc) {
-        QString groupName = m_group->currentText();
+        const QString groupName = m_group->currentText();
 
         GroupManager *gman = core->getGroupManager();
         Group *group = gman->find(groupName);

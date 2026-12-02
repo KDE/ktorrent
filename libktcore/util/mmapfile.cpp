@@ -182,7 +182,7 @@ void MMapFile::growFile(Uint64 new_size)
     memset(buf, 0, 1024);
     // write data until to_write is 0
     while (to_write > 0) {
-        ssize_t w = fptr->write((const char *)buf, to_write > 1024 ? 1024 : to_write);
+        const ssize_t w = fptr->write((const char *)buf, to_write > 1024 ? 1024 : to_write);
         if (w > 0) {
             to_write -= w;
         } else if (w < 0) {
@@ -199,7 +199,7 @@ Uint32 MMapFile::read(void *buf, Uint32 buf_size)
     }
 
     // check if we aren't going to read past the end of the file
-    Uint32 to_read = ptr + buf_size >= size ? size - ptr : buf_size;
+    const Uint32 to_read = ptr + buf_size >= size ? size - ptr : buf_size;
     // read data
     memcpy(buf, data + ptr, to_read);
     ptr += to_read;
@@ -218,7 +218,7 @@ Uint64 MMapFile::seek(SeekPos from, Int64 num)
         }
         break;
     case END: {
-        Int64 np = (size - 1) + num;
+        const Int64 np = (size - 1) + num;
         if (np < 0) {
             ptr = 0;
             break;
@@ -230,7 +230,7 @@ Uint64 MMapFile::seek(SeekPos from, Int64 num)
         ptr = np;
     } break;
     case CURRENT: {
-        Int64 np = ptr + num;
+        const Int64 np = ptr + num;
         if (np < 0) {
             ptr = 0;
             break;

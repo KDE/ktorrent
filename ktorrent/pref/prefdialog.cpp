@@ -83,21 +83,21 @@ void PrefDialog::updateWidgetsAndShow()
 
 void PrefDialog::updateWidgets()
 {
-    for (PrefPageScrollArea *area : std::as_const(pages)) {
+    for (const PrefPageScrollArea *area : std::as_const(pages)) {
         area->page->loadSettings();
     }
 }
 
 void PrefDialog::updateWidgetsDefault()
 {
-    for (PrefPageScrollArea *area : std::as_const(pages)) {
+    for (const PrefPageScrollArea *area : std::as_const(pages)) {
         area->page->loadDefaults();
     }
 }
 
 void PrefDialog::updateSettings()
 {
-    for (PrefPageScrollArea *area : std::as_const(pages)) {
+    for (const PrefPageScrollArea *area : std::as_const(pages)) {
         area->page->updateSettings();
     }
 }
@@ -118,8 +118,8 @@ void PrefDialog::calculateRecommendedSettings()
 
 void PrefDialog::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("PrefDialog"));
-    QSize s = g.readEntry("size", sizeHint());
+    const KConfigGroup g = cfg->group(QStringLiteral("PrefDialog"));
+    const QSize s = g.readEntry("size", sizeHint());
     resize(s);
 }
 
@@ -135,7 +135,7 @@ bool PrefDialog::hasChanged()
         return true;
     }
 
-    for (PrefPageScrollArea *area : std::as_const(pages)) {
+    for (const PrefPageScrollArea *area : std::as_const(pages)) {
         if (area->page->customWidgetsChanged()) {
             return true;
         }

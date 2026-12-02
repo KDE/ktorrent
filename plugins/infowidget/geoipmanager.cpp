@@ -58,7 +58,7 @@ bool GeoIPManager::hasDatabase() const
 
 void GeoIPManager::openDatabase()
 {
-    int status = MMDB_open(LOCAL_DATABASE_PATH.toLocal8Bit().constData(), MMDB_MODE_MMAP, &db);
+    const int status = MMDB_open(LOCAL_DATABASE_PATH.toLocal8Bit().constData(), MMDB_MODE_MMAP, &db);
 
     if (status != MMDB_SUCCESS) {
         Out(SYS_INW | LOG_IMPORTANT) << "Error from libmaxmindb when opening " << LOCAL_DATABASE_PATH << " - " << MMDB_strerror(status) << endl;
@@ -156,7 +156,7 @@ QString GeoIPManager::countryName(MMDB_entry_s db_entry) const
 QString GeoIPManager::countryCode(MMDB_entry_s db_entry) const
 {
     MMDB_entry_data_s code;
-    int status = MMDB_get_value(&db_entry, &code, "country", "iso_code", NULL);
+    const int status = MMDB_get_value(&db_entry, &code, "country", "iso_code", NULL);
 
     if (status != MMDB_SUCCESS) {
         Out(SYS_INW | LOG_IMPORTANT) << "Error from libmaxmindb when reading country code ip "
@@ -184,7 +184,7 @@ void GeoIPManager::downloadDatabase()
 
     downloading = true;
     download_file.open();
-    auto *download_job = KIO::file_copy(external_db, QUrl::fromLocalFile(download_file.fileName()), -1, KIO::Overwrite | KIO::HideProgressInfo);
+    const auto *download_job = KIO::file_copy(external_db, QUrl::fromLocalFile(download_file.fileName()), -1, KIO::Overwrite | KIO::HideProgressInfo);
     connect(download_job, &KIO::FileCopyJob::result, this, &GeoIPManager::downloadFinished);
 }
 
@@ -215,7 +215,7 @@ void GeoIPManager::extractionFinished(KJob *extraction_job)
     Out(SYS_INW | LOG_NOTICE) << "Extracted GeoIP database" << endl;
 
     closeDatabase();
-    auto *move_job =
+    const auto *move_job =
         KIO::file_move(QUrl::fromLocalFile(decompress_file.fileName()), QUrl::fromLocalFile(LOCAL_DATABASE_PATH), -1, KIO::Overwrite | KIO::HideProgressInfo);
     connect(move_job, &KIO::FileCopyJob::result, this, &GeoIPManager::overwriteFinished);
 }

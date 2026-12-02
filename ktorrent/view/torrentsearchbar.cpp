@@ -70,7 +70,7 @@ bool TorrentSearchBar::eventFilter(QObject *obj, QEvent *ev)
 
 void TorrentSearchBar::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("TorrentSearchBar"));
+    const KConfigGroup g = cfg->group(QStringLiteral("TorrentSearchBar"));
     search_bar->setText(g.readEntry("text", QString()));
 
     if (g.readEntry("hidden", true)) {

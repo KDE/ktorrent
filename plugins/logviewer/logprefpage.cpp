@@ -30,15 +30,15 @@ LogPrefPage::~LogPrefPage()
 void LogPrefPage::saveState()
 {
     KConfigGroup g = KSharedConfig::openConfig()->group(QStringLiteral("LogFlags"));
-    QByteArray s = m_logging_flags->header()->saveState();
+    const QByteArray s = m_logging_flags->header()->saveState();
     g.writeEntry("logging_flags_view_state", s.toBase64());
     g.sync();
 }
 
 void LogPrefPage::loadState()
 {
-    KConfigGroup g = KSharedConfig::openConfig()->group(QStringLiteral("LogFlags"));
-    QByteArray s = QByteArray::fromBase64(g.readEntry("logging_flags_view_state", QByteArray()));
+    const KConfigGroup g = KSharedConfig::openConfig()->group(QStringLiteral("LogFlags"));
+    const QByteArray s = QByteArray::fromBase64(g.readEntry("logging_flags_view_state", QByteArray()));
     if (!s.isEmpty()) {
         m_logging_flags->header()->restoreState(s);
     }

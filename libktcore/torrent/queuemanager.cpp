@@ -66,7 +66,7 @@ void QueueManager::append(bt::TorrentInterface *tc)
 void QueueManager::remove(bt::TorrentInterface *tc)
 {
     suspended_torrents.erase(tc);
-    int index = downloads.indexOf(tc);
+    const int index = downloads.indexOf(tc);
     if (index != -1) {
         downloads.takeAt(index)->deleteLater();
     }
@@ -99,8 +99,8 @@ bool QueueManager::checkLimits(TorrentInterface *tc, bool interactive)
 {
     QString msg;
     const TorrentStats &s = tc->getStats();
-    bool max_ratio_reached = tc->overMaxRatio();
-    bool max_seed_time_reached = tc->overMaxSeedTime();
+    const bool max_ratio_reached = tc->overMaxRatio();
+    const bool max_seed_time_reached = tc->overMaxSeedTime();
 
     if (max_ratio_reached && max_seed_time_reached) {
         msg = i18n("The torrent \"%1\" has reached its maximum share ratio and its maximum seed time. Ignore the limit and start seeding anyway?",
@@ -144,11 +144,11 @@ bool QueueManager::checkDiskSpace(TorrentInterface *tc, bool interactive)
         return false;
     case 1: { // ask user
         const TorrentStats &s = tc->getStats();
-        QString msg = i18n(
+        const QString msg = i18n(
             "You don't have enough disk space to download this torrent. "
             "Are you sure you want to continue?");
 
-        QString caption = i18n("Insufficient disk space for %1", s.torrent_name);
+        const QString caption = i18n("Insufficient disk space for %1", s.torrent_name);
         if (!interactive
             || KMessageBox::questionTwoActions(nullptr, msg, caption, KStandardGuiItem::cont(), KStandardGuiItem::cancel()) == KMessageBox::SecondaryAction) {
             return false;
@@ -595,7 +595,7 @@ void QueueManager::orderQueue()
         return;
     }
 
-    RecursiveEntryGuard guard(&ordering); // make sure that recursive entering of this function is not possible
+    const RecursiveEntryGuard guard(&ordering); // make sure that recursive entering of this function is not possible
 
     QueuePtrList download_queue;
     QueuePtrList seed_queue;
@@ -678,7 +678,7 @@ void QueueManager::torrentAdded(bt::TorrentInterface *tc, bool start_torrent)
         // new torrents have the lowest priority
         // so everybody else gets a higher priority
         for (TorrentInterface *otc : std::as_const(downloads)) {
-            int p = otc->getPriority();
+            const int p = otc->getPriority();
             otc->setPriority(p + 1);
         }
         tc->setAllowedToStart(start_torrent);
@@ -750,7 +750,7 @@ void QueueManager::startSafely(bt::TorrentInterface *tc)
         tc->start();
     } catch (bt::Error &err) {
         const TorrentStats &s = tc->getStats();
-        QString msg = i18n("Error starting torrent %1: %2", s.torrent_name, err.toString());
+        const QString msg = i18n("Error starting torrent %1: %2", s.torrent_name, err.toString());
         KMessageBox::error(nullptr, msg, i18n("Error"));
     }
 }
@@ -761,7 +761,7 @@ void QueueManager::stopSafely(bt::TorrentInterface *tc, WaitJob *wjob)
         tc->stop(wjob);
     } catch (bt::Error &err) {
         const TorrentStats &s = tc->getStats();
-        QString msg = i18n("Error stopping torrent %1: %2", s.torrent_name, err.toString());
+        const QString msg = i18n("Error stopping torrent %1: %2", s.torrent_name, err.toString());
         KMessageBox::error(nullptr, msg, i18n("Error"));
     }
 }
@@ -771,7 +771,7 @@ void QueueManager::torrentStopped(bt::TorrentInterface *)
     orderQueue();
 }
 
-static bool IsStalled(bt::TorrentInterface *tc, bt::TimeStamp now, bt::Uint32 min_stall_time)
+static bool IsStalled(const bt::TorrentInterface *tc, bt::TimeStamp now, bt::Uint32 min_stall_time)
 {
     bt::Int64 stalled_time = 0;
     if (tc->getStats().completed) {
@@ -808,7 +808,7 @@ void QueueManager::checkStalledTorrents(bt::TimeStamp now, bt::Uint32 min_stall_
         return;
     }
 
-    for (bt::TorrentInterface *tc : std::as_const(stalled)) {
+    for (const bt::TorrentInterface *tc : std::as_const(stalled)) {
         Out(SYS_GEN | LOG_NOTICE) << "The torrent " << tc->getStats().torrent_name << " has stalled longer than " << min_stall_time
                                   << " minutes, decreasing its priority" << endl;
     }
@@ -857,11 +857,11 @@ void QueueManager::reindexQueue()
 
 void QueueManager::loadState(KSharedConfigPtr cfg)
 {
-    KConfigGroup g = cfg->group(QStringLiteral("QueueManager"));
+    const KConfigGroup g = cfg->group(QStringLiteral("QueueManager"));
     suspended_state = g.readEntry("suspended", false);
 
     if (suspended_state) {
-        QStringList info_hash_list = g.readEntry("suspended_torrents", QStringList());
+        const QStringList info_hash_list = g.readEntry("suspended_torrents", QStringList());
         for (bt::TorrentInterface *t : std::as_const(downloads)) {
             if (info_hash_list.contains(t->getInfoHash().toString())) {
                 suspended_torrents.insert(t);
@@ -877,7 +877,7 @@ void QueueManager::saveState(KSharedConfigPtr cfg)
 
     if (suspended_state) {
         QStringList info_hash_list;
-        for (bt::TorrentInterface *t : std::as_const(suspended_torrents)) {
+        for (const bt::TorrentInterface *t : std::as_const(suspended_torrents)) {
             info_hash_list << t->getInfoHash().toString();
         }
         g.writeEntry("suspended_torrents", info_hash_list);

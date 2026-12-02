@@ -18,8 +18,8 @@ DBusTorrentFileStream::DBusTorrentFileStream(bt::Uint32 file_index, kt::DBusTorr
     , tor(tor)
 {
     QDBusConnection sb = QDBusConnection::sessionBus();
-    QString path = QStringLiteral("/torrent/%1/stream").arg(tor->torrent()->getInfoHash().toString());
-    QFlags<QDBusConnection::RegisterOption> flags = QDBusConnection::ExportScriptableSlots | QDBusConnection::ExportScriptableSignals;
+    const QString path = QStringLiteral("/torrent/%1/stream").arg(tor->torrent()->getInfoHash().toString());
+    const QFlags<QDBusConnection::RegisterOption> flags = QDBusConnection::ExportScriptableSlots | QDBusConnection::ExportScriptableSignals;
     sb.registerObject(path, this, flags);
 
     stream = tor->torrent()->createTorrentFileStream(file_index, true, this);
@@ -58,10 +58,10 @@ QByteArray DBusTorrentFileStream::read(qint64 maxlen)
         return QByteArray();
     }
 
-    qint64 to_read = std::min(maxlen, bytesAvailable());
+    const qint64 to_read = std::min(maxlen, bytesAvailable());
     QByteArray ba(to_read, 0);
 
-    qint64 ret = stream->read(ba.data(), to_read);
+    const qint64 ret = stream->read(ba.data(), to_read);
     if (ret < to_read) {
         ba.resize(ret);
     }

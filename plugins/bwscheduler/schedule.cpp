@@ -41,7 +41,7 @@ ScheduleItem::ScheduleItem(const ScheduleItem &item)
 
 bool ScheduleItem::conflicts(const ScheduleItem &other) const
 {
-    bool on_same_day = between(other.start_day, start_day, end_day) || between(other.end_day, start_day, end_day)
+    const bool on_same_day = between(other.start_day, start_day, end_day) || between(other.end_day, start_day, end_day)
         || (other.start_day <= start_day && other.end_day >= end_day);
 
     return on_same_day && (between(other.start, start, end) || between(other.end, start, end) || (other.start <= start && other.end >= end));
@@ -111,12 +111,12 @@ void Schedule::load(const QString &file)
 {
     QFile fptr(file);
     if (!fptr.open(QIODevice::ReadOnly)) {
-        QString msg = i18n("Cannot open file %1: %2", file, fptr.errorString());
+        const QString msg = i18n("Cannot open file %1: %2", file, fptr.errorString());
         Out(SYS_SCD | LOG_NOTICE) << msg << endl;
         throw bt::Error(msg);
     }
 
-    QByteArray data = fptr.readAll();
+    const QByteArray data = fptr.readAll();
     BDecoder dec(data, false);
     std::unique_ptr<BNode> node = nullptr;
     try {
@@ -169,18 +169,18 @@ void Schedule::parseItems(BListNode *items)
 bool Schedule::parseItem(ScheduleItem *item, bt::BDictNode *dict)
 {
     // Must have at least a day or days entry
-    BValueNode *day = dict->getValue("day");
-    BValueNode *start_day = dict->getValue("start_day");
-    BValueNode *end_day = dict->getValue("end_day");
+    const BValueNode *day = dict->getValue("day");
+    const BValueNode *start_day = dict->getValue("start_day");
+    const BValueNode *end_day = dict->getValue("end_day");
     if (!day && !start_day && !end_day) {
         return false;
     }
 
-    BValueNode *start = dict->getValue("start");
-    BValueNode *end = dict->getValue("end");
-    BValueNode *upload_limit = dict->getValue("upload_limit");
-    BValueNode *download_limit = dict->getValue("download_limit");
-    BValueNode *suspended = dict->getValue("suspended");
+    const BValueNode *start = dict->getValue("start");
+    const BValueNode *end = dict->getValue("end");
+    const BValueNode *upload_limit = dict->getValue("upload_limit");
+    const BValueNode *download_limit = dict->getValue("download_limit");
+    const BValueNode *suspended = dict->getValue("suspended");
 
     if (!start || !end || !upload_limit || !download_limit || !suspended) {
         return false;
@@ -202,8 +202,8 @@ bool Schedule::parseItem(ScheduleItem *item, bt::BDictNode *dict)
 
     BDictNode *conn_limits = dict->getDict("conn_limits");
     if (conn_limits) {
-        BValueNode *glob = conn_limits->getValue("global");
-        BValueNode *per_torrent = conn_limits->getValue("per_torrent");
+        const BValueNode *glob = conn_limits->getValue("global");
+        const BValueNode *per_torrent = conn_limits->getValue("per_torrent");
         if (glob && per_torrent) {
             item->global_conn_limit = glob->data().toInt();
             item->torrent_conn_limit = per_torrent->data().toInt();
@@ -211,7 +211,7 @@ bool Schedule::parseItem(ScheduleItem *item, bt::BDictNode *dict)
         }
     }
 
-    BValueNode *ss_limits = dict->getValue("screensaver_limits");
+    const BValueNode *ss_limits = dict->getValue("screensaver_limits");
     if (ss_limits) {
         item->screensaver_limits = ss_limits->data().toInt() == 1;
         item->ss_download_limit = dict->getInt("ss_download_limit");
@@ -229,7 +229,7 @@ void Schedule::save(const QString &file)
 {
     File fptr;
     if (!fptr.open(file, QStringLiteral("wb"))) {
-        QString msg = i18n("Cannot open file %1: %2", file, fptr.errorString());
+        const QString msg = i18n("Cannot open file %1: %2", file, fptr.errorString());
         Out(SYS_SCD | LOG_NOTICE) << msg << endl;
         throw bt::Error(msg);
     }
@@ -239,7 +239,7 @@ void Schedule::save(const QString &file)
     enc.write("enabled", enabled);
     enc.write("items");
     enc.beginList();
-    for (ScheduleItem *i : std::as_const(items)) {
+    for (const ScheduleItem *i : std::as_const(items)) {
         enc.beginDict();
         enc.write("start_day", (Uint32)i->start_day);
         enc.write("end_day", (Uint32)i->end_day);
@@ -276,7 +276,7 @@ bool Schedule::addItem(ScheduleItem *item)
         return false;
     }
 
-    for (ScheduleItem *i : std::as_const(items)) {
+    for (const ScheduleItem *i : std::as_const(items)) {
         if (item->conflicts(*i)) {
             return false;
         }
@@ -305,7 +305,7 @@ ScheduleItem *Schedule::getCurrentItem(const QDateTime &now)
 
 int Schedule::getTimeToNextScheduleEvent(const QDateTime &now)
 {
-    ScheduleItem *item = getCurrentItem(now);
+    const ScheduleItem *item = getCurrentItem(now);
     // when we are in the middle of a ScheduleItem, we need to trigger again at the end of it
     if (item) {
         return now.time().secsTo(item->end) + 5; // change the schedule 5 seconds after it expires
@@ -325,16 +325,16 @@ int Schedule::getTimeToNextScheduleEvent(const QDateTime &now)
         return now.time().secsTo(item->start) + 5;
     }
 
-    QTime end_of_day(23, 59, 59);
+    const QTime end_of_day(23, 59, 59);
     return now.time().secsTo(end_of_day) + 5;
 }
 
 bool Schedule::modify(kt::ScheduleItem *item, const QTime &start, const QTime &end, int start_day, int end_day)
 {
-    QTime old_start = item->start;
-    QTime old_end = item->end;
-    int old_start_day = item->start_day;
-    int old_end_day = item->end_day;
+    const QTime old_start = item->start;
+    const QTime old_end = item->end;
+    const int old_start_day = item->start_day;
+    const int old_end_day = item->end_day;
 
     item->start = start;
     item->end = end;
@@ -355,17 +355,17 @@ bool Schedule::modify(kt::ScheduleItem *item, const QTime &start, const QTime &e
 
 bool Schedule::validModify(ScheduleItem *item, const QTime &start, const QTime &end, int start_day, int end_day)
 {
-    QTime old_start = item->start;
-    QTime old_end = item->end;
-    int old_start_day = item->start_day;
-    int old_end_day = item->end_day;
+    const QTime old_start = item->start;
+    const QTime old_end = item->end;
+    const int old_start_day = item->start_day;
+    const int old_end_day = item->end_day;
 
     item->start = start;
     item->end = end;
     item->start_day = start_day;
     item->end_day = end_day;
     item->checkTimes();
-    bool invalid = !item->isValid() || conflicts(item);
+    const bool invalid = !item->isValid() || conflicts(item);
 
     // restore old start and end time
     item->start = old_start;
@@ -377,7 +377,7 @@ bool Schedule::validModify(ScheduleItem *item, const QTime &start, const QTime &
 
 bool Schedule::conflicts(ScheduleItem *item)
 {
-    for (ScheduleItem *i : std::as_const(items)) {
+    for (const ScheduleItem *i : std::as_const(items)) {
         if (i != item && (i->conflicts(*item) || item->conflicts(*i))) {
             return true;
         }

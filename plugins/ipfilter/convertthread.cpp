@@ -59,7 +59,7 @@ void ConvertThread::readInput()
     Out(SYS_IPF | LOG_NOTICE) << "Loading " << txt_file << " ..." << endl;
     dlg->message(i18n("Loading txt file…"));
 
-    ulong source_size = source.size();
+    const ulong source_size = source.size();
     QTextStream stream(&source);
 
     int i = 0;
@@ -111,7 +111,7 @@ void ConvertThread::merge()
     j++;
     while (j != input.end() && i != input.end()) {
         IPBlock &a = *i;
-        IPBlock &b = *j;
+        const IPBlock &b = *j;
         if (a.ip2 < b.ip1 || b.ip2 < a.ip1) {
             // separate ranges, so go to the next pair
             i = j;
@@ -148,7 +148,7 @@ void ConvertThread::writeOutput()
     dlg->message(i18n("Converting…"));
 
     int i = 0;
-    int tot = input.count();
+    const int tot = input.count();
     for (const IPBlock &block : std::as_const(input)) {
         dlg->progress(i, tot);
         target.write((char *)&block, sizeof(IPBlock));

@@ -109,17 +109,17 @@ bool ShutdownTorrentModel::setData(const QModelIndex &index, const QVariant &val
 
     if (role == Qt::CheckStateRole) {
         TriggerItem &cond = conds[index.row()];
-        Qt::CheckState checked = static_cast<Qt::CheckState>(value.toInt());
+        const Qt::CheckState checked = static_cast<Qt::CheckState>(value.toInt());
         cond.checked = checked == Qt::Checked;
         Q_EMIT dataChanged(index, index);
         return true;
     } else if (role == Qt::EditRole) {
-        int v = value.toInt();
+        const int v = value.toInt();
         if (v < 0 || v > 1) {
             return false;
         }
 
-        Trigger trigger = (Trigger)v;
+        const Trigger trigger = (Trigger)v;
         TriggerItem &cond = conds[index.row()];
         cond.trigger = trigger;
         Q_EMIT dataChanged(index, index);
@@ -219,15 +219,15 @@ QWidget *ShutdownTorrentDelegate::createEditor(QWidget *parent, const QStyleOpti
 
 void ShutdownTorrentDelegate::setEditorData(QWidget *editor, const QModelIndex &index) const
 {
-    int value = index.model()->data(index, Qt::EditRole).toInt();
+    const int value = index.model()->data(index, Qt::EditRole).toInt();
     QComboBox *cb = static_cast<QComboBox *>(editor);
     cb->setCurrentIndex(value);
 }
 
 void ShutdownTorrentDelegate::setModelData(QWidget *editor, QAbstractItemModel *model, const QModelIndex &index) const
 {
-    QComboBox *cb = static_cast<QComboBox *>(editor);
-    int value = cb->currentIndex();
+    const QComboBox *cb = static_cast<QComboBox *>(editor);
+    const int value = cb->currentIndex();
     model->setData(index, value, Qt::EditRole);
 }
 
@@ -235,7 +235,7 @@ QSize ShutdownTorrentDelegate::sizeHint(const QStyleOptionViewItem &option, cons
 {
     Q_UNUSED(option);
     Q_UNUSED(index);
-    QComboBox tmp;
+    const QComboBox tmp;
     return tmp.sizeHint();
 }
 

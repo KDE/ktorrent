@@ -40,20 +40,20 @@ ConvertDialog::~ConvertDialog()
 
 void ConvertDialog::message(const QString &msg)
 {
-    QMutexLocker lock(&mutex);
+    const QMutexLocker lock(&mutex);
     this->msg = msg;
 }
 
 void ConvertDialog::progress(int val, int total)
 {
-    QMutexLocker lock(&mutex);
+    const QMutexLocker lock(&mutex);
     prog = val;
     max = total;
 }
 
 void ConvertDialog::update()
 {
-    QMutexLocker lock(&mutex);
+    const QMutexLocker lock(&mutex);
     m_msg->setText(msg);
     m_progress_bar->setValue(prog);
     m_progress_bar->setMaximum(max);
@@ -73,7 +73,7 @@ void ConvertDialog::convert()
 
 void ConvertDialog::threadFinished()
 {
-    QString failure = convert_thread->getFailureReason();
+    const QString failure = convert_thread->getFailureReason();
     if (failure != QString()) {
         convert_thread->wait();
         convert_thread->deleteLater();

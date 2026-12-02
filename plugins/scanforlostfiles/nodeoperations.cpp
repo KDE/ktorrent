@@ -62,7 +62,7 @@ void NodeOperations::removeNode(FNode *n)
 
 FNode *NodeOperations::makePath(FNode *root, const QString &fname, bool is_dir)
 {
-    int idx = fname.indexOf(QLatin1Char('/'));
+    const int idx = fname.indexOf(QLatin1Char('/'));
     FNode *existing;
 
     if (idx == -1) {
@@ -82,7 +82,7 @@ FNode *NodeOperations::makePath(FNode *root, const QString &fname, bool is_dir)
 
 FNode *NodeOperations::findChild(FNode *root, const QString &fname, bool is_dir)
 {
-    int idx = fname.indexOf(QLatin1Char('/'));
+    const int idx = fname.indexOf(QLatin1Char('/'));
     if (idx == -1) {
         return getChild(root, fname, is_dir);
     } else {
@@ -198,7 +198,7 @@ void NodeOperations::printTree(FNode *root, const QString &path, QSet<QString> &
 
 void NodeOperations::printTree(FNode *root, QSet<QString> &set)
 {
-    QString path;
+    const QString path;
     printTree(root, path, set);
 }
 

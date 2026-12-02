@@ -68,7 +68,7 @@ void LogViewerPlugin::applySettings()
 {
     lv->setRichText(LogViewerPluginSettings::useRichText());
     lv->setMaxBlockCount(LogViewerPluginSettings::maxBlockCount());
-    LogViewerPosition p = (LogViewerPosition)LogViewerPluginSettings::logWidgetPosition();
+    const LogViewerPosition p = (LogViewerPosition)LogViewerPluginSettings::logWidgetPosition();
     if (pos != p) {
         removeLogViewerFromGUI();
         pos = p;
