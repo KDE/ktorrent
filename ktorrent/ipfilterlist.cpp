@@ -196,9 +196,7 @@ bool IPFilterList::removeRows(int row, int count, const QModelIndex &parent)
     }
 
     beginRemoveRows(QModelIndex(), row, row + count - 1);
-    for (int i = 0; i < count; i++) {
-        ip_list.removeAt(row);
-    }
+    ip_list.remove(row, count);
     endRemoveRows();
     return true;
 }
