@@ -144,7 +144,7 @@ int IPFilterList::rowCount(const QModelIndex &parent) const
 
 QVariant IPFilterList::data(const QModelIndex &index, int role) const
 {
-    if (!index.isValid() || index.row() >= ip_list.count() || index.row() < 0) {
+    if (!checkIndex(index, CheckIndexOption::IndexIsValid | CheckIndexOption::ParentIsInvalid)) {
         return QVariant();
     }
 
@@ -160,7 +160,11 @@ QVariant IPFilterList::data(const QModelIndex &index, int role) const
 
 bool IPFilterList::setData(const QModelIndex &index, const QVariant &value, int role)
 {
-    if (!index.isValid() || index.row() >= ip_list.count() || index.row() < 0 || role != Qt::EditRole) {
+    if (!checkIndex(index, CheckIndexOption::IndexIsValid | CheckIndexOption::ParentIsInvalid)) {
+        return false;
+    }
+
+    if (role != Qt::EditRole) {
         return false;
     }
 
@@ -203,7 +207,7 @@ bool IPFilterList::removeRows(int row, int count, const QModelIndex &parent)
 
 Qt::ItemFlags IPFilterList::flags(const QModelIndex &index) const
 {
-    if (!index.isValid() || index.row() >= ip_list.count() || index.row() < 0) {
+    if (!checkIndex(index, CheckIndexOption::IndexIsValid | CheckIndexOption::ParentIsInvalid)) {
         return QAbstractItemModel::flags(index);
     } else {
         return QAbstractItemModel::flags(index) | Qt::ItemIsEditable;
