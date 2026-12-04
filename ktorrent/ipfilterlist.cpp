@@ -86,7 +86,9 @@ bool IPFilterList::addIP(const QString &str)
         return false;
     }
 
+    beginInsertRows({}, rowCount(), rowCount());
     ip_list.append(e);
+    endInsertRows();
     return true;
 }
 
@@ -104,18 +106,15 @@ bool IPFilterList::addIPRange(const QString &str)
     }
 
     Entry e = {str, start.toIPv4Address(), end.toIPv4Address()};
+    beginInsertRows({}, rowCount(), rowCount());
     ip_list.append(e);
-    insertRow(ip_list.count());
+    endInsertRows();
     return true;
 }
 
 bool IPFilterList::add(const QString &str)
 {
-    int pos = ip_list.count();
-    beginInsertRows(QModelIndex(), pos, pos + 1);
-    bool ret = addIPRange(str) || addIP(str);
-    endInsertRows();
-    return ret;
+    return addIPRange(str) || addIP(str);
 }
 
 void IPFilterList::remove(int row, int count)
@@ -129,6 +128,7 @@ void IPFilterList::remove(int row, int count)
 
 void IPFilterList::clear()
 {
+    beginResetModel();
     ip_list.clear();
     endResetModel();
 }
@@ -186,17 +186,6 @@ bool IPFilterList::setData(const QModelIndex &index, const QVariant &value, int 
     }
 
     Q_EMIT dataChanged(index, index);
-    return true;
-}
-
-bool IPFilterList::insertRows(int row, int count, const QModelIndex &parent)
-{
-    if (parent.isValid()) {
-        return false;
-    }
-
-    beginInsertRows(QModelIndex(), row, row + count - 1);
-    endInsertRows();
     return true;
 }
 
