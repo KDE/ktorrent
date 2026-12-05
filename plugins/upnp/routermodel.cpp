@@ -27,8 +27,9 @@ RouterModel::~RouterModel()
 
 void RouterModel::addRouter(bt::UPnPRouter *r)
 {
+    beginInsertRows({}, rowCount({}), rowCount({}));
     routers.append(r);
-    insertRow(routers.count() - 1);
+    endInsertRows();
 }
 
 int RouterModel::rowCount(const QModelIndex &parent) const
@@ -124,14 +125,6 @@ bool RouterModel::removeRows(int row, int count, const QModelIndex &parent)
     Q_UNUSED(parent);
     beginRemoveRows(QModelIndex(), row, row + count - 1);
     endRemoveRows();
-    return true;
-}
-
-bool RouterModel::insertRows(int row, int count, const QModelIndex &parent)
-{
-    Q_UNUSED(parent);
-    beginInsertRows(QModelIndex(), row, row + count - 1);
-    endInsertRows();
     return true;
 }
 
