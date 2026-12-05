@@ -120,14 +120,6 @@ QVariant RouterModel::data(const QModelIndex &index, int role) const
     return QVariant();
 }
 
-bool RouterModel::removeRows(int row, int count, const QModelIndex &parent)
-{
-    Q_UNUSED(parent);
-    beginRemoveRows(QModelIndex(), row, row + count - 1);
-    endRemoveRows();
-    return true;
-}
-
 class PortsVisitor : public bt::UPnPRouter::Visitor
 {
 public:
