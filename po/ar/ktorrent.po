@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 01:06+0000\n"
+"POT-Creation-Date: 2026-12-05 01:04+0000\n"
 "PO-Revision-Date: 2026-08-17 19:26+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -54,17 +54,17 @@ msgstr ""
 "فتح السيل <b>%1</b>، سيُشارك ملفًّا أو أكثر مع السيول التالية. لا يُسمح للسيول "
 "بالكتابة على نفس الملفات. "
 
-#: ktorrent/core.cpp:873
+#: ktorrent/core.cpp:874
 #, kde-format
 msgid "KTorrent is running one or more torrents"
 msgstr "يشغّل سيولك سيل واحد أو أكثر."
 
-#: ktorrent/core.cpp:965
+#: ktorrent/core.cpp:966
 #, kde-format
 msgid "Cannot create torrent: %1"
 msgstr "تعذّر إنشاء السيل: %1"
 
-#: ktorrent/core.cpp:1064
+#: ktorrent/core.cpp:1065
 #, kde-format
 msgid ""
 "One or more storage volumes are not mounted. In order to start this torrent, "
@@ -72,22 +72,22 @@ msgid ""
 msgstr ""
 "لم تُضم واحدة أو أكثر من وحدات التخزين. لبدء تشغيل هذا السيل يجب تثبيتها."
 
-#: ktorrent/core.cpp:1065
+#: ktorrent/core.cpp:1066
 #, kde-format
 msgid "Retry"
 msgstr "أعد المحاولة"
 
-#: ktorrent/core.cpp:1071
+#: ktorrent/core.cpp:1072
 #, kde-format
 msgid "Storage volume %1 is not mounted"
 msgstr "جهاز التخزين %1 غير مضموم"
 
-#: ktorrent/core.cpp:1073
+#: ktorrent/core.cpp:1074
 #, kde-format
 msgid "Storage volumes %1 are not mounted"
 msgstr "جهاز التخزين %1 غير مضمومة"
 
-#: ktorrent/core.cpp:1086
+#: ktorrent/core.cpp:1087
 #, kde-format
 msgid ""
 "Several data files of the torrent \"%1\" are missing. \n"
@@ -96,22 +96,22 @@ msgstr ""
 "ملفات بيانات متعدّدة مفقودة من السيل \"%1\".\n"
 "هل تريد إعادة إنشاءها، أم تريد عدم تنزيلها؟"
 
-#: ktorrent/core.cpp:1094 ktorrent/core.cpp:1102 ktorrent/core.cpp:1112
+#: ktorrent/core.cpp:1095 ktorrent/core.cpp:1103 ktorrent/core.cpp:1113
 #, kde-format
 msgid "Data files are missing"
 msgstr "ملفات البيانات مفقودة"
 
-#: ktorrent/core.cpp:1101
+#: ktorrent/core.cpp:1102
 #, kde-format
 msgid "Cannot deselect missing files: %1"
 msgstr "تعذّر إزالة تحديد الملفات المفقودة: %1"
 
-#: ktorrent/core.cpp:1111
+#: ktorrent/core.cpp:1112
 #, kde-format
 msgid "Cannot recreate missing files: %1"
 msgstr "تعذّر إعادة إنشاء الملفات المفقودة: %1"
 
-#: ktorrent/core.cpp:1121
+#: ktorrent/core.cpp:1122
 #, kde-format
 msgid ""
 "The file where the data is saved of the torrent \"%1\" is missing.\n"
@@ -120,22 +120,22 @@ msgstr ""
 "الملف حيث بيانات السيل \"%1\" محفوظة فيه مفقود.\n"
 "هل تريد إعادة إنشاءه؟"
 
-#: ktorrent/core.cpp:1128 ktorrent/core.cpp:1135
+#: ktorrent/core.cpp:1129 ktorrent/core.cpp:1136
 #, kde-format
 msgid "Data file is missing"
 msgstr "ملف البيانات مفقود"
 
-#: ktorrent/core.cpp:1134
+#: ktorrent/core.cpp:1135
 #, kde-format
 msgid "Cannot recreate data file: %1"
 msgstr "تعذّر إعادة إنشاء ملف البيانات: %1"
 
-#: ktorrent/core.cpp:1236
+#: ktorrent/core.cpp:1237
 #, kde-format
 msgid "Invalid magnet bittorrent link: %1"
 msgstr "وصلة بِت‌تورنت المُمغنطة غير صالحة: %1"
 
-#: ktorrent/core.cpp:1239
+#: ktorrent/core.cpp:1240
 #, kde-format
 msgid ""
 "You are attempting to download a magnet link, and DHT is not enabled. For "
@@ -1344,7 +1344,7 @@ msgstr "استورد سيل"
 msgid "Show/Hide KTorrent"
 msgstr "أظهر/أخفِ سيولك"
 
-#: ktorrent/gui.cpp:431
+#: ktorrent/gui.cpp:432
 #, kde-format
 msgid "D: %1 | U: %2"
 msgstr "ت: %1 | ر: %2"
@@ -8255,22 +8255,22 @@ msgstr ""
 "padding:5px\">    <b>العنوان:</b> %1<br/>    <b>التاريخ:</b> %2<br/>    </"
 "div>    <p>%3</p>    </body>    </html>    "
 
-#: plugins/syndication/feedwidget.cpp:193
+#: plugins/syndication/feedwidget.cpp:194
 #, kde-format
 msgid "Authentication Cookie"
 msgstr "كعكة الاستيثاق"
 
-#: plugins/syndication/feedwidget.cpp:193
+#: plugins/syndication/feedwidget.cpp:194
 #, kde-format
 msgid "Enter the new authentication cookie"
 msgstr "أدخِل كعكة استيثاق جديدة"
 
-#: plugins/syndication/feedwidget.cpp:228
+#: plugins/syndication/feedwidget.cpp:229
 #, kde-format
 msgid "<b>OK</b>"
 msgstr "<b>حسنًا</b>"
 
-#: plugins/syndication/feedwidget.cpp:229
+#: plugins/syndication/feedwidget.cpp:230
 #, kde-format
 msgctxt "@info:label, %1 is the date-time an RSS feed was updated"
 msgid ""
@@ -8280,22 +8280,22 @@ msgstr ""
 "آخر تحديث:\n"
 "%1"
 
-#: plugins/syndication/feedwidget.cpp:234
+#: plugins/syndication/feedwidget.cpp:235
 #, kde-format
 msgid "<b>Not Loaded</b>"
 msgstr "<b>غير محمّل</b>"
 
-#: plugins/syndication/feedwidget.cpp:237
+#: plugins/syndication/feedwidget.cpp:238
 #, kde-format
 msgid "<b>Download Failed: %1</b>"
 msgstr "<b>فشل التنزيل: %1</b>"
 
-#: plugins/syndication/feedwidget.cpp:240
+#: plugins/syndication/feedwidget.cpp:241
 #, kde-format
 msgid "<b>Downloading</b>"
 msgstr "<b>ينزّل</b>"
 
-#: plugins/syndication/feedwidget.cpp:243
+#: plugins/syndication/feedwidget.cpp:244
 #, kde-format
 msgid "<b>Queued</b>"
 msgstr "<b>مصطفّ</b>"

@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 01:06+0000\n"
+"POT-Creation-Date: 2026-12-05 01:04+0000\n"
 "PO-Revision-Date: 2023-12-12 19:17+0100\n"
 "Last-Translator: Roman Paholik <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-sk@linux.sk>\n"
@@ -68,17 +68,17 @@ msgstr ""
 "nasledovných torrentov. Torrenty nemajú povolené zapisovať do rovnakých "
 "súborov."
 
-#: ktorrent/core.cpp:873
+#: ktorrent/core.cpp:874
 #, kde-format
 msgid "KTorrent is running one or more torrents"
 msgstr "V Ktorrente je spustený jeden alebo viacej torrentov"
 
-#: ktorrent/core.cpp:965
+#: ktorrent/core.cpp:966
 #, kde-format
 msgid "Cannot create torrent: %1"
 msgstr "Nie je možné vytvoriť torrent: %1"
 
-#: ktorrent/core.cpp:1064
+#: ktorrent/core.cpp:1065
 #, kde-format
 msgid ""
 "One or more storage volumes are not mounted. In order to start this torrent, "
@@ -87,22 +87,22 @@ msgstr ""
 "Jedna alebo viac úložných jednotiek nie je namontovaná. Na spustenie tohto "
 "torrentu musia byť namontované."
 
-#: ktorrent/core.cpp:1065
+#: ktorrent/core.cpp:1066
 #, kde-format
 msgid "Retry"
 msgstr "Znovu"
 
-#: ktorrent/core.cpp:1071
+#: ktorrent/core.cpp:1072
 #, kde-format
 msgid "Storage volume %1 is not mounted"
 msgstr "Úložná jednotka %1 nie je namontovaná"
 
-#: ktorrent/core.cpp:1073
+#: ktorrent/core.cpp:1074
 #, kde-format
 msgid "Storage volumes %1 are not mounted"
 msgstr "Úložné jednotky %1 nie sú namontované"
 
-#: ktorrent/core.cpp:1086
+#: ktorrent/core.cpp:1087
 #, kde-format
 msgid ""
 "Several data files of the torrent \"%1\" are missing. \n"
@@ -111,23 +111,23 @@ msgstr ""
 "Niektoré dáta z torrentu \"%1\" chýbajú.\n"
 "Prajete si ich znovu vytvoriť, alebo ich nechcete sťahovať?"
 
-#: ktorrent/core.cpp:1094 ktorrent/core.cpp:1102 ktorrent/core.cpp:1112
+#: ktorrent/core.cpp:1095 ktorrent/core.cpp:1103 ktorrent/core.cpp:1113
 #, kde-format
 msgid "Data files are missing"
 msgstr "Dátové súbory chýbajú"
 
-#: ktorrent/core.cpp:1101
+#: ktorrent/core.cpp:1102
 #, kde-format
 msgid "Cannot deselect missing files: %1"
 msgstr "Nie je možné odznačit chýbajúce súbory: %1"
 
 # c-format
-#: ktorrent/core.cpp:1111
+#: ktorrent/core.cpp:1112
 #, kde-format
 msgid "Cannot recreate missing files: %1"
 msgstr "Nie je možné vytvoriť chýbajúce súbory: %1"
 
-#: ktorrent/core.cpp:1121
+#: ktorrent/core.cpp:1122
 #, kde-format
 msgid ""
 "The file where the data is saved of the torrent \"%1\" is missing.\n"
@@ -136,22 +136,22 @@ msgstr ""
 "Súbor, kde boli uložené dáta z torrentu \"%1\" chýba.\n"
 "Prajete si ho znovu vytvoriť?"
 
-#: ktorrent/core.cpp:1128 ktorrent/core.cpp:1135
+#: ktorrent/core.cpp:1129 ktorrent/core.cpp:1136
 #, kde-format
 msgid "Data file is missing"
 msgstr "Súbor s dátami chýba"
 
-#: ktorrent/core.cpp:1134
+#: ktorrent/core.cpp:1135
 #, kde-format
 msgid "Cannot recreate data file: %1"
 msgstr "Nie je možné vytvoriť súbor s dátami: %1"
 
-#: ktorrent/core.cpp:1236
+#: ktorrent/core.cpp:1237
 #, kde-format
 msgid "Invalid magnet bittorrent link: %1"
 msgstr "Nesprávny magnet bittorrent odkaz: %1"
 
-#: ktorrent/core.cpp:1239
+#: ktorrent/core.cpp:1240
 #, kde-format
 msgid ""
 "You are attempting to download a magnet link, and DHT is not enabled. For "
@@ -1373,7 +1373,7 @@ msgstr "Importovať torrent"
 msgid "Show/Hide KTorrent"
 msgstr "Zobraziť / Skryť Ktorrent"
 
-#: ktorrent/gui.cpp:431
+#: ktorrent/gui.cpp:432
 #, kde-format
 msgid "D: %1 | U: %2"
 msgstr "D: %1 | U: %2"
@@ -8332,22 +8332,22 @@ msgstr ""
 "padding:5px\">    <b>Title:</b> %1<br/>    <b>Date:</b> %2<br/>    </div>    "
 "<p>%3</p>    </body>    </html>    "
 
-#: plugins/syndication/feedwidget.cpp:193
+#: plugins/syndication/feedwidget.cpp:194
 #, kde-format
 msgid "Authentication Cookie"
 msgstr "Autentifikačné Cookie"
 
-#: plugins/syndication/feedwidget.cpp:193
+#: plugins/syndication/feedwidget.cpp:194
 #, kde-format
 msgid "Enter the new authentication cookie"
 msgstr "Zadajte nové cookie overenia totožnosti"
 
-#: plugins/syndication/feedwidget.cpp:228
+#: plugins/syndication/feedwidget.cpp:229
 #, kde-format
 msgid "<b>OK</b>"
 msgstr "<b>OK</b>"
 
-#: plugins/syndication/feedwidget.cpp:229
+#: plugins/syndication/feedwidget.cpp:230
 #, kde-format
 msgctxt "@info:label, %1 is the date-time an RSS feed was updated"
 msgid ""
@@ -8357,22 +8357,22 @@ msgstr ""
 "Last Updated:\n"
 "%1"
 
-#: plugins/syndication/feedwidget.cpp:234
+#: plugins/syndication/feedwidget.cpp:235
 #, kde-format
 msgid "<b>Not Loaded</b>"
 msgstr "<b>Nestiahnuté</b>"
 
-#: plugins/syndication/feedwidget.cpp:237
+#: plugins/syndication/feedwidget.cpp:238
 #, kde-format
 msgid "<b>Download Failed: %1</b>"
 msgstr "<b>Preberanie zlyhalo: %1</b>"
 
-#: plugins/syndication/feedwidget.cpp:240
+#: plugins/syndication/feedwidget.cpp:241
 #, kde-format
 msgid "<b>Downloading</b>"
 msgstr "<b>Sťahuje sa</b>"
 
-#: plugins/syndication/feedwidget.cpp:243
+#: plugins/syndication/feedwidget.cpp:244
 #, kde-format
 msgid "<b>Queued</b>"
 msgstr "<b>Queued</b>"

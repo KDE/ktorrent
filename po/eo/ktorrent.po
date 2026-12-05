@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 01:06+0000\n"
+"POT-Creation-Date: 2026-12-05 01:04+0000\n"
 "PO-Revision-Date: 2025-03-15 10:38+0100\n"
 "Last-Translator: Oliver Kellogg <olivermkellogg@gmail.com>\n"
 "Language-Team: Esperanto <kde-i18n-eo@kde.org>\n"
@@ -56,17 +56,17 @@ msgstr ""
 "Malfermi la torenton <b>%1</b>, kunhavigus unu aŭ plurajn dosierojn kun la "
 "sekvaj torentoj. Torentos ne rajtas skribi al la samaj dosieroj."
 
-#: ktorrent/core.cpp:873
+#: ktorrent/core.cpp:874
 #, kde-format
 msgid "KTorrent is running one or more torrents"
 msgstr "KTorrent funkcias unu aŭ plurajn torentojn"
 
-#: ktorrent/core.cpp:965
+#: ktorrent/core.cpp:966
 #, kde-format
 msgid "Cannot create torrent: %1"
 msgstr "Ne povas krei fontan dosieron: %1"
 
-#: ktorrent/core.cpp:1064
+#: ktorrent/core.cpp:1065
 #, kde-format
 msgid ""
 "One or more storage volumes are not mounted. In order to start this torrent, "
@@ -75,22 +75,22 @@ msgstr ""
 "Unu aŭ pluraj stokadvolumoj ne estas muntitaj. Por komenci ĉi tiun torenton, "
 "ili devas esti muntitaj."
 
-#: ktorrent/core.cpp:1065
+#: ktorrent/core.cpp:1066
 #, kde-format
 msgid "Retry"
 msgstr "Reprovi"
 
-#: ktorrent/core.cpp:1071
+#: ktorrent/core.cpp:1072
 #, kde-format
 msgid "Storage volume %1 is not mounted"
 msgstr "Stoka volumo %1 ne estas muntita"
 
-#: ktorrent/core.cpp:1073
+#: ktorrent/core.cpp:1074
 #, kde-format
 msgid "Storage volumes %1 are not mounted"
 msgstr "Stokaj volumoj %1 ne estas muntitaj"
 
-#: ktorrent/core.cpp:1086
+#: ktorrent/core.cpp:1087
 #, kde-format
 msgid ""
 "Several data files of the torrent \"%1\" are missing. \n"
@@ -99,22 +99,22 @@ msgstr ""
 "Pluraj datumdosieroj de la torento \"%1\" mankas, ĉu vi deziras rekrei ilin, "
 "aŭ ĉu vi preferas ne elŝuti ilin?"
 
-#: ktorrent/core.cpp:1094 ktorrent/core.cpp:1102 ktorrent/core.cpp:1112
+#: ktorrent/core.cpp:1095 ktorrent/core.cpp:1103 ktorrent/core.cpp:1113
 #, kde-format
 msgid "Data files are missing"
 msgstr "Datumdosieroj mankas"
 
-#: ktorrent/core.cpp:1101
+#: ktorrent/core.cpp:1102
 #, kde-format
 msgid "Cannot deselect missing files: %1"
 msgstr "Ne povas malelekti mankantajn dosierojn: %1"
 
-#: ktorrent/core.cpp:1111
+#: ktorrent/core.cpp:1112
 #, kde-format
 msgid "Cannot recreate missing files: %1"
 msgstr "Ne povas rekrei mankantajn dosierojn: %1"
 
-#: ktorrent/core.cpp:1121
+#: ktorrent/core.cpp:1122
 #, kde-format
 msgid ""
 "The file where the data is saved of the torrent \"%1\" is missing.\n"
@@ -123,22 +123,22 @@ msgstr ""
 "La dosiero kie la datumoj estas konservitaj de la torento \"%1\" mankas.\n"
 "Ĉu vi volas rekrei ĝin?"
 
-#: ktorrent/core.cpp:1128 ktorrent/core.cpp:1135
+#: ktorrent/core.cpp:1129 ktorrent/core.cpp:1136
 #, kde-format
 msgid "Data file is missing"
 msgstr "Datumdosiero mankas"
 
-#: ktorrent/core.cpp:1134
+#: ktorrent/core.cpp:1135
 #, kde-format
 msgid "Cannot recreate data file: %1"
 msgstr "Ne povas rekrei datumdosieron: %1"
 
-#: ktorrent/core.cpp:1236
+#: ktorrent/core.cpp:1237
 #, kde-format
 msgid "Invalid magnet bittorrent link: %1"
 msgstr "Nevalida magneta bittorrent-ligo: %1"
 
-#: ktorrent/core.cpp:1239
+#: ktorrent/core.cpp:1240
 #, kde-format
 msgid ""
 "You are attempting to download a magnet link, and DHT is not enabled. For "
@@ -1367,7 +1367,7 @@ msgstr "Importi torenton"
 msgid "Show/Hide KTorrent"
 msgstr "Montri/kaŝi KTorrent"
 
-#: ktorrent/gui.cpp:431
+#: ktorrent/gui.cpp:432
 #, kde-format
 msgid "D: %1 | U: %2"
 msgstr "D: %1 | U: %2"
@@ -8381,22 +8381,22 @@ msgstr ""
 "width:1px; border-color:%4; margin:5px; padding:5px\"> <b>Titolo:</b> %1<br/"
 "> <b>Dato:</b> %2<br/> </div> <p>%3</p> </body> </html>"
 
-#: plugins/syndication/feedwidget.cpp:193
+#: plugins/syndication/feedwidget.cpp:194
 #, kde-format
 msgid "Authentication Cookie"
 msgstr "Aŭtentikiga Kuketo"
 
-#: plugins/syndication/feedwidget.cpp:193
+#: plugins/syndication/feedwidget.cpp:194
 #, kde-format
 msgid "Enter the new authentication cookie"
 msgstr "Enigi la novan aŭtentikigkuketon"
 
-#: plugins/syndication/feedwidget.cpp:228
+#: plugins/syndication/feedwidget.cpp:229
 #, kde-format
 msgid "<b>OK</b>"
 msgstr "<b>Bone</b>"
 
-#: plugins/syndication/feedwidget.cpp:229
+#: plugins/syndication/feedwidget.cpp:230
 #, fuzzy, kde-format
 #| msgid "Last updated:"
 msgctxt "@info:label, %1 is the date-time an RSS feed was updated"
@@ -8405,22 +8405,22 @@ msgid ""
 "%1"
 msgstr "Laste ĝisdatigita:"
 
-#: plugins/syndication/feedwidget.cpp:234
+#: plugins/syndication/feedwidget.cpp:235
 #, kde-format
 msgid "<b>Not Loaded</b>"
 msgstr "<b>Ne Ŝargita</b>"
 
-#: plugins/syndication/feedwidget.cpp:237
+#: plugins/syndication/feedwidget.cpp:238
 #, kde-format
 msgid "<b>Download Failed: %1</b>"
 msgstr "<b>Elŝuto malsukcesis: %1</b>"
 
-#: plugins/syndication/feedwidget.cpp:240
+#: plugins/syndication/feedwidget.cpp:241
 #, kde-format
 msgid "<b>Downloading</b>"
 msgstr "<b>Elŝuto</b>"
 
-#: plugins/syndication/feedwidget.cpp:243
+#: plugins/syndication/feedwidget.cpp:244
 #, fuzzy, kde-format
 #| msgid "<b>%1</b>"
 msgid "<b>Queued</b>"

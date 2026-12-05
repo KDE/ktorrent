@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 01:06+0000\n"
+"POT-Creation-Date: 2026-12-05 01:04+0000\n"
 "PO-Revision-Date: 2026-08-16 00:36+0100\n"
 "Last-Translator: Víctor Rodrigo Córdoba <vrcordoba@gmail.com>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -66,17 +66,17 @@ msgstr ""
 "siguientes torrents. No se permite que diferentes torrents escriban en los "
 "mismos archivos. "
 
-#: ktorrent/core.cpp:873
+#: ktorrent/core.cpp:874
 #, kde-format
 msgid "KTorrent is running one or more torrents"
 msgstr "KTorrent está ejecutando uno o más torrents"
 
-#: ktorrent/core.cpp:965
+#: ktorrent/core.cpp:966
 #, kde-format
 msgid "Cannot create torrent: %1"
 msgstr "No se puede crear el torrent: %1"
 
-#: ktorrent/core.cpp:1064
+#: ktorrent/core.cpp:1065
 #, kde-format
 msgid ""
 "One or more storage volumes are not mounted. In order to start this torrent, "
@@ -85,22 +85,22 @@ msgstr ""
 "Hay uno o varios volúmenes de almacenamiento no montados. Para poder iniciar "
 "este torrent, debe montarlos."
 
-#: ktorrent/core.cpp:1065
+#: ktorrent/core.cpp:1066
 #, kde-format
 msgid "Retry"
 msgstr "Volver a intentar"
 
-#: ktorrent/core.cpp:1071
+#: ktorrent/core.cpp:1072
 #, kde-format
 msgid "Storage volume %1 is not mounted"
 msgstr "El volumen de almacenamiento %1 no está montado"
 
-#: ktorrent/core.cpp:1073
+#: ktorrent/core.cpp:1074
 #, kde-format
 msgid "Storage volumes %1 are not mounted"
 msgstr "Los volúmenes de almacenamiento %1 no están montados"
 
-#: ktorrent/core.cpp:1086
+#: ktorrent/core.cpp:1087
 #, kde-format
 msgid ""
 "Several data files of the torrent \"%1\" are missing. \n"
@@ -109,22 +109,22 @@ msgstr ""
 "Faltan varios archivos de datos del torrent «%1». \n"
 "¿Desea crearlos de nuevo o prefiere no descargarlos?"
 
-#: ktorrent/core.cpp:1094 ktorrent/core.cpp:1102 ktorrent/core.cpp:1112
+#: ktorrent/core.cpp:1095 ktorrent/core.cpp:1103 ktorrent/core.cpp:1113
 #, kde-format
 msgid "Data files are missing"
 msgstr "Faltan archivos de datos"
 
-#: ktorrent/core.cpp:1101
+#: ktorrent/core.cpp:1102
 #, kde-format
 msgid "Cannot deselect missing files: %1"
 msgstr "No se puede anular la selección de los archivos que faltan: %1"
 
-#: ktorrent/core.cpp:1111
+#: ktorrent/core.cpp:1112
 #, kde-format
 msgid "Cannot recreate missing files: %1"
 msgstr "No se puede crear de nuevo los archivos que faltan: %1"
 
-#: ktorrent/core.cpp:1121
+#: ktorrent/core.cpp:1122
 #, kde-format
 msgid ""
 "The file where the data is saved of the torrent \"%1\" is missing.\n"
@@ -133,22 +133,22 @@ msgstr ""
 "Falta el archivo en el que están guardados los datos del torrent «%1».\n"
 "¿Desea crearlo de nuevo?"
 
-#: ktorrent/core.cpp:1128 ktorrent/core.cpp:1135
+#: ktorrent/core.cpp:1129 ktorrent/core.cpp:1136
 #, kde-format
 msgid "Data file is missing"
 msgstr "Falta el archivo de datos"
 
-#: ktorrent/core.cpp:1134
+#: ktorrent/core.cpp:1135
 #, kde-format
 msgid "Cannot recreate data file: %1"
 msgstr "No se puede crear de nuevo el archivo de datos: %1"
 
-#: ktorrent/core.cpp:1236
+#: ktorrent/core.cpp:1237
 #, kde-format
 msgid "Invalid magnet bittorrent link: %1"
 msgstr "Enlace magnético de bittorrent no válido: %1"
 
-#: ktorrent/core.cpp:1239
+#: ktorrent/core.cpp:1240
 #, kde-format
 msgid ""
 "You are attempting to download a magnet link, and DHT is not enabled. For "
@@ -1384,7 +1384,7 @@ msgstr "Importar un torrent"
 msgid "Show/Hide KTorrent"
 msgstr "Mostrar/Ocultar KTorrent"
 
-#: ktorrent/gui.cpp:431
+#: ktorrent/gui.cpp:432
 #, kde-format
 msgid "D: %1 | U: %2"
 msgstr "D: %1 | U: %2"
@@ -8412,22 +8412,22 @@ msgstr ""
 "padding:5px\">    <b>Título:</b> %1<br/>    <b>Fecha:</b> %2<br/>    </"
 "div>    <p>%3</p>    </body>    </html>    "
 
-#: plugins/syndication/feedwidget.cpp:193
+#: plugins/syndication/feedwidget.cpp:194
 #, kde-format
 msgid "Authentication Cookie"
 msgstr "Cookie de autenticación"
 
-#: plugins/syndication/feedwidget.cpp:193
+#: plugins/syndication/feedwidget.cpp:194
 #, kde-format
 msgid "Enter the new authentication cookie"
 msgstr "Introduzca la nueva cookie de autenticación"
 
-#: plugins/syndication/feedwidget.cpp:228
+#: plugins/syndication/feedwidget.cpp:229
 #, kde-format
 msgid "<b>OK</b>"
 msgstr "<b>Correcto</b>"
 
-#: plugins/syndication/feedwidget.cpp:229
+#: plugins/syndication/feedwidget.cpp:230
 #, kde-format
 msgctxt "@info:label, %1 is the date-time an RSS feed was updated"
 msgid ""
@@ -8437,22 +8437,22 @@ msgstr ""
 "Última actualización:\n"
 "%1"
 
-#: plugins/syndication/feedwidget.cpp:234
+#: plugins/syndication/feedwidget.cpp:235
 #, kde-format
 msgid "<b>Not Loaded</b>"
 msgstr "<b>No cargado</b>"
 
-#: plugins/syndication/feedwidget.cpp:237
+#: plugins/syndication/feedwidget.cpp:238
 #, kde-format
 msgid "<b>Download Failed: %1</b>"
 msgstr "<b>La descarga ha fallado: %1</b>"
 
-#: plugins/syndication/feedwidget.cpp:240
+#: plugins/syndication/feedwidget.cpp:241
 #, kde-format
 msgid "<b>Downloading</b>"
 msgstr "<b>Descargando</b>"
 
-#: plugins/syndication/feedwidget.cpp:243
+#: plugins/syndication/feedwidget.cpp:244
 #, kde-format
 msgid "<b>Queued</b>"
 msgstr "<b>Encolado</b>"

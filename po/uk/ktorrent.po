@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 01:06+0000\n"
+"POT-Creation-Date: 2026-12-05 01:04+0000\n"
 "PO-Revision-Date: 2026-08-15 13:35+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -59,17 +59,17 @@ msgstr ""
 "наведеними нижче торентами. Одночасний запис різними торентами одних і тих "
 "самих файлів заборонено. "
 
-#: ktorrent/core.cpp:873
+#: ktorrent/core.cpp:874
 #, kde-format
 msgid "KTorrent is running one or more torrents"
 msgstr "KTorrent працює над одним або декількома торентами"
 
-#: ktorrent/core.cpp:965
+#: ktorrent/core.cpp:966
 #, kde-format
 msgid "Cannot create torrent: %1"
 msgstr "Не вдається створити торент: %1"
 
-#: ktorrent/core.cpp:1064
+#: ktorrent/core.cpp:1065
 #, kde-format
 msgid ""
 "One or more storage volumes are not mounted. In order to start this torrent, "
@@ -78,22 +78,22 @@ msgstr ""
 "Один або декілька розділів сховища даних не змонтовано. Якщо ви хочете "
 "розпочати роботу з цим торентом, вам слід їх змонтувати."
 
-#: ktorrent/core.cpp:1065
+#: ktorrent/core.cpp:1066
 #, kde-format
 msgid "Retry"
 msgstr "Повторити спробу"
 
-#: ktorrent/core.cpp:1071
+#: ktorrent/core.cpp:1072
 #, kde-format
 msgid "Storage volume %1 is not mounted"
 msgstr "Розділ сховища даних %1 не змонтовано"
 
-#: ktorrent/core.cpp:1073
+#: ktorrent/core.cpp:1074
 #, kde-format
 msgid "Storage volumes %1 are not mounted"
 msgstr "Розділи сховища даних %1 не змонтовано"
 
-#: ktorrent/core.cpp:1086
+#: ktorrent/core.cpp:1087
 #, kde-format
 msgid ""
 "Several data files of the torrent \"%1\" are missing. \n"
@@ -102,22 +102,22 @@ msgstr ""
 "Деяких із файлів даних торента «%1» немає. \n"
 "Чи бажаєте ви повторно створити їх, або просто не будете їх отримувати?"
 
-#: ktorrent/core.cpp:1094 ktorrent/core.cpp:1102 ktorrent/core.cpp:1112
+#: ktorrent/core.cpp:1095 ktorrent/core.cpp:1103 ktorrent/core.cpp:1113
 #, kde-format
 msgid "Data files are missing"
 msgstr "Відсутні файли з даними"
 
-#: ktorrent/core.cpp:1101
+#: ktorrent/core.cpp:1102
 #, kde-format
 msgid "Cannot deselect missing files: %1"
 msgstr "Не вдається скасувати вибір відсутніх файлів: %1"
 
-#: ktorrent/core.cpp:1111
+#: ktorrent/core.cpp:1112
 #, kde-format
 msgid "Cannot recreate missing files: %1"
 msgstr "Не вдається заново створити відсутні файли: %1"
 
-#: ktorrent/core.cpp:1121
+#: ktorrent/core.cpp:1122
 #, kde-format
 msgid ""
 "The file where the data is saved of the torrent \"%1\" is missing.\n"
@@ -126,22 +126,22 @@ msgstr ""
 "Немає файла, до якого було збережено дані торента «%1».\n"
 "Бажаєте створити його повторно?"
 
-#: ktorrent/core.cpp:1128 ktorrent/core.cpp:1135
+#: ktorrent/core.cpp:1129 ktorrent/core.cpp:1136
 #, kde-format
 msgid "Data file is missing"
 msgstr "Відсутній файл з даними"
 
-#: ktorrent/core.cpp:1134
+#: ktorrent/core.cpp:1135
 #, kde-format
 msgid "Cannot recreate data file: %1"
 msgstr "Не вдається заново створити файл з даними: %1"
 
-#: ktorrent/core.cpp:1236
+#: ktorrent/core.cpp:1237
 #, kde-format
 msgid "Invalid magnet bittorrent link: %1"
 msgstr "Некоректне маґнет-посилання bittorrent: %1"
 
-#: ktorrent/core.cpp:1239
+#: ktorrent/core.cpp:1240
 #, kde-format
 msgid ""
 "You are attempting to download a magnet link, and DHT is not enabled. For "
@@ -1369,7 +1369,7 @@ msgstr "Імпортувати торент"
 msgid "Show/Hide KTorrent"
 msgstr "Показати / сховати KTorrent"
 
-#: ktorrent/gui.cpp:431
+#: ktorrent/gui.cpp:432
 #, kde-format
 msgid "D: %1 | U: %2"
 msgstr "О: %1 | В: %2"
@@ -8414,22 +8414,22 @@ msgstr ""
 "padding:5px\">    <b>Заголовок:</b> %1<br/>    <b>Дата:</b> %2<br/>    </"
 "div>    <p>%3</p>    </body>    </html>    "
 
-#: plugins/syndication/feedwidget.cpp:193
+#: plugins/syndication/feedwidget.cpp:194
 #, kde-format
 msgid "Authentication Cookie"
 msgstr "Кука розпізнавання"
 
-#: plugins/syndication/feedwidget.cpp:193
+#: plugins/syndication/feedwidget.cpp:194
 #, kde-format
 msgid "Enter the new authentication cookie"
 msgstr "Введіть нову куку розпізнавання"
 
-#: plugins/syndication/feedwidget.cpp:228
+#: plugins/syndication/feedwidget.cpp:229
 #, kde-format
 msgid "<b>OK</b>"
 msgstr "<b>Гаразд</b>"
 
-#: plugins/syndication/feedwidget.cpp:229
+#: plugins/syndication/feedwidget.cpp:230
 #, kde-format
 msgctxt "@info:label, %1 is the date-time an RSS feed was updated"
 msgid ""
@@ -8439,22 +8439,22 @@ msgstr ""
 "Останнє оновлення:\n"
 "%1"
 
-#: plugins/syndication/feedwidget.cpp:234
+#: plugins/syndication/feedwidget.cpp:235
 #, kde-format
 msgid "<b>Not Loaded</b>"
 msgstr "<b>Не завантажено</b>"
 
-#: plugins/syndication/feedwidget.cpp:237
+#: plugins/syndication/feedwidget.cpp:238
 #, kde-format
 msgid "<b>Download Failed: %1</b>"
 msgstr "<b>Невдала спроба отримання: %1</b>"
 
-#: plugins/syndication/feedwidget.cpp:240
+#: plugins/syndication/feedwidget.cpp:241
 #, kde-format
 msgid "<b>Downloading</b>"
 msgstr "<b>Отримання</b>"
 
-#: plugins/syndication/feedwidget.cpp:243
+#: plugins/syndication/feedwidget.cpp:244
 #, kde-format
 msgid "<b>Queued</b>"
 msgstr "<b>У черзі</b>"

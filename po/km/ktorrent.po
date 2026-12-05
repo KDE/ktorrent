@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 01:06+0000\n"
+"POT-Creation-Date: 2026-12-05 01:04+0000\n"
 "PO-Revision-Date: 2012-07-04 08:46+0700\n"
 "Last-Translator: Sophea <sophea@khmeros.info>\n"
 "Language-Team: Khmer <>\n"
@@ -64,39 +64,39 @@ msgstr ""
 "ការ​បើក torrent <b>%1</b> នឹង​ចែករំលែក​ឯកសារ​មួយ ឬ​ច្រើន​ជាមួយ​នឹង torrents ដូច​ខាងក្រោម ។ "
 "Torrents មិន​ត្រូវ​បាន​អនុញ្ញាត​ឲ្យ​សរសេរ​ទៅកាន់​ឯកសារ​តែមួយ​ឡើយ ។"
 
-#: ktorrent/core.cpp:873
+#: ktorrent/core.cpp:874
 #, kde-format
 msgid "KTorrent is running one or more torrents"
 msgstr "KTorrent កំពុង​រត់​មួយ ឬ​ច្រើន"
 
-#: ktorrent/core.cpp:965
+#: ktorrent/core.cpp:966
 #, kde-format
 msgid "Cannot create torrent: %1"
 msgstr "មិន​អាច​បង្កើត torrent ៖ %1"
 
-#: ktorrent/core.cpp:1064
+#: ktorrent/core.cpp:1065
 #, kde-format
 msgid ""
 "One or more storage volumes are not mounted. In order to start this torrent, "
 "they need to be mounted."
 msgstr "ភាគ​ផ្ទុក​មួយ ឬ​ច្រើន​មិន​ត្រូវ​បាន​ម៉ោន​ឡើយ ។ ដើម្បី​ចាប់ផ្ដើម​ torrent នេះ ត្រូវ​តែ​ម៉ោន​ ។"
 
-#: ktorrent/core.cpp:1065
+#: ktorrent/core.cpp:1066
 #, kde-format
 msgid "Retry"
 msgstr "ព្យាយាម​ម្តងទៀត"
 
-#: ktorrent/core.cpp:1071
+#: ktorrent/core.cpp:1072
 #, kde-format
 msgid "Storage volume %1 is not mounted"
 msgstr "មិន​បាន​ម៉ោន​ភាគ​ផ្ទុក %1 ឡើយ"
 
-#: ktorrent/core.cpp:1073
+#: ktorrent/core.cpp:1074
 #, kde-format
 msgid "Storage volumes %1 are not mounted"
 msgstr "មិន​បាន​ម៉ោន​ភាគ​ផ្ទុក %1 ឡើយ"
 
-#: ktorrent/core.cpp:1086
+#: ktorrent/core.cpp:1087
 #, kde-format
 msgid ""
 "Several data files of the torrent \"%1\" are missing. \n"
@@ -105,22 +105,22 @@ msgstr ""
 "ឯកសារ​ទិន្នន័យ​របស់ torrent \"%1\" មួយ​ចំនួន​បាត់ ។ \n"
 "តើ​អ្នក​ពិតជា​ចង់​បង្កើត​ពួកវា​ឡើងវិញ​ ឬ​អ្នក​មិន​ទាញ​យក​ពួកវា ?"
 
-#: ktorrent/core.cpp:1094 ktorrent/core.cpp:1102 ktorrent/core.cpp:1112
+#: ktorrent/core.cpp:1095 ktorrent/core.cpp:1103 ktorrent/core.cpp:1113
 #, kde-format
 msgid "Data files are missing"
 msgstr "បាត់​ឯកសារ​ទិន្នន័យ"
 
-#: ktorrent/core.cpp:1101
+#: ktorrent/core.cpp:1102
 #, kde-format
 msgid "Cannot deselect missing files: %1"
 msgstr "មិន​អាច​ដោះជ្រើស​ឯកសារ​ដែល​បាត់ ៖ %1"
 
-#: ktorrent/core.cpp:1111
+#: ktorrent/core.cpp:1112
 #, kde-format
 msgid "Cannot recreate missing files: %1"
 msgstr "មិន​អាច​បង្កើត​ឯកសារ​ដែល​បាត់ ៖ %1"
 
-#: ktorrent/core.cpp:1121
+#: ktorrent/core.cpp:1122
 #, kde-format
 msgid ""
 "The file where the data is saved of the torrent \"%1\" is missing.\n"
@@ -129,22 +129,22 @@ msgstr ""
 "បាត់​ឯកសារ​ដែល​ទិន្នន័យ​ត្រូវ​បាន​រក្សាទុក​ក្នុង torrent \"%1\" ។ \n"
 "តើ​អ្នក​ចង់​បង្កើត​ឡើងវិញ​ឬ​ទេ ?"
 
-#: ktorrent/core.cpp:1128 ktorrent/core.cpp:1135
+#: ktorrent/core.cpp:1129 ktorrent/core.cpp:1136
 #, kde-format
 msgid "Data file is missing"
 msgstr "បាត់​ឯកសារ​ទិន្នន័យ"
 
-#: ktorrent/core.cpp:1134
+#: ktorrent/core.cpp:1135
 #, kde-format
 msgid "Cannot recreate data file: %1"
 msgstr "មិន​អាច​បង្កើត​ឯកសារ​ទិន្នន័យ​ឡើង​វិញ ៖ %1"
 
-#: ktorrent/core.cpp:1236
+#: ktorrent/core.cpp:1237
 #, kde-format
 msgid "Invalid magnet bittorrent link: %1"
 msgstr "តំណ magnet bittorrent មិន​ត្រឹមត្រូវ​ឡើយ ៖ %1"
 
-#: ktorrent/core.cpp:1239
+#: ktorrent/core.cpp:1240
 #, kde-format
 msgid ""
 "You are attempting to download a magnet link, and DHT is not enabled. For "
@@ -1360,7 +1360,7 @@ msgstr "នាំចូល torrent"
 msgid "Show/Hide KTorrent"
 msgstr "បង្ហាញ​/​លាក់ KTorrent"
 
-#: ktorrent/gui.cpp:431
+#: ktorrent/gui.cpp:432
 #, fuzzy, kde-format
 #| msgid "DHT: %1, %2"
 msgid "D: %1 | U: %2"
@@ -8392,22 +8392,22 @@ msgid ""
 "<p>%3</p>    </body>    </html>    "
 msgstr ""
 
-#: plugins/syndication/feedwidget.cpp:193
+#: plugins/syndication/feedwidget.cpp:194
 #, kde-format
 msgid "Authentication Cookie"
 msgstr "ខូគី​ផ្ទៀងផ្ទាត់​ភាព​ត្រឹមត្រូវ"
 
-#: plugins/syndication/feedwidget.cpp:193
+#: plugins/syndication/feedwidget.cpp:194
 #, kde-format
 msgid "Enter the new authentication cookie"
 msgstr "បញ្ចូល​ខូគី​ផ្ទៀងផ្ទាត់​ភាព​ត្រឹមត្រូវ​ថ្មី"
 
-#: plugins/syndication/feedwidget.cpp:228
+#: plugins/syndication/feedwidget.cpp:229
 #, kde-format
 msgid "<b>OK</b>"
 msgstr "<b>យល់ព្រម</b>"
 
-#: plugins/syndication/feedwidget.cpp:229
+#: plugins/syndication/feedwidget.cpp:230
 #, fuzzy, kde-format
 #| msgid "Last updated:"
 msgctxt "@info:label, %1 is the date-time an RSS feed was updated"
@@ -8416,22 +8416,22 @@ msgid ""
 "%1"
 msgstr "បាន​ធ្វើ​បច្ចុប្បន្នភាព​ចុងក្រោយ ៖​"
 
-#: plugins/syndication/feedwidget.cpp:234
+#: plugins/syndication/feedwidget.cpp:235
 #, kde-format
 msgid "<b>Not Loaded</b>"
 msgstr "<b>មិន​បាន​ផ្ទុក​ឡើង</b>"
 
-#: plugins/syndication/feedwidget.cpp:237
+#: plugins/syndication/feedwidget.cpp:238
 #, kde-format
 msgid "<b>Download Failed: %1</b>"
 msgstr "<b>បាន​បរាជ័យ​ក្នុង​ការ​ទាញ​យក ៖ %1</b>"
 
-#: plugins/syndication/feedwidget.cpp:240
+#: plugins/syndication/feedwidget.cpp:241
 #, kde-format
 msgid "<b>Downloading</b>"
 msgstr "<b>ការ​ទាញយក</b>"
 
-#: plugins/syndication/feedwidget.cpp:243
+#: plugins/syndication/feedwidget.cpp:244
 #, fuzzy, kde-format
 #| msgid "<b>%1</b>"
 msgid "<b>Queued</b>"
