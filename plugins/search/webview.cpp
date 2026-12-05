@@ -93,9 +93,6 @@ void WebView::loadHomePage()
         home_page_html = QTextStream(&fptr).readAll();
 
         // %1
-        home_page_html = home_page_html.arg(QStringLiteral("ktorrent_infopage.css"));
-        // %2
-
         if (qApp->layoutDirection() == Qt::RightToLeft) {
             home_page_html = home_page_html.arg("<link rel=\"stylesheet\" type=\"text/css\" href=\"ktorrent_infopage_rtl.css\" />");
         } else {
@@ -107,14 +104,14 @@ void WebView::loadHomePage()
         const int icon_size = iconloader->currentSize(KIconLoader::Desktop);
 
         home_page_html = home_page_html
-                             .arg(i18n("Home")) // %3 Title
-                             .arg(i18n("KTorrent")) // %4
-                             .arg(i18nc("KDE 4 tag line, see http://kde.org/img/kde40.png", "Be free.")) // %5
-                             .arg(i18n("Search the web for torrents.")) // %6
-                             .arg(i18n("Search")) // %7
-                             .arg(QStringLiteral("search_text")) // %8
-                             .arg(icon_size)
-                             .arg(icon_size); // %9 and %10
+                             .arg(i18n("Home")) // %2 Title
+                             .arg(i18n("KTorrent")) // %3
+                             .arg(i18nc("KDE 4 tag line, see http://kde.org/img/kde40.png", "Be free.")) // %4
+                             .arg(i18n("Search the web for torrents.")) // %5
+                             .arg(i18n("Search")) // %6
+                             .arg(QStringLiteral("search_text")) // %7
+                             .arg(icon_size) // %8
+                             .arg(icon_size); // %9
     } else {
         Out(SYS_SRC | LOG_IMPORTANT) << "Failed to load " << file << " : " << fptr.errorString() << endl;
     }
