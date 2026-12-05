@@ -1,4 +1,3 @@
-
 /*
  * text styles
  */
@@ -165,13 +164,13 @@ a:hover {
   margin-left: 16px;
   margin-right: 16px;
   background-image: url(box-top-middle.png);
-  -khtml-background-size: 100%;
+  background-size: 100% 100%;
 }
 
 #boxL {
   background-image: url(box-middle-left.png);
   background-repeat: repeat-y;
-  -khtml-background-size: 16px 100%;
+  background-size: 16px 100%;
   background-position: left;
   padding-left: 16px;
 }
@@ -180,14 +179,14 @@ a:hover {
   background-image: url(box-center.png);
   background-position: center;
   background-repeat: no-repeat;
-  -khtml-background-size: 100%;
+  background-size: 100% 100%;
   text-align: left;
 }
 
 #boxR {
   background-image: url(box-middle-right.png);
   background-repeat: repeat-y;
-  -khtml-background-size: 16px 100%;
+  background-size: 16px 100%;
   background-position: right;
   padding-right: 16px;
 }
@@ -216,7 +215,7 @@ a:hover {
   margin-left: 16px;
   margin-right: 16px;
   background-image: url(box-bottom-middle.png);
-  -khtml-background-size: 100%;
+  background-size: 100% 100%;
 }
 
 
