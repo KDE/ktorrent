@@ -24,6 +24,7 @@
 #include "magneturlschemehandler.h"
 #include <util/log.h>
 
+using namespace Qt::StringLiterals;
 using namespace bt;
 
 namespace kt
@@ -66,8 +67,9 @@ void WebView::home()
         loadHomePage();
     }
     if (!home_page_html.isEmpty()) {
-        const QString file = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("ktorrent/search/home"));
-        setHtml(home_page_html, QUrl(file));
+        const QString file =
+            QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("ktorrent/search/home"), QStandardPaths::LocateOption::LocateDirectory);
+        setHtml(home_page_html, QUrl::fromLocalFile(file + '/'_L1));
     }
 }
 
