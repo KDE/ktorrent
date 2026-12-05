@@ -3,6 +3,7 @@ set(home_FILES
 	home.html
 	ktorrent-icon.png
 	ktorrent_infopage.css
+	ktorrent_infopage_rtl.css
 	body-background.jpg
 	box-bottom-left.png
 	box-bottom-right.png

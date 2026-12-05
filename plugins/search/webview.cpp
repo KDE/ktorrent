@@ -97,9 +97,7 @@ void WebView::loadHomePage()
         // %2
 
         if (qApp->layoutDirection() == Qt::RightToLeft) {
-            QString link = QStringLiteral("<link rel=\"stylesheet\" type=\"text/css\" href=\"%1\" />");
-            link = link.arg(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("kdeui/about/kde_infopage_rtl.css")));
-            home_page_html = home_page_html.arg(link);
+            home_page_html = home_page_html.arg("<link rel=\"stylesheet\" type=\"text/css\" href=\"ktorrent_infopage_rtl.css\" />");
         } else {
             home_page_html = home_page_html.arg(QString());
         }
