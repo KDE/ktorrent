@@ -89,36 +89,29 @@ bool MediaModel::removeRows(int row, int count, const QModelIndex &parent)
     return true;
 }
 
-bool MediaModel::insertRows(int row, int count, const QModelIndex &parent)
-{
-    if (parent.isValid()) {
-        return false;
-    }
-
-    beginInsertRows(QModelIndex(), row, row + count - 1);
-    endInsertRows();
-    return true;
-}
-
 void MediaModel::onTorrentAdded(bt::TorrentInterface *tc)
 {
     if (tc->getStats().multi_file_torrent) {
-        int cnt = 0;
+        QList<Uint32> new_files;
         for (Uint32 i = 0; i < tc->getNumFiles(); i++) {
             if (tc->getTorrentFile(i).isMultimedia()) {
-                const MediaFile::Ptr p(new MediaFile(tc, i));
-                items.append(p);
-                cnt++;
+                new_files.push_back(i);
             }
         }
 
-        if (cnt) {
-            insertRows(items.count() - 1, cnt, QModelIndex());
+        if (!new_files.isEmpty()) {
+            items.reserve(items.size() + new_files.size());
+            beginInsertRows({}, rowCount({}), rowCount({}) + new_files.size() - 1);
+            for (const auto i : new_files) {
+                items.push_back(MediaFile::Ptr(new MediaFile(tc, i)));
+            }
+            endInsertRows();
         }
     } else if (tc->isMultimedia()) {
         const MediaFile::Ptr p(new MediaFile(tc));
+        beginInsertRows({}, rowCount({}), rowCount({}));
         items.append(p);
-        insertRow(items.count() - 1);
+        endInsertRows();
     }
 }
 
