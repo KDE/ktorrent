@@ -75,16 +75,12 @@ QVariant MediaModel::data(const QModelIndex &index, int role) const
 
 bool MediaModel::removeRows(int row, int count, const QModelIndex &parent)
 {
-    if (parent.isValid()) {
+    if (parent.isValid() || row < 0 || (row + count) > items.size()) {
         return false;
     }
 
     beginRemoveRows(QModelIndex(), row, row + count - 1);
-    for (int i = 0; i < count; i++) {
-        if (row >= 0 && row < items.count()) {
-            items.removeAt(row);
-        }
-    }
+    items.remove(row, count);
     endRemoveRows();
     return true;
 }
