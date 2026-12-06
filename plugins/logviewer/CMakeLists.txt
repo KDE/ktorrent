@@ -19,3 +19,5 @@ target_link_libraries(
     KF6::I18n
     KF6::XmlGui
 )
+
+install(FILES ktlogviewerplugin.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})

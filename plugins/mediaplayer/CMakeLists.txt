@@ -40,3 +40,4 @@ target_link_libraries(
     Qt::MultimediaWidgets
     )
 install(FILES ktorrent_mediaplayerui.rc DESTINATION ${KDE_INSTALL_KXMLGUIDIR}/ktorrent )
+install(FILES ktmediaplayerplugin.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})

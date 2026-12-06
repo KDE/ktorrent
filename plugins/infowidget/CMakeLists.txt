@@ -68,3 +68,5 @@ target_link_libraries(
     KF6::WidgetsAddons
     ${geoip_link}
 )
+
+install(FILES ktinfowidgetplugin.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})

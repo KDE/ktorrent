@@ -19,3 +19,5 @@ target_link_libraries(
     KF6::I18n
     KF6::KIOWidgets
 )
+
+install(FILES ktscanforlostfilesplugin.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})

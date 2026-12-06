@@ -20,3 +20,4 @@ target_link_libraries(
 target_include_directories(MagnetGeneratorPlugin PRIVATE "$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}>")
 
 install(FILES ktorrent_magnetgeneratorui.rc DESTINATION ${KDE_INSTALL_KXMLGUIDIR}/ktorrent )
+install(FILES ktmagnetgeneratorplugin.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})

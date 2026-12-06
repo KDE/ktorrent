@@ -34,3 +34,5 @@ target_link_libraries(
     KF6::Plotting
     KF6::WidgetsAddons
 )
+
+install(FILES ktstatsplugin.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})

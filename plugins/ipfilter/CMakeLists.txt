@@ -24,6 +24,8 @@ target_link_libraries(
     KF6::WidgetsAddons
 )
 
+install(FILES ktipfilterplugin.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
+
 if (BUILD_TESTING)
     add_subdirectory(tests)
 endif()

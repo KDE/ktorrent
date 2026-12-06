@@ -19,3 +19,5 @@ target_link_libraries(
     KF6::I18n
     KF6::KIOCore
 )
+
+install(FILES ktscanfolderplugin.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})

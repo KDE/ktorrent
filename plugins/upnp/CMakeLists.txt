@@ -18,3 +18,5 @@ target_link_libraries(
     KF6::I18n
     KF6::WidgetsAddons
 )
+
+install(FILES ktupnpplugin.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})

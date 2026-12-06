@@ -34,6 +34,7 @@ target_link_libraries(
 )
 
 install(FILES ktorrent_searchui.rc DESTINATION ${KDE_INSTALL_KXMLGUIDIR}/ktorrent )
+install(FILES ktsearchplugin.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
 
 add_subdirectory(opensearch)
 add_subdirectory(home)

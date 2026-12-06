@@ -31,3 +31,4 @@ target_link_libraries(
     KF6::WidgetsAddons
 )
 install(FILES ktorrent_bwschedulerui.rc DESTINATION ${KDE_INSTALL_KXMLGUIDIR}/ktorrent )
+install(FILES ktbwschedulerplugin.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
