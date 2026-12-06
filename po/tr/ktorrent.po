@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: extragear-network-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 03:03+0000\n"
-"PO-Revision-Date: 2026-11-26 19:03+0300\n"
+"PO-Revision-Date: 2026-12-05 21:43+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -3782,7 +3782,7 @@ msgstr "Torrentleri Süz"
 #: ktorrent/torrentactivity.cpp:134
 #, kde-format
 msgid "Filter torrents based on filter string"
-msgstr "Süzgeç dizisine göre torrentleri süz"
+msgstr "Süzgeç dizgesine göre torrentleri süz"
 
 #: ktorrent/trayicon.cpp:90
 #, kde-format
@@ -8445,7 +8445,7 @@ msgstr "Ad:"
 #: plugins/syndication/filtereditor.ui:38
 #, kde-format
 msgid "String Matching"
-msgstr "İfade Eşlemesi"
+msgstr "Dizge Eşleştirme"
 
 #. i18n: ectx: property (toolTip), widget (KEditListWidget, m_word_matches)
 #. i18n: ectx: property (toolTip), widget (KEditListWidget, m_exclusion_patterns)
@@ -8583,7 +8583,7 @@ msgstr ""
 #: plugins/syndication/filtereditor.ui:146
 #, kde-format
 msgid "Strings are regular expressions"
-msgstr "Diziler düzenli ifadelerdir"
+msgstr "Dizgeler düzenli ifadelerdir"
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_all_words_must_match)
 #: plugins/syndication/filtereditor.ui:88
@@ -8609,7 +8609,7 @@ msgstr "Dışlama Dizgisi"
 #: plugins/syndication/filtereditor.ui:153
 #, kde-format
 msgid "Item must match all strings to be excluded"
-msgstr "Öge, tüm dışlanan dizilerle eşleşmelidir"
+msgstr "Ögeler, tüm dışlanan dizgelerle eşleşmelidir"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_2)
 #: plugins/syndication/filtereditor.ui:168
