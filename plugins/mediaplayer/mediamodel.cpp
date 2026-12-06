@@ -48,7 +48,7 @@ int MediaModel::rowCount(const QModelIndex &parent) const
 
 QVariant MediaModel::data(const QModelIndex &index, int role) const
 {
-    if (index.column() != 0 || index.row() < 0 || index.row() >= items.count()) {
+    if (!checkIndex(index, CheckIndexOption::IndexIsValid | CheckIndexOption::ParentIsInvalid)) {
         return QVariant();
     }
 
@@ -140,7 +140,7 @@ void MediaModel::onTorrentRemoved(bt::TorrentInterface *tc)
 
 MediaFileRef MediaModel::fileForIndex(const QModelIndex &idx) const
 {
-    if (idx.row() < 0 || idx.row() >= items.count()) {
+    if (!checkIndex(idx, CheckIndexOption::IndexIsValid | CheckIndexOption::ParentIsInvalid)) {
         return MediaFileRef(QString());
     } else {
         return MediaFileRef(items.at(idx.row()));
