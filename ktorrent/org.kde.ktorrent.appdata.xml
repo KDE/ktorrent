@@ -50,6 +50,7 @@
   <name xml:lang="sv">Ktorrent</name>
   <name xml:lang="tr">KTorrent</name>
   <name xml:lang="uk">KTorrent</name>
+  <name xml:lang="uz">KTorrent</name>
   <name xml:lang="zh-CN">KTorrent</name>
   <name xml:lang="zh-TW">KTorrent</name>
   <summary>BitTorrent Client</summary>
@@ -95,6 +96,7 @@
   <summary xml:lang="tr">BitTorrent İstemcisi</summary>
   <summary xml:lang="ug">BitTorrent خېرىدارى</summary>
   <summary xml:lang="uk">Клієнт BitTorrent</summary>
+  <summary xml:lang="uz">BitTorrent mijozi</summary>
   <summary xml:lang="zh-CN">BitTorrent 客户端</summary>
   <summary xml:lang="zh-TW">BitTorrent 用戶端</summary>
   <description>
@@ -142,6 +144,7 @@
     <p xml:lang="sv">Ktorrent är ett dataflödesprogram av KDE som låter dig ladda ner filer med protokollet BitTorrent. Det möjliggör att hantera flera dataflöden samtidigt och levereras med utökade funktioner som gör det till en fullfjädrad klient för BitTorrent.</p>
     <p xml:lang="tr">KTorrent, KDE tarafından geliştirilen, BitTorrent protokolünü kullanarak dosyaları indirmenize izin veren bir BitTorrent uygulamasıdır. Aynı anda birden fazla torrent çalıştırabilmenizi ve BitTorrent için tam özellikli bir istemci yapabilmeniz için genişletilmiş özellikler ile birlikte geliştirilmiştir.</p>
     <p xml:lang="uk">KTorrent — програма для обміну даними торентів, створена розробниками KDE, за допомогою якої ви можете отримувати і розповсюджувати дані на основі протоколу BitTorrent. Ця програма надає вам змогу одночасно обмінюватися даними декількох торентів. Також передбачено додаткові можливості, які роблять програму повноцінною клієнтською частиною для обміну даними BitTorrent.</p>
+    <p xml:lang="uz">KTorrent — bu KDE tomonidan yaratilgan BitTorrent ilovasi bölib, BitTorrent protokoli yordamida fayllarni yuklab oliş imkonini beradi. U bir vaqtning özida bir neçta torrentlarni işga tuşirişga imkon beradi va uni BitTorrent uçun töliq imkoniyatli mijozga aylantiruvçi kengaytirilgan imkoniyatlar bilan birga keladi.</p>
     <p xml:lang="zh-CN">KTorrent 是 KDE 提供的 BT 下载应用。支持同时运行多个种子，并具有多种扩展特性，是一个全功能的 BT 客户端。</p>
     <p xml:lang="zh-TW">KTorrent 是來自 KDE 的 BitTorrent 應用程式，讓您透過 BitTorrent 協定下載檔案。它讓您同時執行多個 torrent，並且包含許多功能，讓它成為一個功能完整的 BitTorrent 用戶端。</p>
     <p>Features:</p>
@@ -187,6 +190,7 @@
     <p xml:lang="tr">Özellikler:</p>
     <p xml:lang="ug">ئىقتىدار:</p>
     <p xml:lang="uk">Можливості:</p>
+    <p xml:lang="uz">Xususiyatlari:</p>
     <p xml:lang="zh-CN">功能：</p>
     <p xml:lang="zh-TW">功能：</p>
     <ul>
@@ -230,6 +234,7 @@
       <li xml:lang="sv">Köa dataflöden</li>
       <li xml:lang="tr">Torrent kuyruğu</li>
       <li xml:lang="uk">Черга торентів</li>
+      <li xml:lang="uz">Torrentlarni navbatga qöyiş</li>
       <li xml:lang="zh-CN">队列种子</li>
       <li xml:lang="zh-TW">torrent 佇列</li>
       <li>Global and per torrent speed limits</li>
@@ -272,6 +277,7 @@
       <li xml:lang="sv">Hastighetsbegränsningar, allmänna och per dataflöde</li>
       <li xml:lang="tr">Global ve torrent başına hız sınırı</li>
       <li xml:lang="uk">Обмеження на швидкість на загальному рівні і для окремих торентів</li>
+      <li xml:lang="uz">Global va har bir torrent uçun tezlik çegaralari</li>
       <li xml:lang="zh-CN">全局限速和单个种子限速</li>
       <li xml:lang="zh-TW">全域以及個別 torrent 的速度限制</li>
       <li>Previewing of certain file types, build in (video and audio)</li>
@@ -314,6 +320,7 @@
       <li xml:lang="sv">Förhandsgranskning av vissa filtyper inbyggd (video och ljud)</li>
       <li xml:lang="tr">Belirli dosya türleri için ön izleme (video ve ses)</li>
       <li xml:lang="uk">Перегляд даних файлів деяких типів, вбудований (відео і звукові дані)</li>
+      <li xml:lang="uz">Maʼlum fayl turlarini (video va audio) oldindan köriş imkoniyati</li>
       <li xml:lang="zh-CN">内置的文件预览功能 (视频和音频)</li>
       <li xml:lang="zh-TW">某些檔案類型的預覽，內建（影片與音效）</li>
       <li>Importing of partially or fully downloaded files</li>
@@ -356,6 +363,7 @@
       <li xml:lang="sv">Import av partiellt eller fullständigt nerladdade filer</li>
       <li xml:lang="tr">Kısımsal veya tam indirilmiş dosyaları içe aktarma</li>
       <li xml:lang="uk">Імпортування частково або повністю звантажених файлів</li>
+      <li xml:lang="uz">Qisman yoki töliq yuklab olingan fayllarni import qiliş</li>
       <li xml:lang="zh-CN">导入部分或完全下载的文件</li>
       <li xml:lang="zh-TW">部分或完全下載的檔案的匯入</li>
       <li>File prioritization for multi-file torrents</li>
@@ -398,6 +406,7 @@
       <li xml:lang="sv">Filprioritering för dataflöden med flera filer</li>
       <li xml:lang="tr">Birden çok dosya barındıran torrentler için dosya önceliklendirme</li>
       <li xml:lang="uk">Визначення пріоритетів файлів у торентах, які складаються з декількох файлів</li>
+      <li xml:lang="uz">Köp faylli torrentlar uçun fayl ustuvorligini belgilaş</li>
       <li xml:lang="zh-CN">多文件种子设定文件优先级</li>
       <li xml:lang="zh-TW">多檔 torrent 的檔案優先權安排</li>
       <li>Selective downloading for multi-file torrents</li>
@@ -440,6 +449,7 @@
       <li xml:lang="sv">Selektiv nerladdning för dataflöden med flera filer</li>
       <li xml:lang="tr">Birden çok dosya barındıran torrentler için seçimli indirme</li>
       <li xml:lang="uk">Вибіркове отримання даних торентів, які складаються з декількох файлів</li>
+      <li xml:lang="uz">Köp faylli torrentlar uçun tanlab yuklab oliş</li>
       <li xml:lang="zh-CN">多文件种子可选下载指定文件</li>
       <li xml:lang="zh-TW">選擇下載多檔 torrent 的一部分</li>
       <li>Kick/ban peers with an additional IP Filter dialog for list/edit purposes</li>
@@ -482,6 +492,7 @@
       <li xml:lang="sv">Sparka ut eller förbjud deltagare med en ytterligare IP-filtreringsdialogruta i listnings- och redigeringssyfte</li>
       <li xml:lang="tr">Listeleme/Düzenleme amaçları için ek bir IP Süzgeci penceresi ile eşleri kovma/engelleme</li>
       <li xml:lang="uk">Викидання/Блокування вузлів за допомогою додаткового діалогового вікна фільтрування за IP (список і редагування записів)</li>
+      <li xml:lang="uz">Röyxatga oliş/tahrirlaş uçun qöşimça IP filtri muloqot oynasi bilan pirlarni haydaş/taqiqlaş</li>
       <li xml:lang="zh-CN">踢掉/屏蔽对等点，并可以用 IP 过滤器查看和编辑列表</li>
       <li xml:lang="zh-TW">用清單/編輯用的 IP 位址過濾對話框來踢出/封鎖端點</li>
       <li>UDP tracker support</li>
@@ -525,6 +536,7 @@
       <li xml:lang="sv">Stöd för UDP-spårare</li>
       <li xml:lang="tr">UDP izleyici desteği</li>
       <li xml:lang="uk">Підтримка координування UDP</li>
+      <li xml:lang="uz">UDP trekerini qöllab-quvvatlaş</li>
       <li xml:lang="zh-CN">支持 UDP tracker</li>
       <li xml:lang="zh-TW">支援 UDP 追蹤器</li>
       <li>Support for private trackers and torrents</li>
@@ -567,6 +579,7 @@
       <li xml:lang="sv">Stöd för privata spårare och dataflöden</li>
       <li xml:lang="tr">Özel izleyici ve torrent desteği</li>
       <li xml:lang="uk">Підтримка приватних координаторів та торентів</li>
+      <li xml:lang="uz">Şaxsiy trekerlar va torrentlarni qöllab-quvvatlaş</li>
       <li xml:lang="zh-CN">支持私有 tracker 和种子</li>
       <li xml:lang="zh-TW">支援私密追蹤器和私密 torrent</li>
       <li>Support for µTorrent's peer exchange</li>
@@ -609,6 +622,7 @@
       <li xml:lang="sv">Stöd för µTorrents utbyte mellan deltagare</li>
       <li xml:lang="tr">µTorrent eş değişimi desteği</li>
       <li xml:lang="uk">Підтримка обміну вузлами у форматі µTorrent</li>
+      <li xml:lang="uz">µTorrent pir almaşinuvini qöllab-quvvatlaş</li>
       <li xml:lang="zh-CN">支持 µTorrent 对等点交换</li>
       <li xml:lang="zh-TW">支援 µTorrent 的端點交換</li>
       <li>Support for protocol encryption (compatible with Azureus)</li>
@@ -651,6 +665,7 @@
       <li xml:lang="sv">Stöd för protokollkryptering (kompatibel med Azureus)</li>
       <li xml:lang="tr">Protok şifreleme desteği (Azureus ile uyumlu)</li>
       <li xml:lang="uk">Підтримка шифрування даних протоколів (сумісна з Azureus)</li>
+      <li xml:lang="uz">Protokol şifrlaşini qöllab-quvvatlaş (Azureus bilan mos)</li>
       <li xml:lang="zh-CN">支持协议加密 (兼容 Azureus)</li>
       <li xml:lang="zh-TW">支援協定加密（與 Azureus 相容）</li>
       <li>Support for creating trackerless torrents</li>
@@ -693,6 +708,7 @@
       <li xml:lang="sv">Stöd för att skapa dataflöden utan spårare</li>
       <li xml:lang="tr">İzleyicisiz torrentler için destek</li>
       <li xml:lang="uk">Підтримка створення торентів без координації</li>
+      <li xml:lang="uz">Trekersiz torrentlar yaratişni qöllab-quvvatlaş</li>
       <li xml:lang="zh-CN">支持创建无 tracker 种子</li>
       <li xml:lang="zh-TW">支援建立無追蹤器的 torrent</li>
       <li>Support for distributed hash tables (DHT, the Mainline version)</li>
@@ -735,6 +751,7 @@
       <li xml:lang="sv">Stöd för distribuerade kondensattabeller (DHT, huvudversionen)</li>
       <li xml:lang="tr">Dağıtılmış özet tabloları için destek (DHT, Ana sürümü)</li>
       <li xml:lang="uk">Підтримка розподілених таблиць хешів (distributed hash tables або DHT, основної версії)</li>
+      <li xml:lang="uz">Taqsimlangan xeş-jadvallarni (DHT, Mainline versiyasi) qöllab-quvvatlaş</li>
       <li xml:lang="zh-CN">支持分布式哈希表 (DHT，主线版本)</li>
       <li xml:lang="zh-TW">支援分散式雜湊表（DHT，Mainline 版本）</li>
       <li>Support for UPnP to automatically forward ports on a LAN with dynamic assigned hosts</li>
@@ -777,6 +794,7 @@
       <li xml:lang="sv">Stöd för UPnP för att automatiskt vidarebefordra portar på ett lokalt nätverk med dynamiskt tilldelade värddatorer</li>
       <li xml:lang="tr">Dinamik olarak atanmış makineler ile LAN üzerinde otomatik kapı yönlendirme için UPnP desteği</li>
       <li xml:lang="uk">Підтримка UPnP з метою автоматичного переспрямування портів у локальній мережі з динамічним призначенням назв вузлів</li>
+      <li xml:lang="uz">Dinamik tayinlangan xostlarga ega mahalliy tarmoqda portlarni avtomatik yönaltiriş uçun UPnP ni qöllab-quvvatlaş</li>
       <li xml:lang="zh-CN">支持 UPnP 局域网自动转发端口的动态主机名</li>
       <li xml:lang="zh-TW">支援 UPnP 來在動態指派主機的區域網路中自動轉遞連接埠</li>
       <li>Support for webseeds</li>
@@ -820,6 +838,7 @@
       <li xml:lang="sv">Stöd för webberbjudanden</li>
       <li xml:lang="tr">Web beslemeleri için destek</li>
       <li xml:lang="uk">Підтримка вебпоширення</li>
+      <li xml:lang="uz">Veb-sidlarni qöllab-quvvatlaş</li>
       <li xml:lang="zh-CN">支持 Webseed</li>
       <li xml:lang="zh-TW">支援 webseed 網路種子</li>
       <li>System tray integration</li>
@@ -863,6 +882,7 @@
       <li xml:lang="sv">Integrering med systembricka</li>
       <li xml:lang="tr">Sistem tepsisi tümleştirmesi</li>
       <li xml:lang="uk">Можливість роботи у системному лотку</li>
+      <li xml:lang="uz">Tizim patnisi bilan integratsiya</li>
       <li xml:lang="zh-CN">系统托盘整合</li>
       <li xml:lang="zh-TW">系統匣整合</li>
       <li>Tracker authentication support</li>
@@ -906,6 +926,7 @@
       <li xml:lang="sv">Stöd för behörighetskontroll av spårare</li>
       <li xml:lang="tr">İzleyici kimlik doğrulama desteği</li>
       <li xml:lang="uk">Підтримка розпізнавання для координації</li>
+      <li xml:lang="uz">Treker autentifikatsiyasini qöllab-quvvatlaş</li>
       <li xml:lang="zh-CN">支持 tracker 认证</li>
       <li xml:lang="zh-TW">追蹤器認證支援</li>
       <li>Connection through a proxy</li>
@@ -949,6 +970,7 @@
       <li xml:lang="sv">Anslutning via en proxy</li>
       <li xml:lang="tr">Vekil sunucu üzerinden bağlantı</li>
       <li xml:lang="uk">Встановлення з’єднання крізь проксі-сервер</li>
+      <li xml:lang="uz">Proksi orqali ulaniş</li>
       <li xml:lang="zh-CN">通过代理连接</li>
       <li xml:lang="zh-TW">透過網路代理伺服器的連線</li>
     </ul>
@@ -992,6 +1014,7 @@
     <p xml:lang="sv">Förutom inbyggd funktionalitet, finns några insticksprogram tillgängliga för Ktorrent.</p>
     <p xml:lang="tr">Yerleşik işlevlere ek olarak, KTorrent için kullanılabilen bazı eklentiler de bulunmaktadır.</p>
     <p xml:lang="uk">Окрім вбудованих функціональних можливостей, у KTorrent передбачено розширення можливостей за допомогою додатків.</p>
+    <p xml:lang="uz">Örnatilgan funksiyalardan taşqari, KTorrent uçun bir neçta plaginlar ham mavjud.</p>
     <p xml:lang="zh-CN">除了一些内置的功能，KTorrent 还有一些插件可用。</p>
     <p xml:lang="zh-TW">除了內建功能以外，KTorrent 也有一些可用的外掛程式。</p>
   </description>
@@ -1046,6 +1069,7 @@
           <li xml:lang="sv">Rättade en krasch när insticksprogrammet Sök katalog inaktiverades</li>
           <li xml:lang="tr">Klasör Tara eklentisi devre dışı bırakılırken oluşan bir çökme düzeltildi.</li>
           <li xml:lang="uk">Усунено аварійне завершення при вимикання додатка сканування теки</li>
+          <li xml:lang="uz">Jildni skanerlaş plaginini öçirişda yuzaga keladigan işdan çiqiş tuzatildi</li>
           <li xml:lang="zh-CN">修复了禁用扫描文件夹插件时导致的崩溃问题</li>
           <li xml:lang="zh-TW">修正停用「掃描資料夾」外掛程式時會發生崩潰的問題</li>
           <li>Fixed the data checker progress bar skipping to 100% when an error occurred or the checker was cancelled</li>
@@ -1072,6 +1096,7 @@
           <li xml:lang="sv">Rättade att förloppsindikatorn för datakontrollen hoppade till 100 % när ett fel uppstod eller kontrollen avbröts.</li>
           <li xml:lang="tr">Bir hata oluştuğunda veya denetçi iptal edildiğinde veri denetleyicisi ilerleme çubuğunun %100’e atlaması onarıldı.</li>
           <li xml:lang="uk">Виправлено проблему, через яку індикатор виконання перевірки даних миттєво переходив до 100% у разі виникнення помилки або скасування перевірки</li>
+          <li xml:lang="uz">Xatolik yuz berganda yoki tekşiruvçi bekor qilinganda maʼlumot tekşiruvçisi jarayon satrining 100% ga sakrab ötişi tuzatildi</li>
           <li xml:lang="zh-CN">修复了数据检查器在发生错误或检查被取消时，进度条直接跳转到 100% 的问题</li>
           <li xml:lang="zh-TW">修正資料檢查進度條在發生問題或檢查取消時會跳到 100% 的問題</li>
           <li>Added an option to the Shutdown plugin to quit KTorrent when a torrent is completed</li>
@@ -1098,6 +1123,7 @@
           <li xml:lang="sv">Tillägg av ett alternativ i avstängningsinsticksprogrammet för att avsluta KTorrent när ett dataflöde är klart.</li>
           <li xml:lang="tr">Bir torrent tamamlandığında, bilgisayarı kapatma eklentisinin KTorrent’ten çıkması için bir seçenek eklendi.</li>
           <li xml:lang="uk">У додатку вимикання додано пункт для завершення роботи KTorrent після завершення завантаження торентів</li>
+          <li xml:lang="uz">Öçiriş plaginiga torrent yakunlanganda KTorrent dan çiqiş parametri qöşildi</li>
           <li xml:lang="zh-CN">在关机插件中添加了一个选项，可在 torrent 下载完成后退出 KTorrent</li>
           <li xml:lang="zh-TW">新增 torrent 下載完成後離開 KTorrent 的選項到「關機」外掛程式</li>
           <li>Fixed calculating the stalled time of a torrent. This fixes a bug where the torrent queue would randomly shuffle if the "Decrease priority of torrents which are stalled for more than x minutes" option was enabled.</li>
@@ -1123,6 +1149,7 @@
           <li xml:lang="sv">Rättade beräkningen av avstannad tid för dataflöden. Det löser ett fel där kön för dataflöden slumpmässigt kastades om ifall alternativet ”Minska prioritet för dataflöden som är avstannade längre än x minuter” var aktiverat.</li>
           <li xml:lang="tr">Bir torrentin duraksama süresinin hesaplanması onarıldı. Bu, “Şundan daha çok duraklayan torrentlerin önceliğini düşür” seçeneği etkinken torrent kuyruğunun rastgele biçimde karılmasına neden olan bir hatayı düzeltir.</li>
           <li xml:lang="uk">Виправлено розрахунок часу простою торента. Це усуває помилку, через яку черга торентів випадковим чином перемішувалася, якщо було активовано пункт «Знижувати пріоритет торентів, які призупинено на понад x хвилин».</li>
+          <li xml:lang="uz">Torrentning töxtab qoliş vaqtini hisoblaş tuzatildi. Bu "x daqiqadan ortiq töxtab qolgan torrentlarning ustuvorligini pasaytiriş" parametri yoqilganda torrent navbati tasodifiy aralaşib ketişi xatoligini tuzatadi.</li>
           <li xml:lang="zh-CN">修复了计算种子停滞时间的问题。此修复解决了当启用“降低停滞超过 x 分钟的种子优先级”选项时，种子队列会随机打乱的错误。</li>
           <li xml:lang="zh-TW">修正 torrent 停滯時間的計算。這修正了啟用「將停滯超過一段時間的 torrent 降低優先權」選項時 torrent 佇列有的時候會隨機打亂的問題。</li>
           <li>Fixed the peer country flags not being displayed correctly in the Information Widget plugin</li>
@@ -1148,6 +1175,7 @@
           <li xml:lang="sv">Rättade att landsflaggor inte visades korrekt i insticksprogrammet Informationskomponent</li>
           <li xml:lang="tr">Bilgi araç takımında eşlerin bulundukları ülkelerin bayraklarının görüntülenmemesi sorunu düzeltildi.</li>
           <li xml:lang="uk">Виправлено показ прапорців країн вузлів належним чином у додатку віджета відомостей</li>
+          <li xml:lang="uz">Maʼlumot vidjeti plaginida pirlar mamlakati bayroqlari töğri körsatilmasligi tuzatildi</li>
           <li xml:lang="zh-CN">修复了信息小部件插件中对等国家旗帜显示不正确的问题</li>
           <li xml:lang="zh-TW">修正端點國家旗幟在資訊元件外掛程式當中無法正確顯示的問題</li>
           <li>Improved the efficiency of parsing .torrent files by avoiding lots of memory allocations</li>
@@ -1173,6 +1201,7 @@
           <li xml:lang="sv">Förbättrade effektiviteten vid tolkning av .torrent-filer genom att undvika ett stort antal minnesallokeringar</li>
           <li xml:lang="tr">Birçok bellek ayrılmasından kaçınılarak .torrent dosyalarının ayrıştırılması daha da efektif hâle getirildi.</li>
           <li xml:lang="uk">Підвищено ефективність обробки .torrent-файлів завдяки уникненню численних операцій отримання об'ємів пам'яті</li>
+          <li xml:lang="uz">Köp xotira ajratişlardan qoçiş orqali .torrent fayllarini tahlil qiliş samaradorligi oşirildi</li>
           <li xml:lang="zh-CN">通过避免大量内存分配，提高了解析 .torrent 文件的效率</li>
           <li xml:lang="zh-TW">改善剖析 .torrent 檔案的效能，避免進行許多不必要的記憶體配置</li>
           <li>Fixed an incorrect calculation of number of peers for the ANNOUNCE response from a UDP tracker. This meant KTorrent was attempting to connect to non-existant peers</li>
@@ -1198,6 +1227,7 @@
           <li xml:lang="sv">Rättade en felaktig beräkning av antalet motparter för ANNOUNCE-svaret från en UDP-spårare. Det innebar att KTorrent försökte ansluta till icke-existerande motparter.</li>
           <li xml:lang="tr">Bir UDP izleyicisinden gelen ANNOUNCE yanıtı için olan eş sayısının yanlış bir biçimde hesaplanması sorunu düzeltildi. Bu, KTorrent’in var olmayan eşlere bağlanmaya çalıştığı anlamına geliyordu.</li>
           <li xml:lang="uk">Виправлено помилку в розрахунку кількості вузлів для відповіді ANNOUNCE від UDP-трекера. Через це KTorrent намагався встановити з'єднання із вузлами, яких не існує</li>
+          <li xml:lang="uz">UDP trekeridan ANNOUNCE javobi uçun pirlar sonini notöğri hisoblaş tuzatildi. Bu KTorrent mavjud bölmas pirlarga ulanişga urinayotganini anglatardi</li>
           <li xml:lang="zh-CN">修复了 UDP tracker 返回 ANNOUNCE 响应时对对等节点数量的错误计算问题。此前，KTorrent 会尝试连接不存在的对等节点。</li>
           <li xml:lang="zh-TW">修正為來自 UDP 追蹤器的 ANNOUNCE 回應計算的端點數量。這代表之前 KTorrent 會嘗試連線到不存在的端點</li>
         </ul>
@@ -1232,6 +1262,7 @@
           <li xml:lang="sv">Rättade filter för olika loggningsnivåer i insticksprogrammet Loggvisare.</li>
           <li xml:lang="tr">Günlük Görüntüleyicisi eklentisindeki farklı günlük düzeyleri için süzgeçler onarıldı.</li>
           <li xml:lang="uk">Виправлено фільтри для різних рівнів журналювання у додатку перегляду журналу</li>
+          <li xml:lang="uz">Jurnal köruvçisi plaginidagi turli jurnal darajalari uçun filtrlar tuzatildi</li>
           <li xml:lang="zh-CN">修复了在日志查看器插件中不同日志级别的过滤</li>
           <li xml:lang="zh-TW">修正紀錄檢視器外掛程式當中的紀錄等級過濾器</li>
           <li>Fixed the way KTorrent's peer ID is created. Previously 26.04.00 was converted to "-KT2640-", now it is "-KT260400"</li>
@@ -1257,6 +1288,7 @@
           <li xml:lang="sv">Rättade hur  motparts-id skapas av KTorrent. Tidigare omvandlades 26.04.00 till "-KT2640-", nu blir det "-KT260400".</li>
           <li xml:lang="tr">KTorrent’in eş kimliğinin oluşturulma şekli düzeltildi. Daha önceden “26.04.00”, “-KT2640” olarak dönüştürülürken, artık “-KT260400” olarak işlem görüyor.</li>
           <li xml:lang="uk">Виправлено спосіб формування ідентифікатора вузла у KTorrent. Раніше значення 26.04.00 перетворювалося на «-KT2640-», а тепер — на «-KT260400».</li>
+          <li xml:lang="uz">KTorrent pir ID sini yaratiş usuli tuzatildi. Avval 26.04.00 "-KT2640-" ga ögirilardi, endi u "-KT260400"</li>
           <li xml:lang="zh-CN">修复了 KTorrent 的对等节点 ID 生成方式。之前将 26.04.00 转换为“-KT2640-”，现在改为“-KT260400”。</li>
           <li xml:lang="zh-TW">修正 KTorrent 的端點 ID 建立的方式。之前 26.04.00 會轉成 "-KT2640-"，現已修正成 "-KT260400"</li>
           <li>Fixed a bug where KTorrent would try to connect to peers with TCP even if the only use uTP setting was enabled</li>
@@ -1282,6 +1314,7 @@
           <li xml:lang="sv">Rättade ett fel där KTorrent försökte ansluta till motparter via TCP, även om inställningen för att endast använda uTP var aktiverad.</li>
           <li xml:lang="tr">Yalnızca uTP kullanımı ayarı etkinken KTorrent’in eşlere TCP kullanarak bağlanmaya çalışması engellendi.</li>
           <li xml:lang="uk">Виправлено помилку, через яку KTorrent намагався встановити з'єднання з вузлами з використанням TCP, навіть якщо було наказано використовувати лише uTP.</li>
+          <li xml:lang="uz">Faqat uTP dan foydalaniş sozlamasi yoqilgan bölsa ham KTorrent pirlarga TCP bilan ulanişga urinişi xatoligi tuzatildi</li>
           <li xml:lang="zh-CN">修复了一个漏洞，该漏洞导致即使仅启用了uTP设置，KTorrent 仍会尝试通过 TCP 连接对等节点。</li>
           <li xml:lang="zh-TW">修正即使啟用「只使用 µTP」設定 KTorrent 仍然會試著用 TCP 連線到端點的問題</li>
         </ul>
@@ -1325,6 +1358,7 @@
           <li xml:lang="sv">Rättade ett fel som orsakade att magnetfilen ständigt uppdaterades</li>
           <li xml:lang="tr">Mıknatısların sürekli güncellenmesine neden olan bir hata düzeltildi.</li>
           <li xml:lang="uk">Виправлено ваду, яка спричиняла постійне оновлення файла magnets</li>
+          <li xml:lang="uz">Magnitlar faylining doimiy yangilanişiga sabab bölgan xatolik tuzatildi</li>
           <li xml:lang="zh-CN">修复了一个导致 magnets 文件不断更新的错误</li>
           <li xml:lang="zh-TW">修正造成 magnets 檔案不斷的被更新的一個問題</li>
           <li>Fixed the progress bar highlight color</li>
@@ -1351,6 +1385,7 @@
           <li xml:lang="sv">Rättade markeringsfärgen för förloppsindikatorn</li>
           <li xml:lang="tr">İlerleme çubuğunun vurgu rengi düzeltildi.</li>
           <li xml:lang="uk">Виправлено колір підсвічування смужки поступу</li>
+          <li xml:lang="uz">Jarayon satrining ajratib körsatiş rangi tuzatildi</li>
           <li xml:lang="zh-CN">修复进度条高亮颜色</li>
           <li xml:lang="zh-TW">修正進度條突顯顏色</li>
           <li>Fixed the log viewer settings tooltip showing raw HTML</li>
@@ -1377,6 +1412,7 @@
           <li xml:lang="sv">Rättade verktygstipset för inställningar för loggvisare som visade obehandlad HTML</li>
           <li xml:lang="tr">Günlük yöneticisi ayarları araç ipucunun ham HTML gösterme sorunu düzeltildi.</li>
           <li xml:lang="uk">Виправлено помилку, яка призводила до того, що на панелі підказки параметрів переглядача журналу було показано необроблений код HTML</li>
+          <li xml:lang="uz">Jurnal köruvçisi sozlamalari maslahatida xom HTML körsatilişi tuzatildi</li>
           <li xml:lang="zh-CN">修复了日志查看器设置工具提示显示原始 HTML 的问题</li>
           <li xml:lang="zh-TW">修正紀錄檢視器工具提示顯示的是 HTML 原始碼的問題</li>
         </ul>
@@ -1412,6 +1448,7 @@
           <li xml:lang="sv">Tillägg av en kolumn "Senaste aktivitet" som visar när dataflödet senast hade uppladdnings- eller nerladdningsaktivitet. Värdena bevaras korrekt mellan sessioner, dvs. efter omstart av programmet.</li>
           <li xml:lang="tr">Torrent’in en son yükleme veya indirme etkinliği olduğu zamanı gösteren bir “Son Etkinlik” sütunu eklendi. Bu değerler, oturumlar arasında da kalıcıdır; örneğin, uygulamayı yeniden başlatsanız bile.</li>
           <li xml:lang="uk">Додано стовпчик «Останні дії», у якому буде показано часові параметри тривалості вивантаження або отримання торентів. Програма підтримуватиме актуальність цих значень між сеансами роботи у ній, тобто після перезапуску програми.</li>
+          <li xml:lang="uz">Torrentda oxirgi marta yuklaş yoki yuklab oliş faolligi bölgan vaqtni körsatuvçi "Oxirgi faollik" ustuni qöşildi. Uşbu qiymatlar seanslar orasida, yaʼni ilovani qayta işga tuşirgandan keyin ham aniq saqlanadi.</li>
           <li xml:lang="zh-CN">新增了“最后活动”列，显示种子文件最近一次上传或下载活动的时间。这些数值在会话之间保持准确，即应用程序重启后仍有效。</li>
           <li xml:lang="zh-TW">新增「最後活動」欄位，顯示 torrent 上次有上傳或下載活動的時間。這些數值在應用程式關閉後再開啟時仍然會是準確的。</li>
           <li>Fixed the background color of the syndication widget's feed-item status panel</li>
@@ -1438,6 +1475,7 @@
           <li xml:lang="sv">Rättade bakgrundsfärgen för syndikeringskomponentens statuspanel för flödesobjekt</li>
           <li xml:lang="tr">Eşzamanlama araç takımının besleme ögesi durum panelinin arka plan rengi düzeltildi.</li>
           <li xml:lang="uk">Виправлено колір тла панелі стану пункту подачі віджета синдикації</li>
+          <li xml:lang="uz">Sindikatsiya vidjeti tasma elementi holat panelining fon rangi tuzatildi</li>
           <li xml:lang="zh-CN">已修复聚合小部件的订阅源项目状态面板的背景颜色</li>
           <li xml:lang="zh-TW">修正 syndication 元件的 feed 項目狀態面板的背景顏色</li>
           <li>Added columns to the main view showing the number of bytes uploaded and downloaded in the current session</li>
@@ -1464,6 +1502,7 @@
           <li xml:lang="sv">Tillägg av kolumner i huvudvyn som visar antalet byte som laddats upp och ner i den aktuella sessionen</li>
           <li xml:lang="tr">Ana görünüme, geçerli oturumda yüklenen ve indirilen bayt sayısını gösteren sütunlar eklendi.</li>
           <li xml:lang="uk">До основного вікна додано стовпці, що показують кількість байтів, вивантажених або отриманих у поточному сеансі</li>
+          <li xml:lang="uz">Asosiy körinişga joriy seansda yuklangan va yuklab olingan baytlar sonini körsatuvçi ustunlar qöşildi</li>
           <li xml:lang="zh-CN">在主视图中添加了两列，分别显示当前会话中上传和下载的字节数。</li>
           <li xml:lang="zh-TW">在主檢視新增顯示目前工作階段上傳與下載位元組總數的欄位</li>
         </ul>
@@ -1503,6 +1542,7 @@
           <li xml:lang="sv">Kolumnen "Tillagd" använder nu ett kortare datumformat</li>
           <li xml:lang="tr">“Eklendi” sütunu artık daha kısa bir tarih biçimi kullanıyor.</li>
           <li xml:lang="uk">У стовпчику «Додано» у новій версії використано дату у скороченому форматі</li>
+          <li xml:lang="uz">"Qöşilgan" ustuni endi qisqaroq sana formatidan foydalanadi</li>
           <li xml:lang="zh-CN">“添加时间”列现在使用了更短的日期格式</li>
           <li xml:lang="zh-TW">「已增加」欄位現在使用較短的日期格式</li>
           <li>Fixed a crash when closing the video widget</li>
@@ -1529,6 +1569,7 @@
           <li xml:lang="sv">Rättade en krasch när videokomponenten stängdes</li>
           <li xml:lang="tr">Video araç takımı kapatılırken oluşan bir çökme düzeltildi.</li>
           <li xml:lang="uk">Усунено аварійне завершення при закритті віджета відео</li>
+          <li xml:lang="uz">Video vidjetini yopişda yuzaga keladigan işdan çiqiş tuzatildi</li>
           <li xml:lang="zh-CN">修复了关闭视频小部件时发生的崩溃问题</li>
           <li xml:lang="zh-TW">修正關閉影片元件時發生的崩潰</li>
         </ul>
@@ -1560,6 +1601,7 @@
           <li xml:lang="sv">Accept webbflöden som använder HTTPS</li>
           <li xml:lang="tr">Artık web beslemeleri HTTPS kullanılarak kabul ediliyor.</li>
           <li xml:lang="uk">Реалізовано прийняття вебпоширень з використанням HTTPS</li>
+          <li xml:lang="uz">HTTPS dan foydalanadigan veb-sidlarni qabul qiliş</li>
           <li xml:lang="zh-CN">接受使用 HTTPS 的网页种子</li>
           <li xml:lang="zh-TW">接受使用 HTTPS 的 webseed</li>
           <li>Fixed charts having white text on a white background in the Statistics plugin</li>
@@ -1586,6 +1628,7 @@
           <li xml:lang="sv">Rättade fel på diagram med vit text på vit bakgrund i statistikinsticksprogrammet</li>
           <li xml:lang="tr">İstatistik eklentisinde beyaz arka plan üzerinde beyaz metin bulunan grafikler düzeltildi.</li>
           <li xml:lang="uk">Виправлено помилку, через яку діаграми містили білий текст на білому тлі у додатку «Статистика»</li>
+          <li xml:lang="uz">Statistika plaginida diagrammalarda oq fonda oq matn bölişi xatoligi tuzatildi</li>
           <li xml:lang="zh-CN">修复了统计插件中图表的背景和文字均为白色的问题</li>
           <li xml:lang="zh-TW">修正統計外掛程式當中圖表是白底白字的問題</li>
         </ul>
@@ -1618,6 +1661,7 @@
           <li xml:lang="sv">Fixade dialogrutan Importera dataflöde som inte tillät att .torrent-filer valdes</li>
           <li xml:lang="tr">Torrent dosyalarının seçilmesine izin vermeyen “Torrent İçe Aktar” iletişim kutusu onarıldı.</li>
           <li xml:lang="uk">Виправлено неможливість вибору файлів .torrent у вікні імпортування торентів</li>
+          <li xml:lang="uz">Torrentni import qiliş muloqot oynasida .torrent fayllarini tanlaşga ruxsat bermaslik xatoligi tuzatildi</li>
           <li xml:lang="zh-CN">修复了“导入种子”对话框不允许选择 .torrent 文件的问题</li>
           <li xml:lang="zh-TW">修正「匯入 Torrent」對話框不允許選取 .torrent 檔案的問題</li>
         </ul>
@@ -1654,6 +1698,7 @@
           <li xml:lang="sv">Tillägg av en åtgärd för att byta namn på filer i informationskomponentens sammanhangsberoende meny</li>
           <li xml:lang="tr">Bilgi araç takımı bağlam menüsüne dosyaları yeniden adlandırmak için bir işlem eklendi.</li>
           <li xml:lang="uk">Додано пункт дії для перейменування файлів до контекстного меню інформаційного віджета</li>
+          <li xml:lang="uz">Maʼlumot vidjeti kontekst menyusiga fayllar nomini özgartiriş amali qöşildi</li>
           <li xml:lang="zh-CN">在“信息”小部件的上下文菜单中添加了一个重命名文件的操作。</li>
           <li xml:lang="zh-TW">在資訊元件內文選單加入重新命名檔案的動作</li>
           <li>Save the magnets file whenever it is updated, so that magnet data is not lost if the app crashes</li>
@@ -1680,6 +1725,7 @@
           <li xml:lang="sv">Spara magnetfilen när den uppdateras, så att magnetdata inte går förlorade om programmet kraschar.</li>
           <li xml:lang="tr">Uygulama çökerse mıknatıs verilerinin kaybolmaması için mıknatıs dosyası artık her güncellendiğinde kaydediliyor.</li>
           <li xml:lang="uk">Реалізовано збереження файлів magnets при кожному оновленні, щоб дані маґнета не було втрачено, якщо програма завершить роботу в аварійному режимі</li>
+          <li xml:lang="uz">Ilova işdan çiqsa magnit maʼlumotlari yöqolmasligi uçun magnitlar faylini har yangilanganda saqlaş</li>
           <li xml:lang="zh-CN">每次更新磁铁文件时都要保存，这样如果应用程序崩溃，磁铁数据就不会丢失。</li>
           <li xml:lang="zh-TW">magnets 檔案更新時儲存它，以防止在應用程式崩潰時 magnet 資料會丟失的問題</li>
           <li>Use a different icon for queued seeding and queued downloading</li>
@@ -1705,6 +1751,7 @@
           <li xml:lang="sv">Använd en annan ikon för köade erbjudanden och köade nerladdningar</li>
           <li xml:lang="tr">Sıraya alınmış dosya paylaşımı ve sıraya alınmış indirme işlemleri için farklı simgeler kullanılıyor.</li>
           <li xml:lang="uk">Реалізовано використання іншої піктограми для поширення і отримання даних за чергою</li>
+          <li xml:lang="uz">Navbatdagi tarqatiş va navbatdagi yuklab oliş uçun turli nişonçalardan foydalaniş</li>
           <li xml:lang="zh-CN">为排队上传和排队下载使用不同的图标</li>
           <li xml:lang="zh-TW">為已排入佇列的播種與已排入佇列的下載使用不同的圖示</li>
         </ul>
@@ -1740,6 +1787,7 @@
           <li xml:lang="sv">Konverterad till Qt 6</li>
           <li xml:lang="tr">Qt6 geçişi yapıldı.</li>
           <li xml:lang="uk">Портовано на Qt 6</li>
+          <li xml:lang="uz">Qt 6 ga köçirildi</li>
           <li xml:lang="zh-CN">移植到 Qt6</li>
           <li xml:lang="zh-TW">移植到 Qt 6</li>
           <li>Use a symbolic tray icon</li>
@@ -1766,6 +1814,7 @@
           <li xml:lang="sv">Använd en symbolisk ikon i systembrickan</li>
           <li xml:lang="tr">Artık sembolik tepsi simgesi kullanılıyor.</li>
           <li xml:lang="uk">Використано символічну піктограму лотка</li>
+          <li xml:lang="uz">Simvolik patnis nişonçasidan foydalaniş</li>
           <li xml:lang="zh-CN">使用抽象符号化的托盘图标</li>
           <li xml:lang="zh-TW">使用符號式系統匣圖示</li>
           <li>Improved the search plugin: removed redundant search bar; used removable tabs instead of a custom delete button; used icon-only buttons for Back, Forward and Reload</li>
@@ -1792,6 +1841,7 @@
           <li xml:lang="sv">Förbättrade sökinsticksprogram: tog bort den redundanta sökraden; använde flyttbara flikar istället för en anpassad raderingsknapp; använde ikonknappar för Bakåt, Framåt och Läs in igen</li>
           <li xml:lang="tr">Arama eklentisi iyileştirildi: Gereksiz arama çubuğu kaldırıldı; özel silme düğmesi yerine çıkarılabilir sekmeler kullanıldı; Geri, İleri ve Yeniden Yükle için yalnızca simge içeren düğmeler kullanıldı.</li>
           <li xml:lang="uk">Удосконалено додаток пошуку: вилучено зайвий рядок пошуку; використано придатні до вилучення вкладки замість кнопки вилучення; для дій «Назад», «Вперед» та «Перезавантажити» використано кнопки, на яких є лише піктограми.</li>
+          <li xml:lang="uz">Qidiriş plagini yaxşilandi: ortiqça qidiriş satri olib taşlandi; ixtiyoriy öçiriş tugmasi örniga olib taşlanadigan varaqlar işlatildi; Orqaga, Oldinga va Qayta yuklaş uçun faqat nişonçali tugmalar işlatildi</li>
           <li xml:lang="zh-CN">改进了搜索插件：移除了多余的搜索栏；使用可移除标签页替代自定义删除按钮；将“后退”、“前进”和“重新加载”按钮改为仅图标按钮</li>
           <li xml:lang="zh-TW">改善搜尋外掛程式：移除多餘的搜尋列；使用可移除的分頁而非自訂刪除按鈕；為返回、向前、重新載入使用僅圖示的按鈕</li>
           <li>Improved the spacings of various widgets, and ported much of the UI to use a new frameless look</li>
@@ -1818,6 +1868,7 @@
           <li xml:lang="sv">Förbättrade avstånden mellan olika komponenter och konverterade mycket av användargränssnittet för att använda ett nytt ramlöst utseende</li>
           <li xml:lang="tr">Çeşitli araç takımların aralıkları iyileştirildi ve kullanıcı arayüzünün büyük bir kısmı yeni, çerçevesiz bir görünüme kavuşturuldu.</li>
           <li xml:lang="uk">Удосконалено інтервали між різними віджетами і портовано більшість інтерфейсу на використання нового компонування без рамок</li>
+          <li xml:lang="uz">Turli vidjetlar orasidagi masofalar yaxşilandi va interfeysning katta qismi yangi romsiz körinişga ötkazildi</li>
           <li xml:lang="zh-CN">改进了各种小部件的间距，并将大部分用户界面移植为新的无边框外观。</li>
           <li xml:lang="zh-TW">改善一些元件的間隔，並將大部分介面移植到新的「無邊框」風格</li>
           <li>Fixed the country flags being in the Peers tab of the Info Widget</li>
@@ -1843,6 +1894,7 @@
           <li xml:lang="sv">Rättade att landsflaggor inte fanns på fliken Deltagare i informationskomponenten.</li>
           <li xml:lang="tr">Bilgi araç takımının “Eşler” sekmesinde ülke bayraklarının görünmesi sorunu düzeltildi.</li>
           <li xml:lang="uk">Виправлено прапорці країн на вкладці вузлів інформаційного віджета</li>
+          <li xml:lang="uz">Maʼlumot vidjetining Pirlar varaqasidagi mamlakat bayroqlari tuzatildi</li>
           <li xml:lang="zh-CN">修复了国家旗帜出现在“信息”小部件的“对等节点”标签页中的问题</li>
           <li xml:lang="zh-TW">修正國家旗幟位於資訊元件端點分頁中的問題</li>
           <li>Fixed the Import Torrent dialog failing to copy the given .torrent file</li>
@@ -1869,6 +1921,7 @@
           <li xml:lang="sv">Rättade problemet med att dialogrutan Importera dataflöde inte kunde kopiera den angivna .torrent-filen.</li>
           <li xml:lang="tr">Torrent içe aktarma iletişim kutusunun verilen .torrent dosyasını kopyalayamaması sorunu düzeltildi.</li>
           <li xml:lang="uk">Виправлено можливість копіювання вказаного файла .torrent у вікні імпортування торентів</li>
+          <li xml:lang="uz">Torrentni import qiliş muloqot oynasida berilgan .torrent faylini nusxalab bölmasligi tuzatildi</li>
           <li xml:lang="zh-CN">修复了“导入种子”对话框无法复制给定的 .torrent 文件的问题</li>
           <li xml:lang="zh-TW">修正「匯入 Torrent」對話框沒能複製指定的 .torrent 檔案的問題</li>
           <li>Fixed the chunkbar tooltip not displaying the legend properly</li>
@@ -1894,6 +1947,7 @@
           <li xml:lang="sv">Rättade att chunkbar-verktygstipset inte visade förklaringen korrekt</li>
           <li xml:lang="tr">Parça çubuğu araç ipucunun göstergeyi doğru şekilde görüntülememesi sorunu düzeltildi.</li>
           <li xml:lang="uk">Виправлено показ умовних позначень у підказці панелі фрагментів</li>
+          <li xml:lang="uz">Bölaklar paneli maslahatida izohlar töğri körsatilmasligi tuzatildi</li>
           <li xml:lang="zh-CN">修复了进度条工具提示不正确显示图例的问题</li>
           <li xml:lang="zh-TW">修正區塊列工具提示沒有正確顯示圖例的問題</li>
           <li>Disable logging to file by default to avoid unnecessary writes to the filesystem, the commandline argument `--enable-logging` can be passed to enable logging to file</li>
@@ -1920,6 +1974,7 @@
           <li xml:lang="sv">Inaktivera loggning till fil som standard för att undvika onödiga skrivningar till filsystemet. Kommandoradsargumentet `--enable-logging` kan skickas för att aktivera loggning till fil.</li>
           <li xml:lang="tr">Dosya sistemine gereksiz yazma işlemlerini önlemek için varsayılan olarak dosya günlük kaydı devre dışı bırakıldı; dosya günlük kaydını etkinleştirmek için `--enable-logging` komut satırı argümanı kullanılabilir.</li>
           <li xml:lang="uk">Вимкнено записування журналу до типового файла, щоб уникнути непотрібного записування до файлової системи; щоб увімкнути запис журналу до файла, можна передати параметр командного рядка `--enable-logging`</li>
+          <li xml:lang="uz">Fayl tizimiga keraksiz yozişlarning oldini oliş uçun standart böyiça faylga jurnal yoziş öçirildi, faylga jurnal yozişni yoqiş uçun `--enable-logging` buyruqlar satri argumentini uzatiş mumkin</li>
           <li xml:lang="zh-CN">默认情况下禁用文件日志记录以避免不必要的文件系统写入，可以通过传递命令行参数 `--enable-logging` 来启用文件日志记录。</li>
           <li xml:lang="zh-TW">預設停用將紀錄寫入檔案，來避免對檔案系統進行太多不必要的寫入。要將紀錄寫入檔案可以使用命令列參數 `--enable-logging`</li>
           <li>Fixed the chunkbar tooltip not displaying the legend properly</li>
@@ -1945,6 +2000,7 @@
           <li xml:lang="sv">Rättade att chunkbar-verktygstipset inte visade förklaringen korrekt</li>
           <li xml:lang="tr">Parça çubuğu araç ipucunun göstergeyi doğru şekilde görüntülememesi sorunu düzeltildi.</li>
           <li xml:lang="uk">Виправлено показ умовних позначень у підказці панелі фрагментів</li>
+          <li xml:lang="uz">Bölaklar paneli maslahatida izohlar töğri körsatilmasligi tuzatildi</li>
           <li xml:lang="zh-CN">修复了进度条工具提示不正确显示图例的问题</li>
           <li xml:lang="zh-TW">修正區塊列工具提示沒有正確顯示圖例的問題</li>
           <li>Fixed global shortcut actions</li>
@@ -1971,6 +2027,7 @@
           <li xml:lang="sv">Rättade globala genvägsåtgärder</li>
           <li xml:lang="tr">Global kısayol eylemleri onarıldı.</li>
           <li xml:lang="uk">Виправлено дії для загальних клавіатурних скорочень</li>
+          <li xml:lang="uz">Global tezkor tugma amallari tuzatildi</li>
           <li xml:lang="zh-CN">修复全局快捷键操作</li>
           <li xml:lang="zh-TW">修正全域快捷鍵動作</li>
         </ul>
