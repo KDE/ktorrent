@@ -40,6 +40,7 @@
                 "Name[sv]": "Joris Guisson",
                 "Name[tr]": "Joris Guisson",
                 "Name[uk]": "Joris Guisson",
+                "Name[uz]": "Joris Guisson",
                 "Name[zh_CN]": "Joris Guisson",
                 "Name[zh_TW]": "Joris Guisson"
             }
@@ -81,6 +82,7 @@
         "Description[sv]": "Syndikeringsinsticksprogram för Ktorrent, med stöd för RSS- och Atom-kanaler",
         "Description[tr]": "RSS ve Atom kaynakları destekleyen KTorrent için dayanışma eklentisi",
         "Description[uk]": "Додаток синдикації для KTorrent, з підтримкою подач RSS і Atom",
+        "Description[uz]": "RSS va Atom tasmalarini qöllab-quvvatlaydigan KTorrent sindikatsiya plagini",
         "Description[zh_CN]": "KTorrent 的聚合插件，支持 RSS 和 Atom 订阅",
         "Description[zh_TW]": "KTorrent 的 Syndication 外掛程式，支援 RSS 與 Atom。",
         "EnabledByDefault": false,
@@ -139,6 +141,7 @@
         "Name[tr]": "Dayanışma",
         "Name[ug]": "قەدەمداشلاش",
         "Name[uk]": "Синдикація",
+        "Name[uz]": "Sindikatsiya",
         "Name[zh_CN]": "同步",
         "Name[zh_TW]": "Syndication",
         "Version": "0.1",

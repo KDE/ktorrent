@@ -40,6 +40,7 @@
                 "Name[sv]": "Joris Guisson",
                 "Name[tr]": "Joris Guisson",
                 "Name[uk]": "Joris Guisson",
+                "Name[uz]": "Joris Guisson",
                 "Name[zh_CN]": "Joris Guisson",
                 "Name[zh_TW]": "Joris Guisson"
             }
@@ -70,6 +71,7 @@
         "Description[sv]": "Spela mediefiler medan de laddas ner",
         "Description[tr]": "İndirilirken ortam dosyalarını çalın/oynatın",
         "Description[uk]": "Відтворення мультимедійних файлів одразу після отримання",
+        "Description[uz]": "Media fayllarni yuklanayotganda ijro etiş",
         "Description[zh_CN]": "一边下载一边播放媒体文件",
         "Description[zh_TW]": "邊下載邊播放媒體檔案",
         "EnabledByDefault": false,
@@ -131,6 +133,7 @@
         "Name[tr]": "Ortam Oynatıcısı",
         "Name[ug]": "ۋاسىتە ياڭراتقۇچ",
         "Name[uk]": "Медіапрогравач",
+        "Name[uz]": "Media pleyer",
         "Name[zh_CN]": "媒体播放器",
         "Name[zh_TW]": "媒體播放器",
         "Version": "0.1",

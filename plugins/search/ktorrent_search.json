@@ -40,6 +40,7 @@
                 "Name[sv]": "Joris Guisson, Ivan Vasic",
                 "Name[tr]": "Joris Guisson, Ivan Vasic",
                 "Name[uk]": "Joris Guisson, Ivan Vasic",
+                "Name[uz]": "Joris Guisson, Ivan Vasic",
                 "Name[zh_CN]": "Joris Guisson、Ivan Vasic",
                 "Name[zh_TW]": "Joris Guisson, Ivan Vasic"
             }
@@ -81,6 +82,7 @@
         "Description[sv]": "Sök efter dataflöden",
         "Description[tr]": "Torrentler arayın",
         "Description[uk]": "Пошук торентів",
+        "Description[uz]": "Torrentlarni qidiriş",
         "Description[zh_CN]": "搜索种子",
         "Description[zh_TW]": "搜尋 torrents",
         "EnabledByDefault": false,
@@ -141,6 +143,7 @@
         "Name[tr]": "Ara",
         "Name[ug]": "ئىزدە",
         "Name[uk]": "Пошук",
+        "Name[uz]": "Qidiriş",
         "Name[zh_CN]": "查找",
         "Name[zh_TW]": "搜尋",
         "Version": "0.1",

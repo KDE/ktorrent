@@ -40,6 +40,7 @@
                 "Name[sv]": "Joris Guisson",
                 "Name[tr]": "Joris Guisson",
                 "Name[uk]": "Joris Guisson",
+                "Name[uz]": "Joris Guisson",
                 "Name[zh_CN]": "Joris Guisson",
                 "Name[zh_TW]": "Joris Guisson"
             }
@@ -82,6 +83,7 @@
         "Description[sv]": "Ange nerladdningsordningen för ett dataflöde med flera filer",
         "Description[tr]": "Birden fazla dosyaya sahip bir torrentin indirme sırasını belirleyin",
         "Description[uk]": "Додаток для визначення порядку отримання багатофайлового торента",
+        "Description[uz]": "Köp faylli torrentni yuklab oliş tartibini belgilaş",
         "Description[zh_CN]": "指定多文件种子的下载顺序",
         "Description[zh_TW]": "在多檔案的 torrent 中指定下載順序",
         "EnabledByDefault": false,
@@ -141,6 +143,7 @@
         "Name[sv]": "Nerladdningsordning",
         "Name[tr]": "İndirme Sırası",
         "Name[uk]": "Порядок отримання",
+        "Name[uz]": "Yuklab oliş tartibi",
         "Name[zh_CN]": "下载顺序",
         "Name[zh_TW]": "下載順序",
         "Version": "0.1",

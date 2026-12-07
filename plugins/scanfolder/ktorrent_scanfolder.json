@@ -40,6 +40,7 @@
                 "Name[sv]": "Joris Guisson, Ivan Vasic",
                 "Name[tr]": "Joris Guisson, Ivan Vasic",
                 "Name[uk]": "Joris Guisson, Ivan Vasic",
+                "Name[uz]": "Joris Guisson, Ivan Vasic",
                 "Name[zh_CN]": "Joris Guisson、Ivan Vasic",
                 "Name[zh_TW]": "Joris Guisson, Ivan Vasic"
             }
@@ -81,6 +82,7 @@
         "Description[sv]": "Sök igenom kataloger efter dataflödesfiler och ladda dem",
         "Description[tr]": "Klasörleri torrent dosyaları için tarayın ve bulunan dosyaları yükleyin",
         "Description[uk]": "Знайти у теках файли торентів і завантажити їх",
+        "Description[uz]": "Torrent fayllari uçun jildlarni skanerlaş va ularni yuklaş",
         "Description[zh_CN]": "扫描文件夹以加载其中的种子文件",
         "Description[zh_TW]": "掃描資料夾尋找 torrent 檔案並載入",
         "EnabledByDefault": false,
@@ -141,6 +143,7 @@
         "Name[tr]": "Klasör Tara",
         "Name[ug]": "قىسقۇچ تەكشۈر",
         "Name[uk]": "Сканувати теку",
+        "Name[uz]": "Jildni skanerlaş",
         "Name[zh_CN]": "扫描文件夹",
         "Name[zh_TW]": "掃描資料夾",
         "Version": "0.1",

@@ -40,6 +40,7 @@
                 "Name[sv]": "Lesly Weyts, Kevin Andre och Joris Guisson",
                 "Name[tr]": "Lesly Weyts, Kevin Andre ve Joris Guisson",
                 "Name[uk]": "Lesly Weyts, Kevin Andre і Joris Guisson",
+                "Name[uz]": "Lesly Weyts, Kevin Andre va Joris Guisson",
                 "Name[zh_CN]": "Lesly Weyts、Kevin Andre、Joris Guisson",
                 "Name[zh_TW]": "Lesly Weyts, Kevin Andre 與 Joris Guisson"
             }
@@ -81,6 +82,7 @@
         "Description[sv]": "Upptäck deltagare i det lokala nätverket med protokollet Zeroconf",
         "Description[tr]": "Zeroconf protokolünü kullanarak yerel ağdaki paylaşımcıları bulun",
         "Description[uk]": "Виявляє вузли у локальній мережі за допомогою протоколу Zeroconf",
+        "Description[uz]": "Zeroconf protokoli yordamida mahalliy tarmoqdagi tengdoşlarni topiş",
         "Description[zh_CN]": "通过 zeroconf 协议在本地网络探索对等点",
         "Description[zh_TW]": "使用 zeroconf 協定尋找本地網路上的端點",
         "EnabledByDefault": false,
@@ -140,6 +142,7 @@
         "Name[sv]": "Zeroconf",
         "Name[tr]": "ZeroConf",
         "Name[uk]": "Zeroconf",
+        "Name[uz]": "Zeroconf",
         "Name[zh_CN]": "Zeroconf",
         "Name[zh_TW]": "ZeroConf",
         "Version": "0.1",
