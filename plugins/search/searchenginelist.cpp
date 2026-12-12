@@ -144,8 +144,9 @@ void SearchEngineList::openSearchDownloadJobFinished(KJob *j)
             delete se;
             bt::Delete(osdj->directory(), true);
         } else {
+            beginInsertRows({}, rowCount({}), rowCount({}));
             engines.append(se);
-            insertRow(engines.count() - 1);
+            endInsertRows();
         }
     } else {
         bt::Delete(osdj->directory(), true);
@@ -190,8 +191,9 @@ void SearchEngineList::addEngine(const QString &dir, const QString &url)
         throw bt::Error(i18n("Failed to parse %1", dir + QStringLiteral("opensearch.xml")));
     }
 
+    beginInsertRows({}, rowCount({}), rowCount({}));
     engines.append(se);
-    insertRow(engines.count() - 1);
+    endInsertRows();
 }
 
 void SearchEngineList::removeEngines(const QModelIndexList &sel)
@@ -334,14 +336,6 @@ QVariant SearchEngineList::data(const QModelIndex &index, int role) const
     }
 
     return QVariant();
-}
-
-bool SearchEngineList::insertRows(int row, int count, const QModelIndex &parent)
-{
-    Q_UNUSED(parent);
-    beginInsertRows(QModelIndex(), row, row + count - 1);
-    endInsertRows();
-    return true;
 }
 
 bool SearchEngineList::removeRows(int row, int count, const QModelIndex &parent)
