@@ -315,7 +315,7 @@ int SearchEngineList::rowCount(const QModelIndex &parent) const
 
 QVariant SearchEngineList::data(const QModelIndex &index, int role) const
 {
-    if (!index.isValid()) {
+    if (!checkIndex(index, CheckIndexOption::IndexIsValid | CheckIndexOption::ParentIsInvalid)) {
         return QVariant();
     }
 
