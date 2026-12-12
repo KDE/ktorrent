@@ -216,10 +216,7 @@ void SearchEngineList::removeEngines(const QModelIndexList &sel)
 
 void SearchEngineList::removeAllEngines()
 {
-    beginResetModel();
-    removeRows(0, engines.count(), QModelIndex());
-    engines.clear();
-    endResetModel();
+    removeRows(0, rowCount({}), {});
 }
 
 void SearchEngineList::addDefaults()
