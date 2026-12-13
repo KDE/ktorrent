@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 03:03+0000\n"
+"POT-Creation-Date: 2026-12-13 03:42+0000\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -3521,7 +3521,7 @@ msgstr ""
 "使用拖放或右侧的上移和下移按钮来更改顺序。"
 
 #: ktorrent/tools/queuemanagerwidget.cpp:52
-#: plugins/search/searchactivity.cpp:65 plugins/search/webview.cpp:114
+#: plugins/search/searchactivity.cpp:65 plugins/search/webview.cpp:116
 #, kde-format
 msgid "Search"
 msgstr "搜索"
@@ -7210,28 +7210,28 @@ msgstr "下载种子"
 msgid "Download"
 msgstr "下载"
 
-#: plugins/search/webview.cpp:110
+#: plugins/search/webview.cpp:112
 #, kde-format
 msgid "Home"
 msgstr "主页"
 
-#: plugins/search/webview.cpp:111
+#: plugins/search/webview.cpp:113
 #, kde-format
 msgid "KTorrent"
 msgstr "KTorrent"
 
-#: plugins/search/webview.cpp:112
+#: plugins/search/webview.cpp:114
 #, kde-format
 msgctxt "KDE 4 tag line, see http://kde.org/img/kde40.png"
 msgid "Be free."
 msgstr "畅游世界."
 
-#: plugins/search/webview.cpp:113
+#: plugins/search/webview.cpp:115
 #, kde-format
 msgid "Search the web for torrents."
 msgstr "从网络搜索种子。"
 
-#: plugins/search/webview.cpp:151
+#: plugins/search/webview.cpp:153
 #, kde-format
 msgid "Save %1 to"
 msgstr "保存 %1 到"
@@ -8670,17 +8670,17 @@ msgstr "移除过滤器"
 msgid "Default UPnP device to use"
 msgstr "默认使用的 UPnP 设备"
 
-#: plugins/upnp/routermodel.cpp:60
+#: plugins/upnp/routermodel.cpp:61
 #, kde-format
 msgid "Device"
 msgstr "设备"
 
-#: plugins/upnp/routermodel.cpp:62
+#: plugins/upnp/routermodel.cpp:63
 #, kde-format
 msgid "Ports Forwarded"
 msgstr "已转发的端口"
 
-#: plugins/upnp/routermodel.cpp:108
+#: plugins/upnp/routermodel.cpp:109
 #, kde-format
 msgid ""
 "Model Name: <b>%1</b><br/>Manufacturer: <b>%2</b><br/>Model Description: <b>"

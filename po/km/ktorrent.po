@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 03:03+0000\n"
+"POT-Creation-Date: 2026-12-13 03:42+0000\n"
 "PO-Revision-Date: 2012-07-04 08:46+0700\n"
 "Last-Translator: Sophea <sophea@khmeros.info>\n"
 "Language-Team: Khmer <>\n"
@@ -3635,7 +3635,7 @@ msgstr ""
 "ប្រើ​អូស និង​ទម្លាក់​ ឬ​ផ្លាស់ទី​ប៊ូតុង​ឡើងលើ និងចុះក្រោម​នៅ​ខាង​ស្ដាំ​​ដើម្បី​ផ្លាស់ប្ដូរ​លំដាប់ ។"
 
 #: ktorrent/tools/queuemanagerwidget.cpp:52
-#: plugins/search/searchactivity.cpp:65 plugins/search/webview.cpp:114
+#: plugins/search/searchactivity.cpp:65 plugins/search/webview.cpp:116
 #, kde-format
 msgid "Search"
 msgstr "ស្វែងរក"
@@ -7431,28 +7431,28 @@ msgstr "ទាញយក Torrent"
 msgid "Download"
 msgstr "ទាញយក"
 
-#: plugins/search/webview.cpp:110
+#: plugins/search/webview.cpp:112
 #, kde-format
 msgid "Home"
 msgstr "ផ្ទះ​"
 
-#: plugins/search/webview.cpp:111
+#: plugins/search/webview.cpp:113
 #, kde-format
 msgid "KTorrent"
 msgstr "KTorrent"
 
-#: plugins/search/webview.cpp:112
+#: plugins/search/webview.cpp:114
 #, kde-format
 msgctxt "KDE 4 tag line, see http://kde.org/img/kde40.png"
 msgid "Be free."
 msgstr "ឥតគិតថ្លៃ​ ។"
 
-#: plugins/search/webview.cpp:113
+#: plugins/search/webview.cpp:115
 #, kde-format
 msgid "Search the web for torrents."
 msgstr "ស្វែង​រក​បណ្ដាញ​សម្រាប់​ torrents ។"
 
-#: plugins/search/webview.cpp:151
+#: plugins/search/webview.cpp:153
 #, kde-format
 msgid "Save %1 to"
 msgstr "រក្សាទុក %1 ទៅ"
@@ -8944,17 +8944,17 @@ msgstr "យក​តម្រង​ចេញ"
 msgid "Default UPnP device to use"
 msgstr "ឧបករណ៍ UPnP លំនាំ​ដើម​ដែល​ត្រូវ​ប្រើ"
 
-#: plugins/upnp/routermodel.cpp:60
+#: plugins/upnp/routermodel.cpp:61
 #, kde-format
 msgid "Device"
 msgstr "ឧបករណ៍"
 
-#: plugins/upnp/routermodel.cpp:62
+#: plugins/upnp/routermodel.cpp:63
 #, kde-format
 msgid "Ports Forwarded"
 msgstr "ច្រក​ដែល​បាន​បញ្ជូន​បន្ត"
 
-#: plugins/upnp/routermodel.cpp:108
+#: plugins/upnp/routermodel.cpp:109
 #, kde-format
 msgid ""
 "Model Name: <b>%1</b><br/>Manufacturer: <b>%2</b><br/>Model Description: <b>"

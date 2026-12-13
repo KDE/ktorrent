@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 03:03+0000\n"
+"POT-Creation-Date: 2026-12-13 03:42+0000\n"
 "PO-Revision-Date: 2026-11-11 22:57+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -3663,7 +3663,7 @@ msgstr ""
 "Используйте перетаскивание или кнопки «Вверх» и «Вниз» для изменения порядка."
 
 #: ktorrent/tools/queuemanagerwidget.cpp:52
-#: plugins/search/searchactivity.cpp:65 plugins/search/webview.cpp:114
+#: plugins/search/searchactivity.cpp:65 plugins/search/webview.cpp:116
 #, kde-format
 msgid "Search"
 msgstr "Поиск"
@@ -7422,28 +7422,28 @@ msgstr "Загрузить торрент"
 msgid "Download"
 msgstr "Загрузка"
 
-#: plugins/search/webview.cpp:110
+#: plugins/search/webview.cpp:112
 #, kde-format
 msgid "Home"
 msgstr "Домашняя папка"
 
-#: plugins/search/webview.cpp:111
+#: plugins/search/webview.cpp:113
 #, kde-format
 msgid "KTorrent"
 msgstr "KTorrent"
 
-#: plugins/search/webview.cpp:112
+#: plugins/search/webview.cpp:114
 #, kde-format
 msgctxt "KDE 4 tag line, see http://kde.org/img/kde40.png"
 msgid "Be free."
 msgstr "Будьте свободными!"
 
-#: plugins/search/webview.cpp:113
+#: plugins/search/webview.cpp:115
 #, kde-format
 msgid "Search the web for torrents."
 msgstr "Поиск торрентов в сети."
 
-#: plugins/search/webview.cpp:151
+#: plugins/search/webview.cpp:153
 #, kde-format
 msgid "Save %1 to"
 msgstr "Выбор папки для сохранения %1"
@@ -8915,17 +8915,17 @@ msgstr "Удалить фильтр"
 msgid "Default UPnP device to use"
 msgstr "Устройство UPnP по умолчанию"
 
-#: plugins/upnp/routermodel.cpp:60
+#: plugins/upnp/routermodel.cpp:61
 #, kde-format
 msgid "Device"
 msgstr "Устройство"
 
-#: plugins/upnp/routermodel.cpp:62
+#: plugins/upnp/routermodel.cpp:63
 #, kde-format
 msgid "Ports Forwarded"
 msgstr "Перенаправленные порты"
 
-#: plugins/upnp/routermodel.cpp:108
+#: plugins/upnp/routermodel.cpp:109
 #, kde-format
 msgid ""
 "Model Name: <b>%1</b><br/>Manufacturer: <b>%2</b><br/>Model Description: <b>"

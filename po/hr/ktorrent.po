@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 03:03+0000\n"
+"POT-Creation-Date: 2026-12-13 03:42+0000\n"
 "PO-Revision-Date: 2011-06-28 12:49+0200\n"
 "Last-Translator: Marko Dimjašević <marko@dimjasevic.net>\n"
 "Language-Team: Croatian <kde-croatia-list@lists.sourceforge.net>\n"
@@ -3433,7 +3433,7 @@ msgid ""
 msgstr ""
 
 #: ktorrent/tools/queuemanagerwidget.cpp:52
-#: plugins/search/searchactivity.cpp:65 plugins/search/webview.cpp:114
+#: plugins/search/searchactivity.cpp:65 plugins/search/webview.cpp:116
 #, kde-format
 msgid "Search"
 msgstr ""
@@ -7090,30 +7090,30 @@ msgstr ""
 msgid "Download"
 msgstr "Preuzimanje"
 
-#: plugins/search/webview.cpp:110
+#: plugins/search/webview.cpp:112
 #, kde-format
 msgid "Home"
 msgstr ""
 
 # pmap: =/nom=KTorrent/gen=KTorrenta/dat=KTorrentu/
 # pmap: =/aku=KTorrent/lok=KTorrentu/ins=KTorrentom/_r=m/_b=j/
-#: plugins/search/webview.cpp:111
+#: plugins/search/webview.cpp:113
 #, kde-format
 msgid "KTorrent"
 msgstr "KTorrent"
 
-#: plugins/search/webview.cpp:112
+#: plugins/search/webview.cpp:114
 #, kde-format
 msgctxt "KDE 4 tag line, see http://kde.org/img/kde40.png"
 msgid "Be free."
 msgstr ""
 
-#: plugins/search/webview.cpp:113
+#: plugins/search/webview.cpp:115
 #, kde-format
 msgid "Search the web for torrents."
 msgstr ""
 
-#: plugins/search/webview.cpp:151
+#: plugins/search/webview.cpp:153
 #, kde-format
 msgid "Save %1 to"
 msgstr ""
@@ -8481,17 +8481,17 @@ msgstr ""
 msgid "Default UPnP device to use"
 msgstr ""
 
-#: plugins/upnp/routermodel.cpp:60
+#: plugins/upnp/routermodel.cpp:61
 #, kde-format
 msgid "Device"
 msgstr ""
 
-#: plugins/upnp/routermodel.cpp:62
+#: plugins/upnp/routermodel.cpp:63
 #, kde-format
 msgid "Ports Forwarded"
 msgstr ""
 
-#: plugins/upnp/routermodel.cpp:108
+#: plugins/upnp/routermodel.cpp:109
 #, kde-format
 msgid ""
 "Model Name: <b>%1</b><br/>Manufacturer: <b>%2</b><br/>Model Description: <b>"
