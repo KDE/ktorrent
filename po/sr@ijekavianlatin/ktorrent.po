@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 01:04+0000\n"
+"POT-Creation-Date: 2026-12-13 01:13+0000\n"
 "PO-Revision-Date: 2026-10-07 11:45+0200\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -3633,7 +3633,7 @@ msgstr ""
 "Redoslijed mijenjajte prevlačenjem ili dugmadima gore‑dolje desno."
 
 #: ktorrent/tools/queuemanagerwidget.cpp:52
-#: plugins/search/searchactivity.cpp:65 plugins/search/webview.cpp:114
+#: plugins/search/searchactivity.cpp:65 plugins/search/webview.cpp:111
 #, kde-format
 msgid "Search"
 msgstr "Traži"
@@ -7439,28 +7439,28 @@ msgid "Download"
 msgstr "Preuzimanje"
 
 # >> @title start page for search
-#: plugins/search/webview.cpp:110
+#: plugins/search/webview.cpp:107
 #, kde-format
 msgid "Home"
 msgstr "Početak"
 
-#: plugins/search/webview.cpp:111
+#: plugins/search/webview.cpp:108
 #, kde-format
 msgid "KTorrent"
 msgstr "KTorrent"
 
-#: plugins/search/webview.cpp:112
+#: plugins/search/webview.cpp:109
 #, kde-format
 msgctxt "KDE 4 tag line, see http://kde.org/img/kde40.png"
 msgid "Be free."
 msgstr "Ka slobodi."
 
-#: plugins/search/webview.cpp:113
+#: plugins/search/webview.cpp:110
 #, kde-format
 msgid "Search the web for torrents."
 msgstr "Traženje torenata na Webu."
 
-#: plugins/search/webview.cpp:151
+#: plugins/search/webview.cpp:148
 #, kde-format
 msgid "Save %1 to"
 msgstr "Sačuvaj %1 u"
@@ -8898,18 +8898,18 @@ msgid "Default UPnP device to use"
 msgstr "Željeni podrazumijevani UPnP uređaj"
 
 # >> @title:column
-#: plugins/upnp/routermodel.cpp:60
+#: plugins/upnp/routermodel.cpp:61
 #, kde-format
 msgid "Device"
 msgstr "uređaj"
 
 # >> @title:column
-#: plugins/upnp/routermodel.cpp:62
+#: plugins/upnp/routermodel.cpp:63
 #, kde-format
 msgid "Ports Forwarded"
 msgstr "proslijeđeni portovi"
 
-#: plugins/upnp/routermodel.cpp:108
+#: plugins/upnp/routermodel.cpp:109
 #, kde-format
 msgid ""
 "Model Name: <b>%1</b><br/>Manufacturer: <b>%2</b><br/>Model Description: <b>"

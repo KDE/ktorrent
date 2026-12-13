@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-05 01:04+0000\n"
+"POT-Creation-Date: 2026-12-13 01:13+0000\n"
 "PO-Revision-Date: 2024-09-19 17:43+0300\n"
 "Last-Translator: Antonis Geralis <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -3723,7 +3723,7 @@ msgstr ""
 "δεξιά για να τροποποιήσετε τη σειρά."
 
 #: ktorrent/tools/queuemanagerwidget.cpp:52
-#: plugins/search/searchactivity.cpp:65 plugins/search/webview.cpp:114
+#: plugins/search/searchactivity.cpp:65 plugins/search/webview.cpp:111
 #, kde-format
 msgid "Search"
 msgstr "Αναζήτηση"
@@ -7560,28 +7560,28 @@ msgstr "Λήψη torrent"
 msgid "Download"
 msgstr "Λήψη"
 
-#: plugins/search/webview.cpp:110
+#: plugins/search/webview.cpp:107
 #, kde-format
 msgid "Home"
 msgstr "Αρχική"
 
-#: plugins/search/webview.cpp:111
+#: plugins/search/webview.cpp:108
 #, kde-format
 msgid "KTorrent"
 msgstr "KTorrent"
 
-#: plugins/search/webview.cpp:112
+#: plugins/search/webview.cpp:109
 #, kde-format
 msgctxt "KDE 4 tag line, see http://kde.org/img/kde40.png"
 msgid "Be free."
 msgstr "Ελευθερωθείτε."
 
-#: plugins/search/webview.cpp:113
+#: plugins/search/webview.cpp:110
 #, kde-format
 msgid "Search the web for torrents."
 msgstr "αναζήτηση στον ιστό για torrent."
 
-#: plugins/search/webview.cpp:151
+#: plugins/search/webview.cpp:148
 #, kde-format
 msgid "Save %1 to"
 msgstr "Αποθήκευση %1 στο"
@@ -9049,17 +9049,17 @@ msgstr "Αφαίρεση φίλτρου"
 msgid "Default UPnP device to use"
 msgstr "Προκαθορισμένη UPnP συσκευή για χρήση"
 
-#: plugins/upnp/routermodel.cpp:60
+#: plugins/upnp/routermodel.cpp:61
 #, kde-format
 msgid "Device"
 msgstr "Συσκευή"
 
-#: plugins/upnp/routermodel.cpp:62
+#: plugins/upnp/routermodel.cpp:63
 #, kde-format
 msgid "Ports Forwarded"
 msgstr "Προωθημένες θύρες"
 
-#: plugins/upnp/routermodel.cpp:108
+#: plugins/upnp/routermodel.cpp:109
 #, kde-format
 msgid ""
 "Model Name: <b>%1</b><br/>Manufacturer: <b>%2</b><br/>Model Description: <b>"
