@@ -10,13 +10,14 @@
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # Einars Sprugis <einars8@gmail.com>, 2010.
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 01:13+0000\n"
-"PO-Revision-Date: 2025-11-11 18:47+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-13 10:31+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -739,7 +740,7 @@ msgid ""
 "reachable."
 msgstr ""
 "Pārbaudiet, vai ir sasniedzama adrese, kas ir norādīta „Iestatījumi“ → "
-"„Paplašināti“ → „Sekotāju saraksts“."
+"„Papildu“ → „Sekotāju saraksts“."
 
 #: ktorrent/dialogs/pastedialog.cpp:137
 #: ktorrent/dialogs/torrentcreatordlg.cpp:241 ktorrent/gui.cpp:322
@@ -1247,7 +1248,7 @@ msgstr ""
 #: ktorrent/groups/grouppolicydlg.ui:163
 #, kde-format
 msgid "Apply settings only for newly opened or created torrents"
-msgstr "Pielietot iestatījumus tikai jauniem torentiem"
+msgstr "Lietot iestatījumus tikai jauniem torentiem"
 
 #: ktorrent/groups/groupswitcher.cpp:44
 #, kde-format
@@ -1380,8 +1381,8 @@ msgid ""
 "ranges like '200.10.10.0-200.10.10.40'."
 msgstr ""
 "Nederīga IP adrese <b>%1</b>. Tā jāievada formā „XXX.XXX.XXX.XXX“.<br/><br/"
-">Varat izmantot aizstājzīmes, piemēram, „127.0.0.*“ vai norādīt diapazonus, "
-"piemēram, „200.10.10.0—200.10.10.40“."
+">Varat izmantot aizstājējzīmes, piemēram, „127.0.0.*“ vai norādīt "
+"diapazonus, piemēram, „200.10.10.0—200.10.10.40“."
 
 #: ktorrent/ipfilterwidget.cpp:119
 #, kde-format
@@ -1421,7 +1422,7 @@ msgid ""
 msgstr ""
 "IP adreses jāievada formā „XXX.XXX.XXX.XXX“.\n"
 "                                        \n"
-"Varat izmantot aizstājzīmes, piemēram, „127.0.0.*“, vai arī norādīt "
+"Varat izmantot aizstājējzīmes, piemēram, „127.0.0.*“, vai arī norādīt "
 "diapazonus, piemēram, „200.10.10.0—200.10.10.40“."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_clear)
@@ -1486,7 +1487,7 @@ msgstr "Skats"
 #: ktorrent/pref/networkpref.ui:160
 #, kde-format
 msgid "Advanced"
-msgstr "Paplašināti"
+msgstr "Papildu"
 
 #. i18n: ectx: Menu (OpenDirMenu)
 #: ktorrent/kttorrentactivityui.rc:63 ktorrent/view/view.cpp:243
@@ -2045,7 +2046,7 @@ msgid ""
 "Enable logging to standard output. Requires --enable-logging to be specified "
 "as well."
 msgstr ""
-"Ieslēgt žurnālēšanu standarta izvadei. Nepieciešamas norādīt arī „--enable-"
+"Ieslēgt žurnalēšanu standarta izvadei. Nepieciešams norādīt arī „--enable-"
 "logging“."
 
 #: ktorrent/main.cpp:182
@@ -3699,7 +3700,7 @@ msgstr "Rādīt visus nerindotos torentus"
 #: ktorrent/torrentactivity.cpp:93
 #, kde-format
 msgid "Widget to manage the torrent queue"
-msgstr "Logdaļa torentu rindas pārvaldībai"
+msgstr "Logrīks torentu rindas pārvaldībai"
 
 #: ktorrent/torrentactivity.cpp:96
 #, kde-format
@@ -5587,7 +5588,7 @@ msgstr "Ieslēgt sekvenciālās lejupielādes režīmu"
 #: plugins/infowidget/iwprefpage.cpp:12
 #, kde-format
 msgid "Info Widget"
-msgstr "Informatīvā logdaļa"
+msgstr "Informācijas logrīks"
 
 #: plugins/infowidget/infowidgetplugin.cpp:57
 #, kde-format
@@ -5668,7 +5669,7 @@ msgstr "Pēdējais"
 #, kde-format
 msgctxt "Download Normal (not as first or last)"
 msgid "Normal"
-msgstr "Normāli"
+msgstr "Parasti"
 
 #: plugins/infowidget/iwfilelistmodel.cpp:146
 #: plugins/infowidget/iwfilelistmodel.cpp:167
@@ -5709,7 +5710,7 @@ msgstr "%1 %"
 #, kde-format
 msgctxt "Download normally(not as first or last)"
 msgid "Normal"
-msgstr "Normāli"
+msgstr "Parasti"
 
 #: plugins/infowidget/iwfiletreemodel.cpp:169
 #, kde-format
@@ -6072,7 +6073,7 @@ msgstr "Vidējais augšupielādes ātrums:"
 #: plugins/infowidget/statustab.ui:123
 #, kde-format
 msgid "Info hash:"
-msgstr "Informācijas jaucējkods:"
+msgstr "Informācijas jaucējvērtība:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: plugins/infowidget/statustab.ui:188
@@ -6317,15 +6318,13 @@ msgstr ""
 "atrast bloķēšanas sarakstu"
 
 #: plugins/ipfilter/ipblockingprefpage.cpp:28
-#, fuzzy, kde-format
-#| msgid " day"
-#| msgid_plural " days"
+#, kde-format
 msgctxt "@item %v is a number of days"
 msgid "%v day"
 msgid_plural "%v days"
-msgstr[0] " diena"
-msgstr[1] " dienas"
-msgstr[2] " dienu"
+msgstr[0] "%v diena"
+msgstr[1] "%v dienas"
+msgstr[2] "%v dienu"
 
 #: plugins/ipfilter/ipblockingprefpage.cpp:51
 #: plugins/ipfilter/ipblockingprefpage.cpp:73
@@ -6581,7 +6580,7 @@ msgstr "Formatēt žurnāla izvadu"
 #: plugins/logviewer/logprefwidget.ui:54
 #, kde-format
 msgid "Log widget position:"
-msgstr "Žurnāla logdaļas pozīcija:"
+msgstr "Žurnāla logrīka pozīcija:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ScanForLostFilesWidgetPosition)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_logWidgetPosition)
@@ -6597,7 +6596,7 @@ msgstr "Atsevišķa aktivitāte"
 #: plugins/scanforlostfiles/scanforlostfilesprefpage.ui:38
 #, kde-format
 msgid "Dockable widget"
-msgstr "Piestiprināma logdaļa"
+msgstr "Piestiprināms logrīks"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ScanForLostFilesWidgetPosition)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_logWidgetPosition)
@@ -6852,7 +6851,7 @@ msgstr "Pievienot datnes"
 #: plugins/mediaplayer/playlistwidget.cpp:41
 #, kde-format
 msgid "Clear Playlist"
-msgstr "Notīrīt repertuāru"
+msgstr "Notīrīt atskaņošanas sarakstu"
 
 #: plugins/mediaplayer/mediaplayeractivity.cpp:134
 #, kde-format
@@ -7077,7 +7076,7 @@ msgstr "Skenēt pazaudētās datnes"
 #: plugins/scanforlostfiles/scanforlostfilesprefpage.ui:19
 #, kde-format
 msgid "Widget position:"
-msgstr "Logdaļas novietojums:"
+msgstr "Logrīka novietojums:"
 
 #: plugins/scanforlostfiles/scanforlostfileswidget.cpp:29
 #, kde-format
@@ -7344,7 +7343,7 @@ msgid ""
 "by the thing you are searching for."
 msgstr ""
 "„%1“ neatbalsta „Opensearch“. Jums pašrocīgi jāievada meklēšanas adrese. Šī "
-"adrese satur {searchTerms}, ko „KTorrent“ aizvietos ar meklēto tekstu."
+"adrese satur {searchTerms}, ko „KTorrent“ aizstās ar meklēto tekstu."
 
 #: plugins/search/searchprefpage.cpp:129
 #, kde-format
@@ -7425,10 +7424,9 @@ msgstr "Konfigurēt izslēgšanu"
 
 #: plugins/shutdown/shutdowndlg.cpp:26 plugins/shutdown/shutdownplugin.cpp:132
 #: plugins/shutdown/shutdownruleset.cpp:251
-#, fuzzy, kde-format
-#| msgid "BitTorrent"
+#, kde-format
 msgid "Quit KTorrent"
-msgstr "BitTorrent"
+msgstr "Iziet no „KTorrent“"
 
 #: plugins/shutdown/shutdowndlg.cpp:28 plugins/shutdown/shutdownplugin.cpp:140
 #: plugins/shutdown/shutdownruleset.cpp:257
@@ -7807,7 +7805,7 @@ msgstr "Rādīt fona režģi"
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Widget type:"
-msgstr "Logdaļas tips:"
+msgstr "Logrīka tips:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_WidgetType)
 #: plugins/stats/DisplaySettings.ui:940
@@ -8106,7 +8104,7 @@ msgstr "Rādīt fonā neglītu pelēku režģi?"
 #: plugins/stats/ktstatsplugin.kcfg:175
 #, kde-format
 msgid "Type of widget used for chart drawing"
-msgstr "Grafiku zīmēšanai izmantojamais logdaļas tips"
+msgstr "Grafiku zīmēšanai izmantojamais logrīka tips"
 
 #. i18n: ectx: property (title), widget (QGroupBox, UpdateGbw)
 #: plugins/stats/Settings.ui:19
@@ -8319,13 +8317,14 @@ msgid "<b>OK</b>"
 msgstr "<b>Kārtībā</b>"
 
 #: plugins/syndication/feedwidget.cpp:230
-#, fuzzy, kde-format
-#| msgid "Last updated:"
+#, kde-format
 msgctxt "@info:label, %1 is the date-time an RSS feed was updated"
 msgid ""
 "Last Updated:\n"
 "%1"
-msgstr "Pēdējoreiz atjaunināts:"
+msgstr ""
+"Pēdējoreiz atjaunināts:\n"
+"%1"
 
 #: plugins/syndication/feedwidget.cpp:235
 #, kde-format
@@ -8343,10 +8342,9 @@ msgid "<b>Downloading</b>"
 msgstr "<b>Lejupielādē</b>"
 
 #: plugins/syndication/feedwidget.cpp:244
-#, fuzzy, kde-format
-#| msgid "<b>%1</b>"
+#, kde-format
 msgid "<b>Queued</b>"
-msgstr "<b>%1</b>"
+msgstr "<b>Rindā</b>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: plugins/syndication/feedwidget.ui:65
@@ -8382,7 +8380,7 @@ msgstr " minūtes"
 #: plugins/syndication/feedwidget.ui:160
 #, kde-format
 msgid "Last successful update of the selected feed"
-msgstr ""
+msgstr "Atlasītās barotnes pēdējā veiksmīgā atjaunināšana"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_cookies)
 #: plugins/syndication/feedwidget.ui:183
@@ -8552,7 +8550,7 @@ msgid ""
 "By default strings will use wildcard matching. If you want to use regular "
 "expressions, this needs to be enabled."
 msgstr ""
-"Pēc noklusējuma virknes izmantos aizstājzīmju meklēšanu. Ja vēlaties "
+"Pēc noklusējuma virknes izmantos aizstājējzīmju meklēšanu. Ja vēlaties "
 "izmantot regulārās izteiksmes, tās jāieslēdz."
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_reg_exp_syntax)
