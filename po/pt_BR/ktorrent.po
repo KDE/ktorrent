@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:13+0000\n"
+"POT-Creation-Date: 2026-12-17 01:00+0000\n"
 "PO-Revision-Date: 2026-08-15 08:10-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -580,7 +580,7 @@ msgstr "Não foi possível carregar o arquivo torrent: %1"
 
 #: ktorrent/dialogs/importdialog.cpp:258 plugins/ipfilter/convertthread.cpp:55
 #: plugins/ipfilter/convertthread.cpp:143
-#: plugins/search/searchenginelist.cpp:164
+#: plugins/search/searchenginelist.cpp:165
 #, kde-format
 msgid "Cannot open %1: %2"
 msgstr "Não foi possível abrir %1: %2"
@@ -7270,12 +7270,12 @@ msgstr "Pesquisar"
 msgid "Search for %1"
 msgstr "Pesquisar por %1"
 
-#: plugins/search/searchenginelist.cpp:190
+#: plugins/search/searchenginelist.cpp:191
 #, kde-format
 msgid "Failed to parse %1"
 msgstr "Falha ao analisar %1"
 
-#: plugins/search/searchenginelist.cpp:333
+#: plugins/search/searchenginelist.cpp:332
 #, kde-format
 msgid "URL: <b>%1</b>"
 msgstr "URL: <b>%1</b>"

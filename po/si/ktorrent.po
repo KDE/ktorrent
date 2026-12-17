@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:13+0000\n"
+"POT-Creation-Date: 2026-12-17 01:00+0000\n"
 "PO-Revision-Date: 2011-11-15 16:23+0530\n"
 "Last-Translator: Danishka Navin <danishka@gmail.com>\n"
 "Language-Team: Sinhala <info@hantha.org>\n"
@@ -535,7 +535,7 @@ msgstr "ටොරෙන්ට් ගොනුව පූර්ණය කල න�
 
 #: ktorrent/dialogs/importdialog.cpp:258 plugins/ipfilter/convertthread.cpp:55
 #: plugins/ipfilter/convertthread.cpp:143
-#: plugins/search/searchenginelist.cpp:164
+#: plugins/search/searchenginelist.cpp:165
 #, kde-format
 msgid "Cannot open %1: %2"
 msgstr "%1 විවෘත කල නොහැක: %2"
@@ -7079,12 +7079,12 @@ msgstr "සොයන්න"
 msgid "Search for %1"
 msgstr "%1 සඳහා සොයන්න"
 
-#: plugins/search/searchenginelist.cpp:190
+#: plugins/search/searchenginelist.cpp:191
 #, kde-format
 msgid "Failed to parse %1"
 msgstr "%1 වරනය අසාර්ථක විය"
 
-#: plugins/search/searchenginelist.cpp:333
+#: plugins/search/searchenginelist.cpp:332
 #, kde-format
 msgid "URL: <b>%1</b>"
 msgstr "URL: <b>%1</b>"

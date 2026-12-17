@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KTorrent 3.1\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:13+0000\n"
+"POT-Creation-Date: 2026-12-17 01:00+0000\n"
 "PO-Revision-Date: 2026-06-18 21:51+0200\n"
 "Last-Translator: Kristof Kiszel <ulysses@fsf.hu>\n"
 "Language-Team: Hungarian <kde-l10n-hu@kde.org>\n"
@@ -567,7 +567,7 @@ msgstr "Nem sikerült betölteni a torrentfájlt: %1"
 
 #: ktorrent/dialogs/importdialog.cpp:258 plugins/ipfilter/convertthread.cpp:55
 #: plugins/ipfilter/convertthread.cpp:143
-#: plugins/search/searchenginelist.cpp:164
+#: plugins/search/searchenginelist.cpp:165
 #, kde-format
 msgid "Cannot open %1: %2"
 msgstr "%1 nem nyitható meg: %2"
@@ -7212,12 +7212,12 @@ msgstr "Keresés"
 msgid "Search for %1"
 msgstr "%1 keresése"
 
-#: plugins/search/searchenginelist.cpp:190
+#: plugins/search/searchenginelist.cpp:191
 #, kde-format
 msgid "Failed to parse %1"
 msgstr "%1 feldolgozása sikertelen"
 
-#: plugins/search/searchenginelist.cpp:333
+#: plugins/search/searchenginelist.cpp:332
 #, kde-format
 msgid "URL: <b>%1</b>"
 msgstr "URL: <b>%1</b>"

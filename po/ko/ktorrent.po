@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:13+0000\n"
+"POT-Creation-Date: 2026-12-17 01:00+0000\n"
 "PO-Revision-Date: 2026-10-05 20:20+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -560,7 +560,7 @@ msgstr "다음 토렌트 파일을 불러올 수 없음: %1"
 
 #: ktorrent/dialogs/importdialog.cpp:258 plugins/ipfilter/convertthread.cpp:55
 #: plugins/ipfilter/convertthread.cpp:143
-#: plugins/search/searchenginelist.cpp:164
+#: plugins/search/searchenginelist.cpp:165
 #, kde-format
 msgid "Cannot open %1: %2"
 msgstr "%1을(를) 열 수 없음:  %2"
@@ -7124,12 +7124,12 @@ msgstr "찾기"
 msgid "Search for %1"
 msgstr "%1 검색"
 
-#: plugins/search/searchenginelist.cpp:190
+#: plugins/search/searchenginelist.cpp:191
 #, kde-format
 msgid "Failed to parse %1"
 msgstr "%1을(를) 해석할 수 없습니다."
 
-#: plugins/search/searchenginelist.cpp:333
+#: plugins/search/searchenginelist.cpp:332
 #, kde-format
 msgid "URL: <b>%1</b>"
 msgstr "URL: <b>%1</b>"

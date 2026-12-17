@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-13 01:13+0000\n"
+"POT-Creation-Date: 2026-12-17 01:00+0000\n"
 "PO-Revision-Date: 2013-08-27 05:45+0600\n"
 "Last-Translator: Sairan Kikkarin <sairan@computer.org>\n"
 "Language-Team: Kazakh <kde-i18n-doc@kde.org>\n"
@@ -566,7 +566,7 @@ msgstr "Торрент файлы жүктелмеді: %1"
 
 #: ktorrent/dialogs/importdialog.cpp:258 plugins/ipfilter/convertthread.cpp:55
 #: plugins/ipfilter/convertthread.cpp:143
-#: plugins/search/searchenginelist.cpp:164
+#: plugins/search/searchenginelist.cpp:165
 #, kde-format
 msgid "Cannot open %1: %2"
 msgstr "%1 ашылмады: %2"
@@ -7241,12 +7241,12 @@ msgstr "Іздеу"
 msgid "Search for %1"
 msgstr "%1 дегенді іздеу"
 
-#: plugins/search/searchenginelist.cpp:190
+#: plugins/search/searchenginelist.cpp:191
 #, kde-format
 msgid "Failed to parse %1"
 msgstr "%1 талдау жаңылысы"
 
-#: plugins/search/searchenginelist.cpp:333
+#: plugins/search/searchenginelist.cpp:332
 #, kde-format
 msgid "URL: <b>%1</b>"
 msgstr "URL: <b>%1</b>"
