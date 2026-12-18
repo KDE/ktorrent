@@ -375,7 +375,7 @@ QVariant PeerViewModel::headerData(int section, Qt::Orientation orientation, int
 
 QVariant PeerViewModel::data(const QModelIndex &index, int role) const
 {
-    if (!index.isValid() || index.row() >= items.count()) {
+    if (!checkIndex(index, CheckIndexOption::IndexIsValid | CheckIndexOption::ParentIsInvalid)) {
         return QVariant();
     }
 
@@ -405,7 +405,7 @@ bool PeerViewModel::removeRows(int row, int count, const QModelIndex & /*parent*
 
 bt::PeerInterface *PeerViewModel::indexToPeer(const QModelIndex &index)
 {
-    if (!index.isValid() || index.row() >= items.count()) {
+    if (!checkIndex(index, CheckIndexOption::IndexIsValid | CheckIndexOption::ParentIsInvalid)) {
         return nullptr;
     } else {
         return ((Item *)index.internalPointer())->peer;
