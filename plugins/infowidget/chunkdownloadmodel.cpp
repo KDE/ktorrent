@@ -108,8 +108,9 @@ void ChunkDownloadModel::downloadAdded(bt::ChunkDownloadInterface *cd)
     }
 
     Item *nitem = new Item(cd, files);
+    beginInsertRows({}, rowCount({}), rowCount({}));
     items.append(nitem);
-    insertRow(items.count() - 1);
+    endInsertRows();
 }
 
 void ChunkDownloadModel::downloadRemoved(bt::ChunkDownloadInterface *cd)
@@ -261,13 +262,6 @@ bool ChunkDownloadModel::removeRows(int row, int count, const QModelIndex & /*pa
     }
     items.remove(row, count);
     endRemoveRows();
-    return true;
-}
-
-bool ChunkDownloadModel::insertRows(int row, int count, const QModelIndex & /*parent*/)
-{
-    beginInsertRows(QModelIndex(), row, row + count - 1);
-    endInsertRows();
     return true;
 }
 }
