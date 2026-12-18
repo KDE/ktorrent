@@ -225,15 +225,6 @@ QVariant ChunkDownloadModel::headerData(int section, Qt::Orientation orientation
     return QVariant();
 }
 
-QModelIndex ChunkDownloadModel::index(int row, int column, const QModelIndex &parent) const
-{
-    if (!hasIndex(row, column, parent) || parent.isValid()) {
-        return QModelIndex();
-    } else {
-        return createIndex(row, column, items[row]);
-    }
-}
-
 QVariant ChunkDownloadModel::data(const QModelIndex &index, int role) const
 {
     if (!checkIndex(index, CheckIndexOption::IndexIsValid | CheckIndexOption::ParentIsInvalid)) {
