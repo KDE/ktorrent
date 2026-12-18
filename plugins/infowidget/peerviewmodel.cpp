@@ -260,15 +260,6 @@ void PeerViewModel::update()
     }
 }
 
-QModelIndex PeerViewModel::index(int row, int column, const QModelIndex &parent) const
-{
-    if (!hasIndex(row, column, parent) || parent.isValid()) {
-        return QModelIndex();
-    } else {
-        return createIndex(row, column, items[row]);
-    }
-}
-
 int PeerViewModel::rowCount(const QModelIndex &parent) const
 {
     if (parent.isValid()) {
@@ -408,7 +399,7 @@ bt::PeerInterface *PeerViewModel::indexToPeer(const QModelIndex &index)
     if (!checkIndex(index, CheckIndexOption::IndexIsValid | CheckIndexOption::ParentIsInvalid)) {
         return nullptr;
     } else {
-        return ((Item *)index.internalPointer())->peer;
+        return items[index.row()]->peer;
     }
 }
 
