@@ -49,7 +49,6 @@ public:
     QVariant headerData(int section, Qt::Orientation orientation, int role) const override;
     QVariant data(const QModelIndex &index, int role) const override;
     bool removeRows(int row, int count, const QModelIndex &parent) override;
-    bool insertRows(int row, int count, const QModelIndex &parent) override;
     QModelIndex index(int row, int column, const QModelIndex &parent = QModelIndex()) const override;
 
     bt::PeerInterface *indexToPeer(const QModelIndex &idx);

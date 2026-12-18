@@ -203,13 +203,14 @@ PeerViewModel::~PeerViewModel()
 
 void PeerViewModel::peerAdded(bt::PeerInterface *peer)
 {
+    beginInsertRows({}, rowCount({}), rowCount({}));
     items.append(new Item(peer
 #if BUILD_WITH_GEOIP
                           ,
                           geo_ip
 #endif
                           ));
-    insertRow(items.count() - 1);
+    endInsertRows();
 }
 
 void PeerViewModel::peerRemoved(bt::PeerInterface *peer)
@@ -399,13 +400,6 @@ bool PeerViewModel::removeRows(int row, int count, const QModelIndex & /*parent*
     }
     items.remove(row, count);
     endRemoveRows();
-    return true;
-}
-
-bool PeerViewModel::insertRows(int row, int count, const QModelIndex & /*parent*/)
-{
-    beginInsertRows(QModelIndex(), row, row + count - 1);
-    endInsertRows();
     return true;
 }
 
