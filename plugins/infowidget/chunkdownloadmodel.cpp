@@ -236,7 +236,7 @@ QModelIndex ChunkDownloadModel::index(int row, int column, const QModelIndex &pa
 
 QVariant ChunkDownloadModel::data(const QModelIndex &index, int role) const
 {
-    if (!index.isValid() || index.row() >= items.count() || index.row() < 0) {
+    if (!checkIndex(index, CheckIndexOption::IndexIsValid | CheckIndexOption::ParentIsInvalid)) {
         return QVariant();
     }
 
