@@ -6,6 +6,8 @@
 
 #include "chunkdownloadmodel.h"
 
+#include <QLocale>
+
 #include <KLocalizedString>
 
 #include <interfaces/chunkdownloadinterface.h>
@@ -89,25 +91,19 @@ void ChunkDownloadModel::downloadAdded(bt::ChunkDownloadInterface *cd)
 
     bt::ChunkDownloadInterface::Stats stats;
     cd->getStats(stats);
-    QString files;
-    int n = 0;
+    QStringList files;
     if (tc.data()->getStats().multi_file_torrent) {
         for (Uint32 i = 0; i < tc.data()->getNumFiles(); i++) {
             const bt::TorrentFileInterface &tf = tc.data()->getTorrentFile(i);
             if (stats.chunk_index >= tf.getFirstChunk() && stats.chunk_index <= tf.getLastChunk()) {
-                if (n > 0) {
-                    files += QStringLiteral(", ");
-                }
-
                 files += tf.getUserModifiedPath();
-                n++;
             } else if (stats.chunk_index < tf.getFirstChunk()) {
                 break;
             }
         }
     }
 
-    Item *nitem = new Item(cd, files);
+    Item *nitem = new Item(cd, QLocale{}.createSeparatedList(files));
     beginInsertRows({}, rowCount({}), rowCount({}));
     items.append(nitem);
     endInsertRows();
