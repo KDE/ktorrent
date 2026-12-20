@@ -1038,6 +1038,7 @@
       <description>
         <ul>
           <li>Fixed some minor memory leaks</li>
+          <li xml:lang="ar">أُصلحت بعض تسربات الذاكرة الطفيفة</li>
           <li xml:lang="bg">Поправени са някои малки изтичания на памет</li>
           <li xml:lang="ca">S'han corregit fuites de memòria menors</li>
           <li xml:lang="cs">Opraveny některé drobné úniky paměti</li>
@@ -1051,6 +1052,7 @@
           <li xml:lang="uk">Виправлено деякі незначні витоки пам'яті</li>
           <li xml:lang="zh-CN">修复了一些轻微内存泄漏</li>
           <li>Fixed a crash when downloading torrent data for a magnet link</li>
+          <li xml:lang="ar">أُصلح انهيار عند تنزيل بيانات التورنت لرابط مغناطيسي</li>
           <li xml:lang="bg">Поправен е срив при изтегляне на торент данни за magnet връзка</li>
           <li xml:lang="ca">S'ha corregit una fallada en baixar dades del torrent d'un enllaç magnet</li>
           <li xml:lang="cs">Opravena chyba, která způsobovala pád aplikace při stahování dat z torrentu pomocí magnetického odkazu</li>
@@ -1064,6 +1066,7 @@
           <li xml:lang="uk">Усунено аварійне завершення при отриманні даних торента для маґнет-посилання</li>
           <li xml:lang="zh-CN">修复了下载磁力链接的种子数据时可能导致的崩溃问题</li>
           <li>Fixed a crash in the Download Order dialog</li>
+          <li xml:lang="ar">أُصلح انهيار في حوار ترتيب التنزيل</li>
           <li xml:lang="bg">Коригиран е срив в диалоговия прозорец за ред на сваляне</li>
           <li xml:lang="ca">S'ha corregit una fallada en el diàleg d'Ordre de baixada</li>
           <li xml:lang="cs">Opravena chyba způsobující pád aplikace v dialogovém okně Pořadí stahování</li>
@@ -1361,6 +1364,7 @@
       <description>
         <ul>
           <li>Added a download queue manager for syndication feeds to handle sequential downloads, and retry failed downloads</li>
+          <li xml:lang="ar">أُضيف مدير قائمة انتظار تنزيل لخلاصات التغذية لمعالجة التنزيلات التسلسلية، وإعادة محاولة التنزيلات الفاشلة</li>
           <li xml:lang="bg">Added a download queue manager for syndication feeds to handle sequential downloads, and retry failed downloads</li>
           <li xml:lang="ca">S'ha afegit un gestor de la cua de baixades dels canals de sindicació per gestionar baixades seqüencials, i reintenta les baixades que fallin</li>
           <li xml:lang="cs">Přidán správce fronty stahování pro syndikační kanály, který zajišťuje postupné stahování a opakování neúspěšných stahování</li>
@@ -1374,6 +1378,7 @@
           <li xml:lang="uk">Додано керування чергою отримання даних для синдикаційних подач, що забезпечує послідовне отримання даних та повторні спроби отримання даних у разі невдачі.</li>
           <li xml:lang="zh-CN">为订阅源添加了一个下载队列管理器，用于处理顺序下载并重试失败的下载。</li>
           <li>Ported the media player plugin from Phonon to Qt Multimedia</li>
+          <li xml:lang="ar">نُقل ملحق مشغل الوسائط من Phonon إلى Qt Multimedia</li>
           <li xml:lang="bg">Приставката за медиен плеър е пренесена от Phonon към Qt Multimedia</li>
           <li xml:lang="ca">S'ha adaptat el connector del reproductor multimèdia de Phonon a Qt Multimedia</li>
           <li xml:lang="cs">Přenesen modul přehrávače médií z Phononu do Qt Multimedia</li>
@@ -1387,6 +1392,7 @@
           <li xml:lang="uk">Портовано додаток програвача мультимедійних даних з Phonon на Qt Multimedia</li>
           <li xml:lang="zh-CN">移植 Phonon 媒体播放器插件到 Qt Multimedia</li>
           <li>Added a label in the syndication plugin to show the time a feed was last updated</li>
+          <li xml:lang="ar">أُضيفت لصيقة في ملحق التغذية لإظهار وقت آخر تحديث للخلاصة</li>
           <li xml:lang="bg">Добавен е етикет в приставката за синдикация, който показва времето на последното обновяване на емисията</li>
           <li xml:lang="ca">S'ha afegit una etiqueta al connector de sindicació per a mostrar l'última vegada que s'ha actualitzat un canal</li>
           <li xml:lang="cs">Přidána značka do modulu pro syndikaci, která zobrazuje čas poslední aktualizace kanálu</li>
