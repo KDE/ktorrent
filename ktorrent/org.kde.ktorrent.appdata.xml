@@ -1042,6 +1042,7 @@
           <li xml:lang="bg">Поправени са някои малки изтичания на памет</li>
           <li xml:lang="ca">S'han corregit fuites de memòria menors</li>
           <li xml:lang="cs">Opraveny některé drobné úniky paměti</li>
+          <li xml:lang="es">Arregladas algunas pérdidas de memoria</li>
           <li xml:lang="he">תוקנו כמה דליפות זיכרון מזעריות</li>
           <li xml:lang="ka">გასწორდა რამდენიმე მცირე მეხსიერების გაჟონვა</li>
           <li xml:lang="nl">Enige kleine geheugenlekken opgelost</li>
@@ -1050,12 +1051,14 @@
           <li xml:lang="sl">Odpravljeno nekaj manjših puščanj pomnilnika</li>
           <li xml:lang="tr">Küçük bellek sızıntıları giderildi</li>
           <li xml:lang="uk">Виправлено деякі незначні витоки пам'яті</li>
+          <li xml:lang="uz">Ayrim kiçik xotira sizib çiqişlari tuzatildi</li>
           <li xml:lang="zh-CN">修复了一些轻微内存泄漏</li>
           <li>Fixed a crash when downloading torrent data for a magnet link</li>
           <li xml:lang="ar">أُصلح انهيار عند تنزيل بيانات التورنت لرابط مغناطيسي</li>
           <li xml:lang="bg">Поправен е срив при изтегляне на торент данни за magnet връзка</li>
           <li xml:lang="ca">S'ha corregit una fallada en baixar dades del torrent d'un enllaç magnet</li>
           <li xml:lang="cs">Opravena chyba, která způsobovala pád aplikace při stahování dat z torrentu pomocí magnetického odkazu</li>
+          <li xml:lang="es">Arreglado un error al descargar datos de un torrent desde un enlace magnet</li>
           <li xml:lang="he">תוקנה קריסה בעת הורדת נתוני טורנט לקישור מגנט</li>
           <li xml:lang="ka">გასწორდა ავარიული დასრულება მაგნიტური ბმულისთვის ტორენტის მონაცემების გადმოწერისას</li>
           <li xml:lang="nl">Een crash opgelost bij het downloaden van torrentgegevens voor een magnetische koppeling</li>
@@ -1064,12 +1067,14 @@
           <li xml:lang="sl">Odpravljeno sesutje pri prenosu torrent podatkov za magnetno povezavo</li>
           <li xml:lang="tr">Bir mıknatıs bağlantıdan torrent indirirken oluşan bir çökme düzeltildi.</li>
           <li xml:lang="uk">Усунено аварійне завершення при отриманні даних торента для маґнет-посилання</li>
+          <li xml:lang="uz">Magnet havola uçun torrent maʼlumotlarini yuklab olişda yuzaga keladigan işdan çiqiş tuzatildi</li>
           <li xml:lang="zh-CN">修复了下载磁力链接的种子数据时可能导致的崩溃问题</li>
           <li>Fixed a crash in the Download Order dialog</li>
           <li xml:lang="ar">أُصلح انهيار في حوار ترتيب التنزيل</li>
           <li xml:lang="bg">Коригиран е срив в диалоговия прозорец за ред на сваляне</li>
           <li xml:lang="ca">S'ha corregit una fallada en el diàleg d'Ordre de baixada</li>
           <li xml:lang="cs">Opravena chyba způsobující pád aplikace v dialogovém okně Pořadí stahování</li>
+          <li xml:lang="es">Arreglado un cuelgue en el diálogo del orden de las descargas</li>
           <li xml:lang="he">תוקנה קריסה בחלונית סדר ההורדות</li>
           <li xml:lang="ka">გასწორდა ავარიული დასრულება გადმოწერის მიმდევრობის დიალოგში</li>
           <li xml:lang="nl">Een crash opgelost in het dialoogvenster Download-opdracht</li>
@@ -1078,6 +1083,7 @@
           <li xml:lang="sl">Odpravljena je bila zrušitev v pogovornem oknu za vrstni red prenosov</li>
           <li xml:lang="tr">İndirme Sırası iletişim kutusunda oluşan bir çökme düzeltildi.</li>
           <li xml:lang="uk">Усунено аварійне завершення роботи у вікні порядку отримання даних</li>
+          <li xml:lang="uz">Yuklab oliş tartibi oynasida yuzaga keladigan işdan çiqiş tuzatildi</li>
           <li xml:lang="zh-CN">修复了“下载顺序”对话框中的崩溃问题</li>
         </ul>
       </description>
@@ -1368,6 +1374,7 @@
           <li xml:lang="bg">Added a download queue manager for syndication feeds to handle sequential downloads, and retry failed downloads</li>
           <li xml:lang="ca">S'ha afegit un gestor de la cua de baixades dels canals de sindicació per gestionar baixades seqüencials, i reintenta les baixades que fallin</li>
           <li xml:lang="cs">Přidán správce fronty stahování pro syndikační kanály, který zajišťuje postupné stahování a opakování neúspěšných stahování</li>
+          <li xml:lang="es">Añadido un gestor de la cola de descargas para canales de sindicación para administrar las descargas secuenciales y reintentar descargas fallidas</li>
           <li xml:lang="he">נוסף מנהול תורי הורדה לערוצי סנכרון כדי לטפל בהורדות רציפות ולנסות מחדש הורדות שנכשלו</li>
           <li xml:lang="ka">დაემატა გადმოწერის რიგის მმართველი სინდიკაციის ლენტებისთვის მიმდევრობითი გადმოწერებისთვის და ჩავარდნილი გადმოწერების თავიდან გასაშვებად</li>
           <li xml:lang="nl">Een beheerder voor downloadwachtrijen toegevoegd voor syndicatiefeeds, om downloads opeenvolgend te verwerken en mislukte downloads opnieuw te proberen.</li>
@@ -1376,12 +1383,14 @@
           <li xml:lang="sl">Dodan je upravljalnik čakalne vrste za prenose za sindicirane vire za obdelavo zaporednih prenosov in ponovni poskus neuspelih prenosov</li>
           <li xml:lang="tr">Sıralı indirmeleri işlemek ve başarısız indirmeleri yeniden denemek üzere dağıtım akışlarına yönelik bir indirme kuyruğu yöneticisi eklendi.</li>
           <li xml:lang="uk">Додано керування чергою отримання даних для синдикаційних подач, що забезпечує послідовне отримання даних та повторні спроби отримання даних у разі невдачі.</li>
+          <li xml:lang="uz">Sindikatsiya lentalari uçun ketma-ket yuklab olişlarni boşqariş va muvaffaqiyatsiz yuklab olişlarni qayta urinib köriş uçun yuklab oliş navbati menejeri qöşildi</li>
           <li xml:lang="zh-CN">为订阅源添加了一个下载队列管理器，用于处理顺序下载并重试失败的下载。</li>
           <li>Ported the media player plugin from Phonon to Qt Multimedia</li>
           <li xml:lang="ar">نُقل ملحق مشغل الوسائط من Phonon إلى Qt Multimedia</li>
           <li xml:lang="bg">Приставката за медиен плеър е пренесена от Phonon към Qt Multimedia</li>
           <li xml:lang="ca">S'ha adaptat el connector del reproductor multimèdia de Phonon a Qt Multimedia</li>
           <li xml:lang="cs">Přenesen modul přehrávače médií z Phononu do Qt Multimedia</li>
+          <li xml:lang="es">Migrado el complemento de reproducción de Phonon a Qt Multimedia</li>
           <li xml:lang="he">תוסף נגן המדיה הוסב מ־Phonon למולטימדיה של Qt</li>
           <li xml:lang="ka">მედიის დამკვრელის დამატება გადაწერილია Phonon-დან Qt Multimedia-ზე</li>
           <li xml:lang="nl">De mediaspeler-plug-in overgezet van Phonon naar Qt Multimedia</li>
@@ -1390,12 +1399,14 @@
           <li xml:lang="sl">Prenesen vtičnik za predvajalnik predstavnostnih vsebin s Phonona na Qt Multimedia</li>
           <li xml:lang="tr">Ortam oynatıcısı eklentisi, Phonon’dan Qt Multimedia’ya aktarıldı.</li>
           <li xml:lang="uk">Портовано додаток програвача мультимедійних даних з Phonon на Qt Multimedia</li>
+          <li xml:lang="uz">Media pleyer plagini Phonon dan Qt Multimedia ga ötkazildi</li>
           <li xml:lang="zh-CN">移植 Phonon 媒体播放器插件到 Qt Multimedia</li>
           <li>Added a label in the syndication plugin to show the time a feed was last updated</li>
           <li xml:lang="ar">أُضيفت لصيقة في ملحق التغذية لإظهار وقت آخر تحديث للخلاصة</li>
           <li xml:lang="bg">Добавен е етикет в приставката за синдикация, който показва времето на последното обновяване на емисията</li>
           <li xml:lang="ca">S'ha afegit una etiqueta al connector de sindicació per a mostrar l'última vegada que s'ha actualitzat un canal</li>
           <li xml:lang="cs">Přidána značka do modulu pro syndikaci, která zobrazuje čas poslední aktualizace kanálu</li>
+          <li xml:lang="es">Añadida una etiqueta en el complemento de sindicación para mostrar la fecha de última actualización del suministro</li>
           <li xml:lang="he">נוספה תווית בתוסף הסנכרון להצגת השעה שבה הערוץ עודכן לאחרונה</li>
           <li xml:lang="ka">სინდიკაციის დამატებას დაემატა ჭდე ლენტის ბოლო განახლების დროის საჩვენებლად</li>
           <li xml:lang="nl">Een label toegevoegd in de syndicatie-plug-in om weer te geven wanneer een feed voor het laatst is bijgewerkt</li>
@@ -1404,6 +1415,7 @@
           <li xml:lang="sl">V vtičnik za sindiciranje je bila dodana oznaka, ki prikazuje čas zadnje posodobitve vira</li>
           <li xml:lang="tr">Bir beslemenin en son güncellendiği zamanı göstermek için eşzamanlama eklentisine bir etiket eklendi.</li>
           <li xml:lang="uk">У додатку синдикації додано мітку, яка показує час останнього оновлення подачі</li>
+          <li xml:lang="uz">Sindikatsiya plaginiga lenta oxirgi marta yangilangan vaqtni körsatuvçi yorliq qöşildi</li>
           <li xml:lang="zh-CN">在订阅插件中添加了标签，用于显示订阅源上次更新的时间</li>
         </ul>
       </description>
