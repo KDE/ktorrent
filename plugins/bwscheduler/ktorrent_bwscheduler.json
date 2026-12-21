@@ -40,6 +40,7 @@
                 "Name[sv]": "Joris Guisson, Ivan Vasic",
                 "Name[tr]": "Joris Guisson, Ivan Vasic",
                 "Name[uk]": "Joris Guisson, Ivan Vasic",
+                "Name[uz]": "Joris Guisson, Ivan Vasic",
                 "Name[zh_CN]": "Joris Guisson、Ivan Vasic",
                 "Name[zh_TW]": "Joris Guisson, Ivan Vasic"
             }
@@ -82,6 +83,7 @@
         "Description[sv]": "Schemalägg uppladdnings- och nerladdningsgränser under en veckoperiod",
         "Description[tr]": "Bir haftalık periyotlarla gönderme ve indirme sınırlarını zamanlayın",
         "Description[uk]": "Додаток для складання розкладу обмежень на отримання на тиждень",
+        "Description[uz]": "Bir hafta davomida yuklaş va yuklab oliş çeklovlarini rejalaştiriş",
         "Description[zh_CN]": "安排一周内的上传和下载限制",
         "Description[zh_TW]": "排程一週以上的上傳與下載限制",
         "EnabledByDefault": false,
@@ -139,6 +141,7 @@
         "Name[tr]": "Zamanlayıcı",
         "Name[ug]": "پىلانچى",
         "Name[uk]": "Планування",
+        "Name[uz]": "Rejalaştiruvçi",
         "Name[zh_CN]": "调度器",
         "Name[zh_TW]": "排程器",
         "Version": "0.1",

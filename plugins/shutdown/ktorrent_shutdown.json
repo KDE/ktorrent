@@ -40,6 +40,7 @@
                 "Name[sv]": "Joris Guisson",
                 "Name[tr]": "Joris Guisson",
                 "Name[uk]": "Joris Guisson",
+                "Name[uz]": "Joris Guisson",
                 "Name[zh_CN]": "Joris Guisson",
                 "Name[zh_TW]": "Joris Guisson"
             }
@@ -81,6 +82,7 @@
         "Description[sv]": "Låter dig stänga av datorn när dataflöden är klara",
         "Description[tr]": "Torrentler bittiği zaman bilgisayarınızın kendiliğinden kapanmasına olanak tanır",
         "Description[uk]": "Надає вам змогу вимкнути комп’ютер після завершення отримання торента",
+        "Description[uz]": "Torrentlar yakunlanganda kompyuterni öçiriş imkonini beradi",
         "Description[zh_CN]": "允许您在种子完成时关闭计算机",
         "Description[zh_TW]": "允許在 torrents 完成後關閉電腦",
         "EnabledByDefault": false,
@@ -142,6 +144,7 @@
         "Name[tr]": "Kapat",
         "Name[ug]": "تاقا",
         "Name[uk]": "Вимкнути",
+        "Name[uz]": "Öçiriş",
         "Name[zh_CN]": "关机",
         "Name[zh_TW]": "關機",
         "Version": "0.1",

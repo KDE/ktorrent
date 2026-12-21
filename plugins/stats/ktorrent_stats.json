@@ -40,6 +40,7 @@
                 "Name[sv]": "Krzysztof Kundzicz",
                 "Name[tr]": "Krzysztof Kundzicz",
                 "Name[uk]": "Krzysztof Kundzicz",
+                "Name[uz]": "Krzysztof Kundzicz",
                 "Name[zh_CN]": "Krzysztof Kundzicz",
                 "Name[zh_TW]": "Krzysztof Kundzicz"
             }
@@ -82,6 +83,7 @@
         "Description[sv]": "Visa statistik om dataflöden i flera diagram",
         "Description[tr]": "Çeşitli grafiklerde torrentlerle ilgili istatistikleri gösterir",
         "Description[uk]": "Показує статистику торентів за допомогою декількох графіків",
+        "Description[uz]": "Torrentlar statistikasini bir neçta grafiklarda körsatadi",
         "Description[zh_CN]": "以图表形式显示种子的统计数据",
         "Description[zh_TW]": "以不同的圖形顯示關於 Torrent 的統計",
         "EnabledByDefault": false,
@@ -143,6 +145,7 @@
         "Name[tr]": "İstatistik",
         "Name[ug]": "ئىستاتىستىكا",
         "Name[uk]": "Статистика",
+        "Name[uz]": "Statistika",
         "Name[zh_CN]": "详情",
         "Name[zh_TW]": "統計",
         "Version": "0.1",
