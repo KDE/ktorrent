@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:00+0000\n"
+"POT-Creation-Date: 2026-12-22 01:01+0000\n"
 "PO-Revision-Date: 2026-11-20 20:07+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -4353,7 +4353,7 @@ msgctxt "1h 20m ago"
 msgid "%1 ago"
 msgstr "fa %1"
 
-#: ktorrent/view/viewmodel.cpp:491 plugins/infowidget/peerviewmodel.cpp:323
+#: ktorrent/view/viewmodel.cpp:491 plugins/infowidget/peerviewmodel.cpp:315
 #: plugins/infowidget/webseedsmodel.cpp:112
 #, kde-format
 msgid "Downloaded"
@@ -4372,7 +4372,7 @@ msgstr "Baixats a la sessió"
 msgid "Size"
 msgstr "Mida"
 
-#: ktorrent/view/viewmodel.cpp:497 plugins/infowidget/peerviewmodel.cpp:325
+#: ktorrent/view/viewmodel.cpp:497 plugins/infowidget/peerviewmodel.cpp:317
 #, kde-format
 msgid "Uploaded"
 msgstr "Pujat"
@@ -4390,13 +4390,13 @@ msgid "Left"
 msgstr "Pendent"
 
 #: ktorrent/view/viewmodel.cpp:503
-#: plugins/infowidget/chunkdownloadmodel.cpp:205
-#: plugins/infowidget/peerviewmodel.cpp:305
+#: plugins/infowidget/chunkdownloadmodel.cpp:202
+#: plugins/infowidget/peerviewmodel.cpp:297
 #, kde-format
 msgid "Down Speed"
 msgstr "Baixant a"
 
-#: ktorrent/view/viewmodel.cpp:505 plugins/infowidget/peerviewmodel.cpp:307
+#: ktorrent/view/viewmodel.cpp:505 plugins/infowidget/peerviewmodel.cpp:299
 #, kde-format
 msgid "Up Speed"
 msgstr "Pujant a"
@@ -5466,47 +5466,47 @@ msgstr "Fragments disponibles"
 msgid "Unavailable Chunks"
 msgstr "Fragments no disponibles"
 
-#: plugins/infowidget/chunkdownloadmodel.cpp:199
+#: plugins/infowidget/chunkdownloadmodel.cpp:196
 #, kde-format
 msgid "Chunk"
 msgstr "Fragment"
 
-#: plugins/infowidget/chunkdownloadmodel.cpp:201
+#: plugins/infowidget/chunkdownloadmodel.cpp:198
 #, kde-format
 msgid "Progress"
 msgstr "Progrés"
 
-#: plugins/infowidget/chunkdownloadmodel.cpp:203
+#: plugins/infowidget/chunkdownloadmodel.cpp:200
 #, kde-format
 msgid "Peer"
 msgstr "Parell"
 
-#: plugins/infowidget/chunkdownloadmodel.cpp:207
+#: plugins/infowidget/chunkdownloadmodel.cpp:204
 #, kde-format
 msgid "Files"
 msgstr "Fitxers"
 
-#: plugins/infowidget/chunkdownloadmodel.cpp:214
+#: plugins/infowidget/chunkdownloadmodel.cpp:211
 #, kde-format
 msgid "Number of the chunk"
 msgstr "Número del fragment"
 
-#: plugins/infowidget/chunkdownloadmodel.cpp:216
+#: plugins/infowidget/chunkdownloadmodel.cpp:213
 #, kde-format
 msgid "Download progress of the chunk"
 msgstr "Progrés de la baixada del fragment"
 
-#: plugins/infowidget/chunkdownloadmodel.cpp:218
+#: plugins/infowidget/chunkdownloadmodel.cpp:215
 #, kde-format
 msgid "Which peer we are downloading it from"
 msgstr "Des de quin parell s'està baixant"
 
-#: plugins/infowidget/chunkdownloadmodel.cpp:220
+#: plugins/infowidget/chunkdownloadmodel.cpp:217
 #, kde-format
 msgid "Download speed of the chunk"
 msgstr "Velocitat de baixada del fragment"
 
-#: plugins/infowidget/chunkdownloadmodel.cpp:222
+#: plugins/infowidget/chunkdownloadmodel.cpp:219
 #, kde-format
 msgid "Which files the chunk is located in"
 msgstr "Els fitxers en els quals està ubicat el fragment"
@@ -5969,92 +5969,92 @@ msgctxt "Not Interesting"
 msgid "No"
 msgstr "No"
 
-#: plugins/infowidget/peerviewmodel.cpp:299
+#: plugins/infowidget/peerviewmodel.cpp:291
 #, kde-format
 msgid "Address"
 msgstr "Adreça"
 
-#: plugins/infowidget/peerviewmodel.cpp:301
+#: plugins/infowidget/peerviewmodel.cpp:293
 #, kde-format
 msgid "Country"
 msgstr "País"
 
-#: plugins/infowidget/peerviewmodel.cpp:303
+#: plugins/infowidget/peerviewmodel.cpp:295
 #, kde-format
 msgid "Client"
 msgstr "Client"
 
-#: plugins/infowidget/peerviewmodel.cpp:309
+#: plugins/infowidget/peerviewmodel.cpp:301
 #, kde-format
 msgid "Choked"
 msgstr "Obturat"
 
-#: plugins/infowidget/peerviewmodel.cpp:311
+#: plugins/infowidget/peerviewmodel.cpp:303
 #, kde-format
 msgid "Snubbed"
 msgstr "Rebutjat"
 
-#: plugins/infowidget/peerviewmodel.cpp:313
+#: plugins/infowidget/peerviewmodel.cpp:305
 #, kde-format
 msgid "Availability"
 msgstr "Disponibilitat"
 
-#: plugins/infowidget/peerviewmodel.cpp:315
+#: plugins/infowidget/peerviewmodel.cpp:307
 #, kde-format
 msgid "DHT"
 msgstr "DHT"
 
-#: plugins/infowidget/peerviewmodel.cpp:317
+#: plugins/infowidget/peerviewmodel.cpp:309
 #, kde-format
 msgid "Score"
 msgstr "Puntuació"
 
-#: plugins/infowidget/peerviewmodel.cpp:319
+#: plugins/infowidget/peerviewmodel.cpp:311
 #, kde-format
 msgid "Upload Slot"
 msgstr "Ranura de pujada"
 
-#: plugins/infowidget/peerviewmodel.cpp:321
+#: plugins/infowidget/peerviewmodel.cpp:313
 #, kde-format
 msgid "Requests"
 msgstr "Peticions"
 
-#: plugins/infowidget/peerviewmodel.cpp:327
+#: plugins/infowidget/peerviewmodel.cpp:319
 #, kde-format
 msgid "Interested"
 msgstr "Interessat"
 
-#: plugins/infowidget/peerviewmodel.cpp:329
+#: plugins/infowidget/peerviewmodel.cpp:321
 #, kde-format
 msgid "Interesting"
 msgstr "Interessant"
 
-#: plugins/infowidget/peerviewmodel.cpp:336
+#: plugins/infowidget/peerviewmodel.cpp:328
 #, kde-format
 msgid "IP address of the peer"
 msgstr "Adreça IP del parell"
 
-#: plugins/infowidget/peerviewmodel.cpp:338
+#: plugins/infowidget/peerviewmodel.cpp:330
 #, kde-format
 msgid "Country the peer is in"
 msgstr "País en el qual es troba el parell"
 
-#: plugins/infowidget/peerviewmodel.cpp:340
+#: plugins/infowidget/peerviewmodel.cpp:332
 #, kde-format
 msgid "Which client the peer is using"
 msgstr "El client que utilitza el parell"
 
-#: plugins/infowidget/peerviewmodel.cpp:342
+#: plugins/infowidget/peerviewmodel.cpp:334
 #, kde-format
 msgid "Download speed"
 msgstr "Velocitat de baixada"
 
-#: plugins/infowidget/peerviewmodel.cpp:344
+#: plugins/infowidget/peerviewmodel.cpp:336
 #, kde-format
 msgid "Upload speed"
 msgstr "Velocitat de pujada"
 
-#: plugins/infowidget/peerviewmodel.cpp:346
+#: plugins/infowidget/peerviewmodel.cpp:338
 #, kde-format
 msgid ""
 "Whether or not the peer has choked us - when we are choked the peer will not "
@@ -6063,56 +6063,56 @@ msgstr ""
 "Si el parell ens ha embussat -quan estiguem embussats el parell no ens "
 "enviarà cap dada-"
 
-#: plugins/infowidget/peerviewmodel.cpp:348
+#: plugins/infowidget/peerviewmodel.cpp:340
 #, kde-format
 msgid "Snubbed means the peer has not sent us any data in the last 2 minutes"
 msgstr ""
 "Rebutjat significa que el parell no ens ha enviat cap dada en els darrers 2 "
 "minuts"
 
-#: plugins/infowidget/peerviewmodel.cpp:350
+#: plugins/infowidget/peerviewmodel.cpp:342
 #, kde-format
 msgid "How much data the peer has of the torrent"
 msgstr "Quantes dades del torrent té el parell"
 
-#: plugins/infowidget/peerviewmodel.cpp:352
+#: plugins/infowidget/peerviewmodel.cpp:344
 #, kde-format
 msgid "Whether or not the peer has DHT enabled"
 msgstr "Si el parell té el DHT activat"
 
-#: plugins/infowidget/peerviewmodel.cpp:354
+#: plugins/infowidget/peerviewmodel.cpp:346
 #, kde-format
 msgid "The score of the peer, KTorrent uses this to determine who to upload to"
 msgstr ""
 "La puntuació del parell, KTorrent l'utilitza per a determinar amb qui puja"
 
-#: plugins/infowidget/peerviewmodel.cpp:356
+#: plugins/infowidget/peerviewmodel.cpp:348
 #, kde-format
 msgid "Only peers which have an upload slot will get data from us"
 msgstr ""
 "Només els parells que tenen una ranura de pujada obtindran dades de nosaltres"
 
-#: plugins/infowidget/peerviewmodel.cpp:358
+#: plugins/infowidget/peerviewmodel.cpp:350
 #, kde-format
 msgid "The number of download and upload requests"
 msgstr "El nombre de sol·licituds de baixada i de pujada"
 
-#: plugins/infowidget/peerviewmodel.cpp:360
+#: plugins/infowidget/peerviewmodel.cpp:352
 #, kde-format
 msgid "How much data we have downloaded from this peer"
 msgstr "Quantes dades hem baixat des d'este parell"
 
-#: plugins/infowidget/peerviewmodel.cpp:362
+#: plugins/infowidget/peerviewmodel.cpp:354
 #, kde-format
 msgid "How much data we have uploaded to this peer"
 msgstr "Quantes dades hem pujat a este parell"
 
-#: plugins/infowidget/peerviewmodel.cpp:364
+#: plugins/infowidget/peerviewmodel.cpp:356
 #, kde-format
 msgid "Whether the peer is interested in downloading data from us"
 msgstr "Si el parell està interessat en baixar dades des de nosaltres"
 
-#: plugins/infowidget/peerviewmodel.cpp:366
+#: plugins/infowidget/peerviewmodel.cpp:358
 #, kde-format
 msgid "Whether we are interested in downloading from this peer"
 msgstr "Si nosaltres estem interessats a baixar dades des d'este parell"
