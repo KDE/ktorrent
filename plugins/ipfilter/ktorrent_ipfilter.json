@@ -66,7 +66,7 @@
         "Description[ka]": "IP მისამართებ გაფილტვრა დაბლოკვის სიით",
         "Description[ko]": "차단 목록으로 IP 주소 필터링",
         "Description[lo]": "ກັ່ນຕອງທີ່ຢູ່ IP ຜ່ານບັນຊີປິດກັ້ນ",
-        "Description[lv]": "Filtrējiet IP adreses ar bloķēšanas saraksta palīdzību",
+        "Description[lv]": "Filtrēt IP adreses, izmantojot bloķēšanas sarakstu",
         "Description[nl]": "Filter IP-adressen via een blokkeerlijst",
         "Description[pl]": "Filtrowanie adresów IP z wykorzystaniem spisu blokowanych adresów",
         "Description[pt]": "Filtra os endereços IP através de uma lista de bloqueios",

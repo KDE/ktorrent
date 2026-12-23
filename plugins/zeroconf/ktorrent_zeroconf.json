@@ -66,7 +66,7 @@
         "Description[ka]": "აღმოაჩინეთ პარტნიორები ლოკალურ ქსელში პროტოკოლით Zeroconf",
         "Description[ko]": "Zeroconf 프로토콜로 로컬 네트워크의 피어 찾기",
         "Description[lo]": "ຄົ້ນຫາ Peer ໃນເຄືອຂ່າຍທ້ອງຖິ່ນໂດຍໃຊ້ໂປຣໂຕຄໍ Zeroconf",
-        "Description[lv]": "Atrod lokālajā tīklā esošus dalībniekus, izmantojot „zeroconf“ protokolu",
+        "Description[lv]": "Atrod lokālā tīkla dalībniekus, izmantojot „Zeroconf“ protokolu",
         "Description[nl]": "Ontdek peers op een lokaal netwerk met behulp van het zeroconf-protocol",
         "Description[pl]": "Wyszukiwanie rozsiewających w sieci lokalnej na podstawie protokołu Zeroconf",
         "Description[pt]": "Descobrir pontos na rede local com o protocolo Zeroconf",
