@@ -128,7 +128,7 @@
     <p xml:lang="ka">KTorrent ტორენტის აპლიკაციაა KDE-სგან, რომელიც საშუალებას გაძლევთ, ფაილები BitTorrent პროტოკოლის გამოყენებით გადმოწეროთ. ის საშუალებას გაძლევთ, ერთდროულად ბევრი ტორენტი გაუშვათ და მოჰყვება დამატებითი ფუნქციები, რაც მას სრულად შეიარაღებულ ტორენტის კლიენტად აქცევს.</p>
     <p xml:lang="ko">KTorrent는 KDE의 비트토렌트 클라이언트입니다. 비트토렌트 프로토콜을 사용하여 파일을 다운로드할 수 있습니다. 토렌트 여러 개를 동시에 다운로드할 수 있으며 다양한 추가 기능을 제공합니다.</p>
     <p xml:lang="lo">KTorrent ແມ່ນໂປຣແກຣມ BitTorrent ໂດຍ KDE ເຊິ່ງຊ່ວຍໃຫ້ທ່ານສາມາດດາວໂຫຼດໄຟລ໌ໂດຍໃຊ້ໂປຣໂຕຄໍ BitTorrent ໄດ້. ມັນຊ່ວຍໃຫ້ທ່ານແລ່ນທໍເຣັ້ນໄດ້ຫຼາຍອັນໃນເວລາດຽວກັນ ແລະ ມາພ້ອມກັບຄຸນສົມບັດເສີມຕ່າງໆ ເພື່ອໃຫ້ມັນເປັນໂປຣແກຣມລູກຂ່າຍທີ່ຄົບເຄື່ອງສຳລັບ BitTorrent.</p>
-    <p xml:lang="lv">„KTorrent“ ir „BitTorrent“ programma KDE videi, kas ļauj lejupielādēt datnes, izmantojot  „BitTorrent“ protokolu. Tā ļauj vienlaicīgi palaist vairākus torentus un piedāvā plašas iespējas, nodrošinot pilnvērtīgu „BitTorrent“ klientu.</p>
+    <p xml:lang="lv">„KTorrent“ ir KDE „BitTorrent“ lietotne, kas ļauj lejupielādēt datnes, izmantojot „BitTorrent“ protokolu. Tā ļauj vienlaicīgi darbināt vairākus torentus, un tai ir paplašinātas iespējas, kas padara to par pilnvērtīgu „BitTorrent“ klientu.</p>
     <p xml:lang="nl">KTorrent is een BitTorrent-toepassing door KDE die u in staat stelt bestanden te downloaden met het BitTorrent-protocol. U kunt meerdere torrents tegelijk doen en het komt met uitgebreide functies om het een client voor BitTorrent te laten zijn met alle mogelijkheden.</p>
     <p xml:lang="pl">KTorrent jest aplikacją BitTorrent stworzoną w ramach KDE, która umożliwia ci pobieranie przy użyciu protokołu BitTorrent. Umożliwia ci uruchamianie wielu torrentów w tym samym czasie i jest wyposażona w dodatkowe możliwości tworzące z niej pełnego klienta dla BitTorrent.</p>
     <p xml:lang="pt">O KTorrent é uma aplicação de BitTorrent do KDE que lhe permite obter ficheiros pelo protocolo BitTorrent. Ele permite-lhe executar várias torrentes ao mesmo tempo e vem com funcionalidades alargadas que o tornam um cliente pleno de funcionalidades para o BitTorrent.</p>
@@ -304,7 +304,7 @@
       <li xml:lang="ka">მინიატურები ზოგიერთი ფაილის ტიპებისთვის, ჩაშენებული (ვიდეო და აუდიო)</li>
       <li xml:lang="ko">비디오 및 오디오 등 일부 파일 형식 미리 보기</li>
       <li xml:lang="lo">ການເບິ່ງຕົວຢ່າງໄຟລ໌ບາງປະເພດທີ່ມີມາໃນໂຕ (ວິດີໂອ ແລະ ສຽງ)</li>
-      <li xml:lang="lv">Noteikta tipa datņu priekšskatījums, iebūvēts (video un audio)</li>
+      <li xml:lang="lv">Iebūvēts noteiktu datņu tipu priekšskatījums (video un audio)</li>
       <li xml:lang="nl">Voorbeelden van bepaalde bestandstypen bekijken, ingebouwd (video en geluid)</li>
       <li xml:lang="pl">Podgląd pewnych rodzajów plików, wbudowany odtwarzacz filmów i dźwięku</li>
       <li xml:lang="pt">Antevisão incorporada de alguns tipos de ficheiros (vídeo e áudio)</li>
@@ -347,7 +347,7 @@
       <li xml:lang="ka">ნაწილობრივ ან სრულად გადმოწერილი ფაილების შემოტანა</li>
       <li xml:lang="ko">일부분 및 완전히 다운로드된 파일 가져오기</li>
       <li xml:lang="lo">ການນຳເຂົ້າໄຟລ໌ທີ່ດາວໂຫຼດແລ້ວບາງສ່ວນ ຫຼື ຄົບຖ້ວນ</li>
-      <li xml:lang="lv">Importē daļēji vai pilnībā lejupielādētas datnes</li>
+      <li xml:lang="lv">Daļēji vai pilnībā lejupielādētu datņu importēšana</li>
       <li xml:lang="nl">Gedeeltelijk of volledig gedownloade bestanden importeren</li>
       <li xml:lang="pl">Impot częściowo lub w pełni pobranych plików</li>
       <li xml:lang="pt">Importação de ficheiros transferidos parcialmente ou por completo</li>
@@ -476,7 +476,7 @@
       <li xml:lang="ka">პარტნიორის გაგდება/ბანის მხარდაჭერა დამატებითი IP ფილტრის დიალოგით ჩამონათვლის გამოტანის/ჩასწორების მიზნით</li>
       <li xml:lang="ko">IP 필터 대화 상자에서 피어 목록 관리/차단</li>
       <li xml:lang="lo">ເຕະ/ແບນ peer ດ້ວຍກ່ອງໂຕ້ຕອບການກັ່ນຕອງ IP ເພີ່ມເຕີມ ສຳລັບຈຸດປະສົງໃນການສະແດງລາຍຊື່/ແກ້ໄຂ</li>
-      <li xml:lang="lv">Izmešana/aizliegšana ar papildu IP filtra logu uzskaites/rediģēšanas mērķiem</li>
+      <li xml:lang="lv">Dalībnieku izmešana/aizliegšana ar papildu IP filtra dialoglodziņu saraksta skatīšanai/rediģēšanai</li>
       <li xml:lang="nl">Start/stop peers met een extra dialoog voor IP-filteren voor weergeven/bewerken</li>
       <li xml:lang="pl">Wykopywanie/banowanie uczestników  z dodatkowym filtrem IP do celów edycji i wyświetlania</li>
       <li xml:lang="pt">Banir/expulsar as máquinas com uma janela adicional de filtros de IP's para fins de listagem/edição</li>
@@ -692,7 +692,7 @@
       <li xml:lang="ka">უტრეკერო ტორენტების შექმნის მხარდაჭერა</li>
       <li xml:lang="ko">트래커 없는 토렌트 생성 지원</li>
       <li xml:lang="lo">ຮອງຮັບການສ້າງທໍເຣັ້ນແບບບໍ່ມີ tracker</li>
-      <li xml:lang="lv">Atbalsts torentu bez sekotājiem izveidošanai</li>
+      <li xml:lang="lv">Atbalsts torentu bez sekotājiem izveidei</li>
       <li xml:lang="nl">Ondersteuning voor aanmaken van torrents zonder tracker</li>
       <li xml:lang="pl">Obsługa tworzenia torrentów bez serwera śledzącego</li>
       <li xml:lang="pt">Suporte para a criação de torrentes sem localizador</li>
@@ -735,7 +735,7 @@
       <li xml:lang="ka">განაწილებული ჰეშ-ცხრილების (DHT, მთავარი ვერსია) მხარდაჭერა</li>
       <li xml:lang="ko">분산 해시 테이블(DHT, 메인라인 버전) 지원</li>
       <li xml:lang="lo">ຮອງຮັບຕາຕະລາງແຮຊແບບກະຈາຍ (DHT, ເວີຊັນ Mainline)</li>
-      <li xml:lang="lv">Atbalsts sadalītām jaucējkodu tabulām (DHT, „Mainline“ versija)</li>
+      <li xml:lang="lv">Sadalīto jaucējtabulu atbalsts (DHT, „Mainline“ versija)</li>
       <li xml:lang="nl">Ondersteuning voor gedistribueerde hash-tabellen (DHT, het hoofdversie)</li>
       <li xml:lang="pl">Obsługa rozproszonych tablic haszów (DHT, wersja głównoliniowa)</li>
       <li xml:lang="pt">Suporte para tabelas de dispersão distribuídas (DHT)</li>
@@ -778,7 +778,7 @@
       <li xml:lang="ka">მხარდაჭერა UPnP-სთვის დინამიკურად მინიჭებული ჰოსტების მქონე LAN-ში პორტების ავტომატური გადამისამართებისთვის</li>
       <li xml:lang="ko">UPnP를 통한 자동 포트 포워딩 지원</li>
       <li xml:lang="lo">ຮອງຮັບ UPnP ເພື່ອສົ່ງຕໍ່ພອດໂດຍອັດຕະໂນມັດໃນ LAN ທີ່ມີໂຮສທີ່ຖືກກຳນົດແບບໄດນາມິກ</li>
-      <li xml:lang="lv">Atbalsts UPnP automātiskai portu pāradresācijai LAN tīklā ar dinamiski piešķirtiem resursdatoriem</li>
+      <li xml:lang="lv">UPnP atbalsts automātiskai portu pāradresācijai LAN tīklā ar dinamiski piešķirtiem resursdatoriem</li>
       <li xml:lang="nl">Ondersteuning voor UPnP om automatisch poorten te 'forwarden' op een LAN met dynamisch toegekende hosts</li>
       <li xml:lang="pl">Obsługa UPnP do przekierowywania portów w LANie z dynamicznie przypisanymi gospodarzami</li>
       <li xml:lang="pt">Suporte de UPnP para encaminhar automaticamente os portos numa LAN para as máquinas atribuídas de forma dinâmica</li>
@@ -822,7 +822,7 @@
       <li xml:lang="ka">ვებსიდების მხარდაჭერა</li>
       <li xml:lang="ko">웹 시드 지원</li>
       <li xml:lang="lo">ຮອງຮັບ webseeds</li>
-      <li xml:lang="lv">Atbalsts tīmekļa devējiem</li>
+      <li xml:lang="lv">Tīmekļa devēju (webseed) atbalsts</li>
       <li xml:lang="nl">Ondersteuning voor webseeds</li>
       <li xml:lang="pl">Obsługa rozsiewania w sieci</li>
       <li xml:lang="pt">Suporte para fontes Web</li>
@@ -998,7 +998,7 @@
     <p xml:lang="ka">ჩაშენებულ ფუნქციონალთან ერთად, KTorrent-ს დამატებებიც გააჩნია.</p>
     <p xml:lang="ko">내장 기능 외에도 KTorrent 플러그인을 사용할 수 있습니다.</p>
     <p xml:lang="lo">ນອກເໜືອໄປຈາກຟັງຊັນທີ່ມີມາໃນໂຕແລ້ວ, ຍັງມີປັລກອິນຈຳນວນໜຶ່ງສຳລັບ KTorrent.</p>
-    <p xml:lang="lv">Papildus iebūvētajām iespējām, „KTorrent“ ir pieejami papildu spraudņi.</p>
+    <p xml:lang="lv">Papildus iebūvētajām iespējām „KTorrent“ ir pieejami vairāki spraudņi.</p>
     <p xml:lang="nl">Naast de ingebouwde functionaliteiten zijn er enige plug-ins beschikbaar voor KTorrent.</p>
     <p xml:lang="pl">Dodatkowo do wbudowanych możliwości, dostępne są także wtyczki dla KTorrenta.</p>
     <p xml:lang="pt">Para além das funcionalidades incorporadas, existem alguns 'plugins' disponíveis para o KTorrent.</p>
@@ -1045,6 +1045,7 @@
           <li xml:lang="es">Arregladas algunas pérdidas de memoria</li>
           <li xml:lang="he">תוקנו כמה דליפות זיכרון מזעריות</li>
           <li xml:lang="ka">გასწორდა რამდენიმე მცირე მეხსიერების გაჟონვა</li>
+          <li xml:lang="lv">Izlabotas dažas nelielas atmiņas noplūdes</li>
           <li xml:lang="nl">Enige kleine geheugenlekken opgelost</li>
           <li xml:lang="pt-BR">Corrigidos alguns pequenos vazamentos de memória</li>
           <li xml:lang="ru">Устранены небольшие утечки памяти;</li>
@@ -1061,6 +1062,7 @@
           <li xml:lang="es">Arreglado un error al descargar datos de un torrent desde un enlace magnet</li>
           <li xml:lang="he">תוקנה קריסה בעת הורדת נתוני טורנט לקישור מגנט</li>
           <li xml:lang="ka">გასწორდა ავარიული დასრულება მაგნიტური ბმულისთვის ტორენტის მონაცემების გადმოწერისას</li>
+          <li xml:lang="lv">Izlabota avārija, lejupielādējot torenta datus magnēta saitei</li>
           <li xml:lang="nl">Een crash opgelost bij het downloaden van torrentgegevens voor een magnetische koppeling</li>
           <li xml:lang="pt-BR">Corrigida uma falha que ocorria ao baixar dados de torrent a partir de um link magnético</li>
           <li xml:lang="ru">Исправлено аварийное завершение при загрузке данных торрента по magnet-ссылке;</li>
@@ -1077,6 +1079,7 @@
           <li xml:lang="es">Arreglado un cuelgue en el diálogo del orden de las descargas</li>
           <li xml:lang="he">תוקנה קריסה בחלונית סדר ההורדות</li>
           <li xml:lang="ka">გასწორდა ავარიული დასრულება გადმოწერის მიმდევრობის დიალოგში</li>
+          <li xml:lang="lv">Izlabota avārija dialoglodziņā „Lejupielādes kārtība“</li>
           <li xml:lang="nl">Een crash opgelost in het dialoogvenster Download-opdracht</li>
           <li xml:lang="pt-BR">Corrigido um travamento na janela de diálogo de Ordem de Download</li>
           <li xml:lang="ru">Исправлено аварийное завершение в диалоге «Порядок загрузки».</li>
@@ -1103,6 +1106,7 @@
           <li xml:lang="he">תוקנה קריסה בעת השבתת תוסף סריקת התיקיות</li>
           <li xml:lang="it">Correzione di un crash alla disabilitazione dell'estensione Scansione cartella</li>
           <li xml:lang="ka">გასწორდა ავარიული დასრულება საქაღალდის სკანირების დამატების გათიშვისას</li>
+          <li xml:lang="lv">Izlabota avārija, izslēdzot spraudni „Skenēt mapi“</li>
           <li xml:lang="nl">Een crash bij het uitschakelen van de scanmap-plug-in is verholpen</li>
           <li xml:lang="pt-BR">Corrigido um travamento ao desativar o plugin de pesquisa em pasta</li>
           <li xml:lang="ru">Исправлено аварийное завершение при отключении модуля «Проверка папок»;</li>
@@ -1130,6 +1134,7 @@
           <li xml:lang="he">תוקנה בעיה שסרגל התקדמות בודק הנתונים דילג ל־100% כשאירעה שגיאה או שהבודק בוטל</li>
           <li xml:lang="it">Correzione del problema per cui la barra di avanzamento del controllo dei dati passava direttamente al 100% quando si verificava un errore, o quando il controllo veniva annullato</li>
           <li xml:lang="ka">გასწორდა შემთხვევა, როცა მონაცემთა შემოწმების მიმდინარეობის ზოლი ხტებოდა 100%-ზე, როცა აღმოაჩენდა შეცდომას, ან შემოწმება უქმდებოდა</li>
+          <li xml:lang="lv">Izlabota datu pārbaudītāja progresa josla, kas pārlēca uz 100%, ja radās kļūda vai pārbaude tika atcelta</li>
           <li xml:lang="nl">Probleem opgelost waarbij de voortgangsbalk van de gegevenscontroleur direct naar 100% sprong wanneer er een fout optrad of de controle werd geannuleerd.</li>
           <li xml:lang="pt-BR">Corrigido o problema em que a barra de progresso do verificador de dados saltava para 100% quando ocorria um erro ou a verificação era cancelada</li>
           <li xml:lang="ru">Исправлено перескакивание индикатора выполнения проверки данных на 100 % при возникновении ошибки или отмене проверки;</li>
@@ -1157,6 +1162,7 @@
           <li xml:lang="he">נוספה אפשרות לתוסף הכיבוי לצאת מ־KTorrent כשהורדת טורנט מסתיימת</li>
           <li xml:lang="it">Aggiunta di un'opzione all'estensione Spegnimento per chiudere KTorrent al termine di un torrent</li>
           <li xml:lang="ka">გამორთვის დამატებას დაემატა არჩევანი, რომ KTorrent გაითიშოს, როცა ტორენტი დასრულდება</li>
+          <li xml:lang="lv">Spraudnim „Izslēgt“ pievienota opcija aizvērt „KTorrent“, kad torents ir pabeigts</li>
           <li xml:lang="nl">Een optie toegevoegd aan de afsluit-plugin om KTorrent af te sluiten wanneer een torrent is voltooid.</li>
           <li xml:lang="pt-BR">Adicionada uma opção ao plugin de desligamento para encerrar o KTorrent quando um torrent é concluído</li>
           <li xml:lang="ru">В модуль «Завершение работы» добавлена возможность закрывать KTorrent по завершении торрента;</li>
@@ -1183,6 +1189,7 @@
           <li xml:lang="he">תוקן חישוב זמן העיבוד של טורנט. מתקן תקלה שתור הטורנטים יתערבב אקראית אם האפשרות „הורדת עדיפות של טורנטים שמעוכבים למשך יותר מ־x דקות”.</li>
           <li xml:lang="it">Correzione del problema relativo al calcolo del tempo di stallo di un torrent. Questo risolve un bug per cui la coda dei torrent veniva rimescolata in modo casuale se era abilitata l'opzione «Diminuisci la priorità dei torrent che restano in stallo da più di x minuti».</li>
           <li xml:lang="ka">გასწორდა ტორენტის უქმეობის დროის გამოთვლა. ეს ასწორებს შეცდომას, სადაც ტორენტის რიგი შეიძლებოდა, შემთხვევითად არეულიყო, თუ ჩართული იყო პარამეტრი "იმ ტორენტების პრიორიტეტის დაწევა, რომლებიც გაჭედილია უფრო მეტი, ვიდრე".</li>
+          <li xml:lang="lv">Izlabota torenta iestrēgšanas laika aprēķināšana. Tas novērš kļūdu, kad torentu rinda nejauši sajaucās, ja bija ieslēgta opcija „Samazināt prioritāti torentiem, kas iestrēguši ilgāk par x minūtēm“.</li>
           <li xml:lang="nl">De berekening van de stilstandtijd van een torrent is gecorrigeerd. Hiermee wordt een bug verholpen waarbij de torrentwachtrij willekeurig door elkaar werd gehusseld als de optie "Prioriteit verlagen van torrents die langer dan x minuten stilstaan" was ingeschakeld.</li>
           <li xml:lang="pt-BR">Corrigido o cálculo do tempo de inatividade de um torrent. Isso resolve um erro que fazia a fila de torrents ser reorganizada aleatoriamente quando a opção "Diminuir a prioridade de torrents inativos por mais de x minutos" estava ativada.</li>
           <li xml:lang="ru">Исправлено вычисление времени простоя торрента. Устранена ошибка, из-за которой очередь торрентов случайно перемешивалась при включённом параметре «Понижать приоритет торрентов, находящихся в простое более x минут»;</li>
@@ -1209,6 +1216,7 @@
           <li xml:lang="he">תוקנה בעיה שדגלי המדינות של העמיתים לא הוצגו כראוי בתוסף וידג׳ט הפרטים</li>
           <li xml:lang="it">Correzione del problema di visualizzazione errata delle bandiere dei paesi nell'estensione Informazioni</li>
           <li xml:lang="ka">გასწორდა პარტნიორის ქვეყნის ალმის არასწორი ჩვენება ინფორმაციის ვიჯეტის დამატებაში</li>
+          <li xml:lang="lv">Izlabota dalībnieku valstu karogu nepareiza attēlošana spraudnī „Informācijas logrīks“</li>
           <li xml:lang="nl">Probleem opgelost waarbij de vlaggen van peer-landen niet correct werden weergegeven in de informatie-widget-plug-in.</li>
           <li xml:lang="pt-BR">Corrigida a exibição incorreta das bandeiras dos países dos pares no plugin do widget de informações</li>
           <li xml:lang="ru">Исправлен неправильный показ флагов стран пиров в модуле «Сведения»;</li>
@@ -1235,6 +1243,7 @@
           <li xml:lang="he">השתפרה היעילות של פיענוח קובצי .torrent על ידי הימנות מהקצאות זיכרון רבות</li>
           <li xml:lang="it">Miglioramento dell'efficienza dell'analisi dei file .torrent, evitando numerose allocazioni di memoria</li>
           <li xml:lang="ka">გასწორდა .torrent ფაილების დამუშავების ეფექტურობა მეხსიერების გამოყოფების თავიდან აცილებით</li>
+          <li xml:lang="lv">Uzlabota .torrent datņu parsēšanas efektivitāte, izvairoties no daudzām atmiņas piešķiršanām</li>
           <li xml:lang="nl">De efficiëntie van het verwerken van .torrent-bestanden verbeterd door veel geheugenallocaties te vermijden.</li>
           <li xml:lang="pt-BR">Melhoria da eficiência do processamento de arquivos .torrent ao evitar diversas alocações de memória</li>
           <li xml:lang="ru">Повышена эффективность разбора файлов .torrent за счёт отказа от большого числа операций выделения памяти;</li>
@@ -1261,6 +1270,7 @@
           <li xml:lang="he">תוקן חישוב שגוי של מספר עמיתים לתגובת ההכרזה (ANNOUNCE) מעוקב UDP. המשמעות היא ש־KTorrent ניסה להתחבר לעמיתים שאינם קיימים</li>
           <li xml:lang="it">Correzione di un errore nel calcolo del numero di nodi nella risposta ANNOUNCE proveniente da un server traccia UDP. Ciò comportava un tentativo di connessione di KTorrent a nodi inesistenti.</li>
           <li xml:lang="ka">გასწორდა პარტნიორების რაოდენობის არასწორად დათვლა UDP პაკეტზე ANNOUNCE პასუხისთვის. ეს ნიშნავს, რომ KTorrent ცდილობდა არარსებულ პარტნიორებთან დაკავშირებას</li>
+          <li xml:lang="lv">Izlabots nepareizs dalībnieku skaita aprēķins ANNOUNCE atbildei no UDP sekotāja. Tādēļ „KTorrent“ mēģināja savienoties ar neesošiem dalībniekiem</li>
           <li xml:lang="nl">Een foutieve berekening van het aantal peers voor de ANNOUNCE-reactie van een UDP-tracker is gecorrigeerd. Hierdoor probeerde KTorrent verbinding te maken met niet-bestaande peers.</li>
           <li xml:lang="pt-BR">Corrigido um cálculo incorreto do número de pares para a resposta ANNOUNCE de um rastreador UDP. Isso fazia com que o KTorrent tentasse se conectar a pares inexistentes</li>
           <li xml:lang="ru">Исправлено неверное вычисление количества пиров для ответа ANNOUNCE от трекера UDP. Из-за этого KTorrent пытался подключиться к несуществующим пирам.</li>
@@ -1296,6 +1306,7 @@
           <li xml:lang="he">תוקנו מסננים לרמות תיעוד שונות בתוסף מציג היומנים</li>
           <li xml:lang="it">Correzione dei filtri per i vari livelli di registrazione nell'estensione Visore registro</li>
           <li xml:lang="ka">გასწორდა ფილტრის სხვადასხვა ჟურნალის დონეები ჟურნალის დათვალიერების დამატებაში</li>
+          <li xml:lang="lv">Izlaboti dažādu žurnāla līmeņu filtri spraudnī „Žurnāla skatītājs“</li>
           <li xml:lang="nl">Filters voor verschillende logniveaus in de Log Viewer-plugin opgelost</li>
           <li xml:lang="pt-BR">Filtros fixos para diferentes níveis de log no plugin do visualizador de log</li>
           <li xml:lang="ru">Исправлены фильтры для разных уровней журнала в модуле «Просмотр журналов»;</li>
@@ -1322,6 +1333,7 @@
           <li xml:lang="he">תוקנה הדרך שבה מזהה העמית של KTorrent נוצר. בעבר 26.04.00 הומר ל־„-KT2640-”, מעכשיו זה „‎-KT260400”</li>
           <li xml:lang="it">Correzione della modalità di generazione dell'ID del nodo di KTorrent. In precedenza, nella 26.04.00 veniva convertito in “-KT2640-”, mentre adesso è “-KT260400”</li>
           <li xml:lang="ka">გასწორდა გზა, რომლითაც KTorrent-ის პარტიორის ID იქმნებოდა. ადრე 26.04.00 ხდებოდა "-KT2440-". ახლა ხდება "-KT260400"</li>
+          <li xml:lang="lv">Izlabots „KTorrent“ dalībnieka ID veidošanas veids. Iepriekš 26.04.00 tika pārveidots par „-KT2640-“, tagad tas ir „-KT260400“</li>
           <li xml:lang="nl">De manier waarop de peer-ID van KTorrent wordt aangemaakt, is gecorrigeerd. Voorheen werd 26.04.00 omgezet naar "-KT2640-", nu is dat "-KT260400".</li>
           <li xml:lang="pt-BR">Corrigida a forma como o ID de par do KTorrent é gerado. Anteriormente, 26.04.00 era convertido para "-KT2640-"; agora, é convertido para "-KT260400".</li>
           <li xml:lang="ru">Исправлен способ создания идентификатора пира KTorrent. Ранее 26.04.00 преобразовывалось в «-KT2640-», теперь — в «-KT260400»;</li>
@@ -1348,6 +1360,7 @@
           <li xml:lang="he">תוקנה תקלה שבה KTorrent מנסה להתחבר לעמיתים עם TCP אפילו אם מסומנת ההגדרה להשתמש ב־uTP בלבד</li>
           <li xml:lang="it">Correzione di un bug per cui KTorrent tentava di connettersi ai nodi con TCP anche se era abilitata l'impostazione Usa solo uTP</li>
           <li xml:lang="ka">გასწორდა შეცდომა, სადაც KTorrent პარტნიორებთან დაკავშირებას TCP-ით ცდილობდა მაშინაც კი, როცა ჩართული იყო, მხოლოდ, uTP-ის გამოყენების პარამეტრი</li>
+          <li xml:lang="lv">Izlabota kļūda, kad „KTorrent“ mēģināja savienoties ar dalībniekiem ar TCP pat tad, ja bija ieslēgts iestatījums izmantot tikai uTP</li>
           <li xml:lang="nl">Een bug verholpen waarbij KTorrent probeerde via TCP verbinding te maken met peers, zelfs als de instelling voor uitsluitend UTP was ingeschakeld.</li>
           <li xml:lang="pt-BR">Corrigido um erro em que o KTorrent tentava se conectar a pares via TCP, mesmo quando a configuração de uso exclusivo de uTP estava ativada.</li>
           <li xml:lang="ru">Исправлена ошибка, из-за которой KTorrent пытался подключиться к пирам по TCP, даже если был включён параметр «использовать только uTP».</li>
@@ -1377,6 +1390,7 @@
           <li xml:lang="es">Añadido un gestor de la cola de descargas para canales de sindicación para administrar las descargas secuenciales y reintentar descargas fallidas</li>
           <li xml:lang="he">נוסף מנהול תורי הורדה לערוצי סנכרון כדי לטפל בהורדות רציפות ולנסות מחדש הורדות שנכשלו</li>
           <li xml:lang="ka">დაემატა გადმოწერის რიგის მმართველი სინდიკაციის ლენტებისთვის მიმდევრობითი გადმოწერებისთვის და ჩავარდნილი გადმოწერების თავიდან გასაშვებად</li>
+          <li xml:lang="lv">Pievienots lejupielāžu rindas pārvaldnieks sindikācijas barotnēm, lai apstrādātu secīgas lejupielādes un atkārtotu neizdevušās lejupielādes</li>
           <li xml:lang="nl">Een beheerder voor downloadwachtrijen toegevoegd voor syndicatiefeeds, om downloads opeenvolgend te verwerken en mislukte downloads opnieuw te proberen.</li>
           <li xml:lang="pt-BR">Adicionado um gerenciador de fila de download para feeds de sindicação, para processar downloads sequenciais e realizar novas tentativas em caso de falha</li>
           <li xml:lang="ru">В модуль RSS-лент добавлен диспетчер очереди загрузок: загрузки выполняются по очереди, неудавшиеся повторяются;</li>
@@ -1393,6 +1407,7 @@
           <li xml:lang="es">Migrado el complemento de reproducción de Phonon a Qt Multimedia</li>
           <li xml:lang="he">תוסף נגן המדיה הוסב מ־Phonon למולטימדיה של Qt</li>
           <li xml:lang="ka">მედიის დამკვრელის დამატება გადაწერილია Phonon-დან Qt Multimedia-ზე</li>
+          <li xml:lang="lv">Multivides atskaņotāja spraudnis pārnests no „Phonon“ uz „Qt Multimedia“</li>
           <li xml:lang="nl">De mediaspeler-plug-in overgezet van Phonon naar Qt Multimedia</li>
           <li xml:lang="pt-BR">Portado o plugin de reprodutor de mídia do Phonon para o Qt Multimedia</li>
           <li xml:lang="ru">Модуль медиапроигрывателя переведён с Phonon на Qt Multimedia;</li>
@@ -1409,6 +1424,7 @@
           <li xml:lang="es">Añadida una etiqueta en el complemento de sindicación para mostrar la fecha de última actualización del suministro</li>
           <li xml:lang="he">נוספה תווית בתוסף הסנכרון להצגת השעה שבה הערוץ עודכן לאחרונה</li>
           <li xml:lang="ka">სინდიკაციის დამატებას დაემატა ჭდე ლენტის ბოლო განახლების დროის საჩვენებლად</li>
+          <li xml:lang="lv">Sindikācijas spraudnim pievienota etiķete, kas rāda barotnes pēdējās atjaunināšanas laiku</li>
           <li xml:lang="nl">Een label toegevoegd in de syndicatie-plug-in om weer te geven wanneer een feed voor het laatst is bijgewerkt</li>
           <li xml:lang="pt-BR">Adicionado um rótulo no plugin de sindicação para exibir o horário da última atualização de um feed</li>
           <li xml:lang="ru">В модуле RSS-лент добавлена надпись со временем последнего обновления ленты.</li>
@@ -1438,6 +1454,7 @@
           <li xml:lang="he">תוקנה תקלה שגרמה לעדכון מחזורי של קובצי מגנטים</li>
           <li xml:lang="it">Correzione di un bug che causava l'aggiornamento continuo del collegamenti magnetici</li>
           <li xml:lang="ka">გასწორდა შეცდომა, რომელიც მაგნიტების ფაილის მუდმივ განახლებას იწვევდა</li>
+          <li xml:lang="lv">Izlabota kļūda, kuras dēļ magnētu datne tika nepārtraukti atjaunināta</li>
           <li xml:lang="nl">Een fout is verholpen waardoor het magnetenbestand constant werd bijgewerkt</li>
           <li xml:lang="pt-BR">Corrigido um erro que fazia com que o arquivo de ímãs fosse atualizado constantemente.</li>
           <li xml:lang="ru">Исправлена ошибка, вызывавшая постоянное обновление файла магнитов;</li>
@@ -1465,6 +1482,7 @@
           <li xml:lang="he">צבע הדגשת סרגל ההתקדמות תוקן</li>
           <li xml:lang="it">Correzione del colore di evidenziazione della barra di avanzamento</li>
           <li xml:lang="ka">გასწორდა მიმდინარეობის ზოლის გამოკვეთის ფერი</li>
+          <li xml:lang="lv">Izlabota progresa joslas izcēluma krāsa</li>
           <li xml:lang="nl">De accentueringskleur van de voortgangsbalk is gecorrigeerd</li>
           <li xml:lang="pt-BR">Corrigida a cor de destaque da barra de progresso</li>
           <li xml:lang="ru">Исправлено выделение цветом индикатора выполнения;</li>
@@ -1492,6 +1510,7 @@
           <li xml:lang="he">תוקנה חלונית הגדרות מציג יומנים שהציגה HTML גולמי</li>
           <li xml:lang="it">Correzione del problema per cui il suggerimento delle impostazioni del visualizzatore del registro mostrava del codice HTML non formattato</li>
           <li xml:lang="ka">გასწორდა მოვლენების დამთვალიერებლის პარამეტრების მინიშნებაში დაუმუშავებელ HTML-ის ჩვენება</li>
+          <li xml:lang="lv">Izlabots žurnāla skatītāja iestatījumu rīka padoms, kas rādīja neapstrādātu HTML</li>
           <li xml:lang="nl">De tekstballon in de instellingen van de logviewer die onbewerkte HTML weergaf, is nu correct.</li>
           <li xml:lang="pt-BR">Corrigido o problema em que a dica das configurações do visualizador de logs exibia HTML bruto</li>
           <li xml:lang="ru">Исправлен показ необработанного HTML во всплывающей подсказке параметров средства просмотра журнала;</li>
@@ -1528,6 +1547,7 @@
           <li xml:lang="he">נוספה עמודת „פעילות אחרונה” שמציגה את הזמן שבו הייתה פעילות העלאה או הורדה בטורנט בפעם האחרונה. הערכים האלו נשמרים מדויקים בין הפעלות, כלומר לאחר הפעלת היישום מחדש.</li>
           <li xml:lang="it">Aggiunta di una colonna “Ultima attività”, che mostra l'ora in cui il torrent ha registrato l'ultima attività di caricamento o di scaricamento. Questi valori vengono mantenuti accurati tra una sessione e l'altra, ovvero anche dopo il riavvio del programma.</li>
           <li xml:lang="ka">დაემატა 'ბოლო აქტივობის' სვეტი, რომელიც აჩვენებს, როდის ჰქონდა ტორენტს ბოლო ატვირთვის, ან გადმოწერის აქტივობა. ეს მნიშვნელობები სწორად ინახება სესიებს შორის, მაგ: აპის რესტარტის შემდეგ.</li>
+          <li xml:lang="lv">Pievienota kolonna „Pēdējā aktivitāte“, kas rāda laiku, kad torentam pēdējo reizi bija augšupielādes vai lejupielādes aktivitāte. Šīs vērtības tiek saglabātas starp sesijām, t. i., arī pēc lietotnes pārstartēšanas.</li>
           <li xml:lang="nl">Een kolom 'Laatste activiteit' is toegevoegd die het tijdstip weergeeft waarop de torrent voor het laatst is geüpload of gedownload. Deze waarden blijven behouden tussen sessies, d.w.z. na het opnieuw opstarten van de toepassing.</li>
           <li xml:lang="pt-BR">Adicionada uma coluna "Última atividade" que mostra o momento em que o torrent teve atividade de upload ou download pela última vez. Esses valores são mantidos atualizados entre as sessões, ou seja, após reiniciar o aplicativo.</li>
           <li xml:lang="ru">Добавлен столбец «Последняя активность», показывающий время последней передачи или получения данных в торренте. Значения сохраняются между сеансами, то есть после перезапуска приложения;</li>
@@ -1555,6 +1575,7 @@
           <li xml:lang="he">תוקן צבע הרקע של לוח המצב של פריט ערוץ עדכונים בווידג׳ט הסינדיקציה</li>
           <li xml:lang="it">Correzione del colore di sfondo del pannello di stato delle voci delle fonti nell'oggetto delle sottoscrizioni</li>
           <li xml:lang="ka">გასწორდა ფონის ფერი ვიჯეტის ლენტის ელემენტის სტატუსის პანელისთვის</li>
+          <li xml:lang="lv">Izlabota sindikācijas logrīka barotnes vienuma statusa paneļa fona krāsa</li>
           <li xml:lang="nl">De achtergrondkleur van het statuspaneel voor feeditems in het syndicatiewidget is gecorrigeerd</li>
           <li xml:lang="pt-BR">Corrigida a cor de fundo do painel de status do item de feed do widget de sindicação</li>
           <li xml:lang="ru">Исправлен цвет фона панели состояния элемента ленты виджета синдикации;</li>
@@ -1582,6 +1603,7 @@
           <li xml:lang="he">נוספו עמודות לתצוגת הראשית שמציגים את הבתים שהועלו וירדו בהפעלה הנוכחית</li>
           <li xml:lang="it">Sono state aggiunte delle colonne alla vista principale, che mostrano il numero di byte caricati e scaricati nella sessione corrente</li>
           <li xml:lang="ka">დაემატა სვეტები მთავარ ხედში, რომლებიც მიმდინარე სესიაში გადმოწერილი, ან ატვირთული ბაიტების რაოდენობას აჩვენებს</li>
+          <li xml:lang="lv">Galvenajam skatam pievienotas kolonnas, kas rāda pašreizējā sesijā augšupielādēto un lejupielādēto baitu skaitu</li>
           <li xml:lang="nl">Er zijn kolommen toegevoegd aan de hoofdweergave die het aantal geüploade en gedownloade bytes in de huidige sessie weergeven</li>
           <li xml:lang="pt-BR">Adicionadas colunas à visualização principal, mostrando o número de bytes enviados e recebidos na sessão atual</li>
           <li xml:lang="ru">Добавлены столбцы в главное окно с количеством переданных и полученных байтов в текущем сеансе;</li>
@@ -1622,6 +1644,7 @@
           <li xml:lang="he">עמודת „הוספה” משתמשת מעתה בתבנית תאריך קצרה יותר</li>
           <li xml:lang="it">La colonna "Aggiunto" adesso utilizza un formato della data più corto</li>
           <li xml:lang="ka">'დამატებულია' სვეტი ახლა უფრო მოკლე თარიღის ფორმატს იყენებს</li>
+          <li xml:lang="lv">Kolonna „Pievienots“ tagad izmanto īsāku datuma formātu</li>
           <li xml:lang="nl">De kolom 'Toegevoegd' gebruikt nu een korter datumformaat</li>
           <li xml:lang="pt-BR">A coluna "Adicionado" agora usa um formato de data mais curto</li>
           <li xml:lang="ru">В столбце «Добавлено» используется сокращённый формат даты;</li>
@@ -1649,6 +1672,7 @@
           <li xml:lang="he">תוקנה קריסה בסגירת וידג׳ט הווידאו</li>
           <li xml:lang="it">Correzione di un crash che si verificava alla chiusura dell'oggetto video</li>
           <li xml:lang="ka">გასწორდა ავარიული დასრულება ვიდეოს ვიჯეტის დახურვისას</li>
+          <li xml:lang="lv">Izlabota avārija, aizverot video logrīku</li>
           <li xml:lang="nl">Een crash bij het sluiten van het videowidget is verholpen</li>
           <li xml:lang="pt-BR">Corrigido um erro que causava o fechamento inesperado do widget de vídeo</li>
           <li xml:lang="ru">Исправлено аварийное завершение при закрытии видеовиджета;</li>
@@ -1681,6 +1705,7 @@
           <li xml:lang="he">קבלת מקורות רשת שמשתמשים ב־HTTPS</li>
           <li xml:lang="it">Accettazione dei distributori web usando HTTPS</li>
           <li xml:lang="ka">ვებსიდების მიღება HTTPS-ით</li>
+          <li xml:lang="lv">Pieņem tīmekļa devējus, kas izmanto HTTPS</li>
           <li xml:lang="nl">Accepteer webseeds via HTTPS</li>
           <li xml:lang="pt-BR">Aceitar webseeds usando HTTPS</li>
           <li xml:lang="ru">Поддержка веб-сидов по протоколу HTTPS.</li>
@@ -1708,6 +1733,7 @@
           <li xml:lang="he">תוקנה תקלה שבתרשימים הופיע טקסט לבן על רקע לבן בתוסף הסטטיסטיקה</li>
           <li xml:lang="it">Correzione dei grafici con testo bianco su sfondo bianco nell'oggetto Statistiche</li>
           <li xml:lang="ka">გასწორდა სტატისტიკის დამატებაში გრაფიკებში თეთრი ტექსტის თეთრ ფონზე დახატვა</li>
+          <li xml:lang="lv">Izlaboti spraudņa „Statistika“ grafiki, kuros bija balts teksts uz balta fona</li>
           <li xml:lang="nl">Het probleem met grafieken met witte tekst op een witte achtergrond in de statistiekenplug-in is opgelost</li>
           <li xml:lang="pt-BR">Corrigido gráficos com texto branco sobre fundo branco no plugin de Estatísticas</li>
           <li xml:lang="ru">Исправлен белый текст на белом фоне в диаграммах модуля статистики;</li>
@@ -1741,6 +1767,7 @@
           <li xml:lang="he">תוקנה בעיה שחלונית ייבוא הטורנט לא מרשה לבחור קובצי ‎.torrent</li>
           <li xml:lang="it">Correzione del problema per cui la finestra di dialogo “Importa torrent” non permetteva di selezionare i file .torrent</li>
           <li xml:lang="ka">გასწორდა ტორენტის შემოტანის დიალოგის შეცდომა გადაცემული .torrent ფაილის კოპირებაში</li>
+          <li xml:lang="lv">Izlabots dialoglodziņš „Importēt torentu“, kas neļāva atlasīt .torrent datnes</li>
           <li xml:lang="nl">Het probleem is opgelost waarbij het dialoogvenster 'Torrent importeren' het selecteren van .torrent-bestanden ongedaan maakte</li>
           <li xml:lang="pt-BR">Corrigido o problema que impedia a seleção de arquivos .torrent na caixa de diálogo "Importar torrent"</li>
           <li xml:lang="ru">Исправлена ошибка в диалоге импорта торрентов, не позволявшая выбрать файлы .torrent;</li>
@@ -1778,6 +1805,7 @@
           <li xml:lang="he">נוספה פעולה לשנות את שמות הקבצים בתפריט ההקשר של וידג׳ט המידע</li>
           <li xml:lang="it">È stata aggiunta un'azione per rinominare i file nel menu contestuale dell'oggetto Informazioni</li>
           <li xml:lang="ka">დაემატა ქმედება ინფორმაციის ვიჯეტის კონტექსტურ მენიუში ფაილების სახელის გადასარმევად</li>
+          <li xml:lang="lv">Informācijas logrīka konteksta izvēlnē pievienota darbība datņu pārdēvēšanai</li>
           <li xml:lang="nl">Er is een actie toegevoegd om bestanden te hernoemen in het contextmenu van het Info-widget</li>
           <li xml:lang="pt-BR">Adicionada uma ação para renomear arquivos no menu de contexto do widget de informações</li>
           <li xml:lang="ru">Добавлено действие для переименования файлов в контекстном меню информационного виджета;</li>
@@ -1805,6 +1833,7 @@
           <li xml:lang="he">לשמור את קובצי המגנטים עם כל עדכון שלהם, כדי שנתוני המגנט לא הולכים לאיבוד אם היישום קורס</li>
           <li xml:lang="it">Salvataggio dei collegamenti magnetici ogni volta che vengono aggiornati, in modo che i loro dati non vadano persi in caso di arresto anomalo del programma</li>
           <li xml:lang="ka">მაგნიტების ფაილის შენახვა, როცა ის განახლდება, რომ მაგნიტური მონაცემები არ დაიკარგოს, თუ აპლიკაცია ავარიულად დასრულდება</li>
+          <li xml:lang="lv">Magnētu datne tiek saglabāta katrā atjaunināšanas reizē, lai magnētu dati netiktu zaudēti, ja lietotne avarē</li>
           <li xml:lang="nl">Sla het magnetenbestand op telkens wanneer het wordt bijgewerkt, zodat de magnetengegevens niet verloren gaan als de app crasht</li>
           <li xml:lang="pt-BR">Salva o arquivo de ímãs sempre que ele for atualizado, para que os dados dos ímãs não sejam perdidos caso o aplicativo apresente falhas</li>
           <li xml:lang="ru">Сохранение файла с магнет-ссылками при его обновлении для предотвращения потери данных при аварийном завершении приложения;</li>
@@ -1831,6 +1860,7 @@
           <li xml:lang="he">נעשה שימוש בסמל שונה לתור זריעה ותור הורדה</li>
           <li xml:lang="it">Utilizzo di un'icona diversa per la distribuzione in coda e lo scaricamento in coda</li>
           <li xml:lang="ka">სხვადასხვა ხატულას გამოყენება სიდინგისთვის და გადმოწერის რიგისთვის</li>
+          <li xml:lang="lv">Rindā gaidošai dalīšanai un rindā gaidošai lejupielādei tiek izmantotas atšķirīgas ikonas</li>
           <li xml:lang="nl">Gebruik een ander pictogram voor het in de wachtrij plaatsen van seed-bestanden en het in de wachtrij plaatsen van download-bestanden</li>
           <li xml:lang="pt-BR">Usa um ícone diferente para o compartilhamento em fila e para o download em fila</li>
           <li xml:lang="ru">Разные значки для отложенной раздачи и отложенной загрузки;</li>
@@ -1867,6 +1897,7 @@
           <li xml:lang="he">הוסב ל־Qt 6</li>
           <li xml:lang="it">Conversione a Qt 6</li>
           <li xml:lang="ka">გადატანილია Qt6-ზე</li>
+          <li xml:lang="lv">Pārnests uz Qt 6</li>
           <li xml:lang="nl">Overgezet naar Qt 6</li>
           <li xml:lang="pt-BR">Porte para o Qt6</li>
           <li xml:lang="ru">Перенос на Qt 6</li>
@@ -1894,6 +1925,7 @@
           <li xml:lang="he">עברנו להשתמש בסמל שורת מערכת סמלי</li>
           <li xml:lang="it">Uso di un'icona del vassoio di sistema simbolica</li>
           <li xml:lang="ka">სისტემის კუთხეში ხატულის ჩვენება</li>
+          <li xml:lang="lv">Tiek izmantota simboliska sistēmas joslas ikona</li>
           <li xml:lang="nl">Een symbolisch systeemvakpictogram gebruiken</li>
           <li xml:lang="pt-BR">Usar um ícone simbólico na bandeja do sistema</li>
           <li xml:lang="ru">Использование символического значка в области уведомлений;</li>
@@ -1921,6 +1953,7 @@
           <li xml:lang="he">תוסף החיפוש השתפר: הוסר סרגל חיפוש מיותר, נעשה שימוש בלשוניות שניתן להסיר במקום כפתור מחיקה בהתאמה אישית, נעשה שימוש בכפתורים עם סמלים בלבד לחזרה, קדימה וריענון.</li>
           <li xml:lang="it">Miglioramento dell'estensione di ricerca: rimozione della barra di ricerca ridondante; utilizzo di schede rimovibili al posto di un pulsante di eliminazione personalizzato; utilizzo di pulsanti a sola icona per Indietro, Avanti e Aggiorna</li>
           <li xml:lang="ka">გაუმჯობესდა ძებნის დამატება: წაიშალა მეორე ძებნის პანელი. გამოიყენება წაშლადი ჩანართები მორგებული წაშლის ღილაკის მაგიერ. გამოიყენება მხოლოდ-ხატულების მქონე ღილაკები ქმედებებისთვის უკან, წინ და თავიდან ჩატვირთვა</li>
+          <li xml:lang="lv">Uzlabots meklēšanas spraudnis: noņemta liekā meklēšanas josla; pielāgotās dzēšanas pogas vietā izmantotas aizveramas cilnes; pogām „Atpakaļ“, „Uz priekšu“ un „Pārlādēt“ izmantotas tikai ikonas</li>
           <li xml:lang="nl">De zoekplug-in is verbeterd: de overbodige zoekbalk is verwijderd; verwijderbare tabbladen worden gebruikt in plaats van een aangepaste verwijderknop; voor knoppen voor Terug, Vooruit en Herladen worden alleen pictogrammen gebruikt.</li>
           <li xml:lang="pt-BR">Melhoria do plugin de busca: removida a barra de busca redundante; uso de abas removíveis em vez de um botão de exclusão personalizado; e utilização de botões com ícones para Voltar, Avançar e Recarregar</li>
           <li xml:lang="ru">Улучшен модуль поиска: удалена избыточная панель поиска; использованы закрываемые вкладки вместо пользовательской кнопки удаления; для кнопок «Назад», «Вперёд» и «Обновить» использованы значки без текста;</li>
@@ -1948,6 +1981,7 @@
           <li xml:lang="he">הריווח של מגוון רחב של וידג׳טים השתפר והרבה מממשק המשתמש הוסב להשתמש במראה נטול מסגרות</li>
           <li xml:lang="it">Ottimizzazione delle spaziature tra i vari oggetti, inoltre gran parte dell'interfaccia utente è stata modificata per adottarsi a un nuovo stile senza bordi</li>
           <li xml:lang="ka">გაუმჯობესდა სხვადასხვა ვიჯეტებს შორის დაშორება და ინტერფეისის უდიდესი ნაწილი გადატანილია უჩარჩოო ხედის გამოყენებაზე</li>
+          <li xml:lang="lv">Uzlabotas dažādu logrīku atstarpes, un liela daļa saskarnes pārnesta uz jaunu bezrāmju izskatu</li>
           <li xml:lang="nl">De afstand tussen verschillende widgets is verbeterd en een groot deel van de gebruikersinterface is aangepast naar een nieuwe, frameloos uiterlijk.</li>
           <li xml:lang="pt-BR">Melhoria do espaçamento de vários widgets e adaptação de grande parte da interface do usuário para um novo visual sem moldura</li>
           <li xml:lang="ru">Улучшены отступы между элементами управления; большая часть интерфейса переведена на новый внешний вид без рамок.</li>
@@ -1974,6 +2008,7 @@
           <li xml:lang="he">תוקנו דגלי המדינות בלשונית העמיתים בווידג׳ט המידע</li>
           <li xml:lang="it">Correzione del problema di visualizzazione delle bandiere delle nazioni nella scheda "Nodi" dell'oggetto Informazioni</li>
           <li xml:lang="ka">გასწორდა ქვეყნის ალმების ჩვენება ინფორმაციის ვიჯეტის პარტნიორების ჩანართში</li>
+          <li xml:lang="lv">Izlaboti valstu karogi informācijas logrīka cilnē „Dalībnieki“</li>
           <li xml:lang="nl">Opgelost: het probleem met de landvlaggen in het tabblad 'Peers' van de infowidget.</li>
           <li xml:lang="pt-BR">Corrigido o problema com as bandeiras dos países na aba "Pares" do widget de informações</li>
           <li xml:lang="ru">Исправлено отображение флагов стран на вкладке «Участники» информационного виджета;</li>
@@ -2001,6 +2036,7 @@
           <li xml:lang="he">תוקנה בעיה שחלונית ייבוא טורנט נכשלה בהעתקת קובץ ה־‎.torrent הנתון</li>
           <li xml:lang="it">Correzione del problema per cui la finestra di dialogo Importa torrent non riusciva a copiare il file .torrent specificato</li>
           <li xml:lang="ka">გასწორდა ტორენტის შემოტანის დიალოგის შეცდომა გადაცემული .torrent ფაილის კოპირებაში</li>
+          <li xml:lang="lv">Izlabots dialoglodziņš „Importēt torentu“, kas nespēja nokopēt norādīto .torrent datni</li>
           <li xml:lang="nl">Opgelost: het probleem waarbij het dialoogvenster 'Torrent importeren' er niet in slaagde het opgegeven .torrent-bestand te kopiëren.</li>
           <li xml:lang="pt-BR">Corrigido o problema na caixa de diálogo de importação de torrent ao copiar o arquivo .torrent fornecido</li>
           <li xml:lang="ru">Исправлена ошибка в диалоге импорта торрентов при копировании указанного файла .torrent;</li>
@@ -2027,6 +2063,7 @@
           <li xml:lang="he">תוקנה בעיה שחלונית צצה בסרגל החלקים לא הציגה את המקרא כמו שצריך</li>
           <li xml:lang="it">Correzione del problema per cui il suggerimento della barra delle parti non visualizzava correttamente la legenda</li>
           <li xml:lang="ka">გასწორდა სეგმენტების მინიშნება, რომელიც ახსნას სწორად არ აჩვენებდა</li>
+          <li xml:lang="lv">Izlabots daļu joslas rīka padoms, kas pareizi nerādīja leģendu</li>
           <li xml:lang="nl">Opgelost: het probleem waarbij de hulpballon van de balk met gedeelten de legenda niet correct weergaf.</li>
           <li xml:lang="pt-BR">Corrigido o problema em que a legenda não era exibida corretamente na dica da barra de ferramentas</li>
           <li xml:lang="ru">Исправлена некорректное отображение легенды во всплывающей подсказке индикатора загрузки;</li>
@@ -2054,6 +2091,7 @@
           <li xml:lang="he">השבתת תיעוד לקובץ כברירת מחדל כדי להימנע מכתיבות לא הכרחיות למערכת הקבצים, אפשר להעביר את ארגומנט שורת הפקודות `‎--enable-logging` כדי להפעיל תיעוד לקובץ</li>
           <li xml:lang="it">Disattivazione della registrazione su file per impostazione predefinita, per evitare scritture superflue sul filesystem; per abilitare la registrazione su file è possibile passare l'argomento della riga di comando `--enable-logging`</li>
           <li xml:lang="ka">ჟურნალის ფაილში ჩაწერა გაითიშა ნაგულისხმევად ფაილურ სისტემაში ზედმეტი ჩაწერების თავიდან ასაცილებლად. ჩასართავად გამოიყენეთ ბრძანების სტრიქონის პარამეტრი '--enable-logging'</li>
+          <li xml:lang="lv">Pēc noklusējuma izslēgta žurnalēšana datnē, lai izvairītos no nevajadzīgas rakstīšanas datņu sistēmā; lai ieslēgtu žurnalēšanu datnē, var norādīt komandrindas argumentu `--enable-logging`</li>
           <li xml:lang="nl">Het loggen naar een bestand is standaard uitgeschakeld om onnodige schrijfbewerkingen naar het bestandssysteem te voorkomen. Het opdrachtregelargument `--enable-logging` kan worden doorgegeven om het loggen naar een bestand in te schakelen.</li>
           <li xml:lang="pt-BR">Desativado o registro em arquivo por padrão para evitar gravações desnecessárias no sistema de arquivos; o argumento de linha de comando `--enable-logging` pode ser passado para ativar o registro em arquivo</li>
           <li xml:lang="ru">Отключено ведение журнала в файл по умолчанию во избежание лишних операций записи в файловую систему; для его включения можно передать аргумент командной строки `--enable-logging`.</li>
@@ -2080,6 +2118,7 @@
           <li xml:lang="he">תוקנה בעיה שחלונית צצה בסרגל החלקים לא הציגה את המקרא כמו שצריך</li>
           <li xml:lang="it">Correzione del problema per cui il suggerimento della barra delle parti non visualizzava correttamente la legenda</li>
           <li xml:lang="ka">გასწორდა სეგმენტების მინიშნება, რომელიც ახსნას სწორად არ აჩვენებდა</li>
+          <li xml:lang="lv">Izlabots daļu joslas rīka padoms, kas pareizi nerādīja leģendu</li>
           <li xml:lang="nl">Opgelost: het probleem waarbij de hulpballon van de balk met gedeelten de legenda niet correct weergaf.</li>
           <li xml:lang="pt-BR">Corrigido o problema em que a legenda não era exibida corretamente na dica da barra de ferramentas</li>
           <li xml:lang="ru">Исправлена некорректное отображение легенды во всплывающей подсказке индикатора загрузки;</li>
@@ -2107,6 +2146,7 @@
           <li xml:lang="he">תוקנו פעולות מקשי קיצור מקיפים</li>
           <li xml:lang="it">Correzione delle azioni delle scorciatoie globali</li>
           <li xml:lang="ka">გასწორდა გლობალური მალსახმობის ქმედებები</li>
+          <li xml:lang="lv">Izlabotas globālo saīšņu darbības</li>
           <li xml:lang="nl">Opgelost: globale sneltoetsacties</li>
           <li xml:lang="pt-BR">Correção das ações de atalho globais</li>
           <li xml:lang="ru">Исправлены действия глобальных комбинаций клавиш;</li>
