@@ -1050,6 +1050,10 @@
           <li xml:lang="pt-BR">Corrigidos alguns pequenos vazamentos de memória</li>
           <li xml:lang="ru">Устранены небольшие утечки памяти;</li>
           <li xml:lang="sl">Odpravljeno nekaj manjših puščanj pomnilnika</li>
+          <li xml:lang="sr">Поправљено неколико мањих цурења меморије</li>
+          <li xml:lang="sr-Latn">Popravljeno nekoliko manjih curenja memorije</li>
+          <li xml:lang="sr-ijekavian">Поправљено неколико мањих цурења меморије</li>
+          <li xml:lang="sr-ijekavianlatin">Popravljeno nekoliko manjih curenja memorije</li>
           <li xml:lang="tr">Küçük bellek sızıntıları giderildi</li>
           <li xml:lang="uk">Виправлено деякі незначні витоки пам'яті</li>
           <li xml:lang="uz">Ayrim kiçik xotira sizib çiqişlari tuzatildi</li>
@@ -1067,6 +1071,10 @@
           <li xml:lang="pt-BR">Corrigida uma falha que ocorria ao baixar dados de torrent a partir de um link magnético</li>
           <li xml:lang="ru">Исправлено аварийное завершение при загрузке данных торрента по magnet-ссылке;</li>
           <li xml:lang="sl">Odpravljeno sesutje pri prenosu torrent podatkov za magnetno povezavo</li>
+          <li xml:lang="sr">Поправљено рушење при преузимању података торента за магнетску везу</li>
+          <li xml:lang="sr-Latn">Popravljeno rušenje pri preuzimanju podataka torenta za magnetsku vezu</li>
+          <li xml:lang="sr-ijekavian">Поправљено рушење при преузимању података торента за магнетску везу</li>
+          <li xml:lang="sr-ijekavianlatin">Popravljeno rušenje pri preuzimanju podataka torenta za magnetsku vezu</li>
           <li xml:lang="tr">Bir mıknatıs bağlantıdan torrent indirirken oluşan bir çökme düzeltildi.</li>
           <li xml:lang="uk">Усунено аварійне завершення при отриманні даних торента для маґнет-посилання</li>
           <li xml:lang="uz">Magnet havola uçun torrent maʼlumotlarini yuklab olişda yuzaga keladigan işdan çiqiş tuzatildi</li>
@@ -1084,6 +1092,10 @@
           <li xml:lang="pt-BR">Corrigido um travamento na janela de diálogo de Ordem de Download</li>
           <li xml:lang="ru">Исправлено аварийное завершение в диалоге «Порядок загрузки».</li>
           <li xml:lang="sl">Odpravljena je bila zrušitev v pogovornem oknu za vrstni red prenosov</li>
+          <li xml:lang="sr">Поправљено рушење у дијалогу „Редослед преузимања“</li>
+          <li xml:lang="sr-Latn">Popravljeno rušenje u dijalogu „Redosled preuzimanja“</li>
+          <li xml:lang="sr-ijekavian">Поправљено рушење у дијалогу „Редослијед преузимања“</li>
+          <li xml:lang="sr-ijekavianlatin">Popravljeno rušenje u dijalogu „Redoslijed preuzimanja“</li>
           <li xml:lang="tr">İndirme Sırası iletişim kutusunda oluşan bir çökme düzeltildi.</li>
           <li xml:lang="uk">Усунено аварійне завершення роботи у вікні порядку отримання даних</li>
           <li xml:lang="uz">Yuklab oliş tartibi oynasida yuzaga keladigan işdan çiqiş tuzatildi</li>
@@ -1395,6 +1407,10 @@
           <li xml:lang="pt-BR">Adicionado um gerenciador de fila de download para feeds de sindicação, para processar downloads sequenciais e realizar novas tentativas em caso de falha</li>
           <li xml:lang="ru">В модуль RSS-лент добавлен диспетчер очереди загрузок: загрузки выполняются по очереди, неудавшиеся повторяются;</li>
           <li xml:lang="sl">Dodan je upravljalnik čakalne vrste za prenose za sindicirane vire za obdelavo zaporednih prenosov in ponovni poskus neuspelih prenosov</li>
+          <li xml:lang="sr">Додат менаџер реда преузимања за доводе синдикације, који обавља узастопна преузимања и понавља неуспела преузимања</li>
+          <li xml:lang="sr-Latn">Dodat menadžer reda preuzimanja za dovode sindikacije, koji obavlja uzastopna preuzimanja i ponavlja neuspela preuzimanja</li>
+          <li xml:lang="sr-ijekavian">Додат менаџер реда преузимања за доводе синдикације, који обавља узастопна преузимања и понавља неуспјела преузимања</li>
+          <li xml:lang="sr-ijekavianlatin">Dodat menadžer reda preuzimanja za dovode sindikacije, koji obavlja uzastopna preuzimanja i ponavlja neuspjela preuzimanja</li>
           <li xml:lang="tr">Sıralı indirmeleri işlemek ve başarısız indirmeleri yeniden denemek üzere dağıtım akışlarına yönelik bir indirme kuyruğu yöneticisi eklendi.</li>
           <li xml:lang="uk">Додано керування чергою отримання даних для синдикаційних подач, що забезпечує послідовне отримання даних та повторні спроби отримання даних у разі невдачі.</li>
           <li xml:lang="uz">Sindikatsiya lentalari uçun ketma-ket yuklab olişlarni boşqariş va muvaffaqiyatsiz yuklab olişlarni qayta urinib köriş uçun yuklab oliş navbati menejeri qöşildi</li>
@@ -1412,6 +1428,10 @@
           <li xml:lang="pt-BR">Portado o plugin de reprodutor de mídia do Phonon para o Qt Multimedia</li>
           <li xml:lang="ru">Модуль медиапроигрывателя переведён с Phonon на Qt Multimedia;</li>
           <li xml:lang="sl">Prenesen vtičnik za predvajalnik predstavnostnih vsebin s Phonona na Qt Multimedia</li>
+          <li xml:lang="sr">Пренесен прикључак медија плејера са Фонона на Qt Multimedia</li>
+          <li xml:lang="sr-Latn">Prenesen priključak medija plejera sa Phonona na Qt Multimedia</li>
+          <li xml:lang="sr-ijekavian">Пренесен прикључак медија плејера са Фонона на Qt Multimedia</li>
+          <li xml:lang="sr-ijekavianlatin">Prenesen priključak medija plejera sa Phonona na Qt Multimedia</li>
           <li xml:lang="tr">Ortam oynatıcısı eklentisi, Phonon’dan Qt Multimedia’ya aktarıldı.</li>
           <li xml:lang="uk">Портовано додаток програвача мультимедійних даних з Phonon на Qt Multimedia</li>
           <li xml:lang="uz">Media pleyer plagini Phonon dan Qt Multimedia ga ötkazildi</li>
@@ -1429,6 +1449,10 @@
           <li xml:lang="pt-BR">Adicionado um rótulo no plugin de sindicação para exibir o horário da última atualização de um feed</li>
           <li xml:lang="ru">В модуле RSS-лент добавлена надпись со временем последнего обновления ленты.</li>
           <li xml:lang="sl">V vtičnik za sindiciranje je bila dodana oznaka, ki prikazuje čas zadnje posodobitve vira</li>
+          <li xml:lang="sr">Додата етикета у прикључак синдикације која приказује време последњег ажурирања довода</li>
+          <li xml:lang="sr-Latn">Dodata etiketa u priključak sindikacije koja prikazuje vreme poslednjeg ažuriranja dovoda</li>
+          <li xml:lang="sr-ijekavian">Додата етикета у прикључак синдикације која приказује вријеме посљедњег ажурирања довода</li>
+          <li xml:lang="sr-ijekavianlatin">Dodata etiketa u priključak sindikacije koja prikazuje vrijeme posljednjeg ažuriranja dovoda</li>
           <li xml:lang="tr">Bir beslemenin en son güncellendiği zamanı göstermek için eşzamanlama eklentisine bir etiket eklendi.</li>
           <li xml:lang="uk">У додатку синдикації додано мітку, яка показує час останнього оновлення подачі</li>
           <li xml:lang="uz">Sindikatsiya plaginiga lenta oxirgi marta yangilangan vaqtni körsatuvçi yorliq qöşildi</li>
