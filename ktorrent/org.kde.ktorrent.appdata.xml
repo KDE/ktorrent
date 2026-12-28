@@ -1295,7 +1295,7 @@
           <li xml:lang="sv">Rättade en felaktig beräkning av antalet motparter för ANNOUNCE-svaret från en UDP-spårare. Det innebar att KTorrent försökte ansluta till icke-existerande motparter.</li>
           <li xml:lang="tr">Bir UDP izleyicisinden gelen ANNOUNCE yanıtı için olan eş sayısının yanlış bir biçimde hesaplanması sorunu düzeltildi. Bu, KTorrent’in var olmayan eşlere bağlanmaya çalıştığı anlamına geliyordu.</li>
           <li xml:lang="uk">Виправлено помилку в розрахунку кількості вузлів для відповіді ANNOUNCE від UDP-трекера. Через це KTorrent намагався встановити з'єднання із вузлами, яких не існує</li>
-          <li xml:lang="uz">UDP trekeridan ANNOUNCE javobi uçun pirlar sonini notöğri hisoblaş tuzatildi. Bu KTorrent mavjud bölmas pirlarga ulanişga urinayotganini anglatardi</li>
+          <li xml:lang="uz">UDP trekeridan ANNOUNCE javobi uçun pirlar sonini notöğri hisoblaş tuzatildi. Bu KTorrent mavjud bölmagan pirlarga ulanişga urinayotganini anglatardi</li>
           <li xml:lang="zh-CN">修复了 UDP tracker 返回 ANNOUNCE 响应时对对等节点数量的错误计算问题。此前，KTorrent 会尝试连接不存在的对等节点。</li>
           <li xml:lang="zh-TW">修正為來自 UDP 追蹤器的 ANNOUNCE 回應計算的端點數量。這代表之前 KTorrent 會嘗試連線到不存在的端點</li>
         </ul>
