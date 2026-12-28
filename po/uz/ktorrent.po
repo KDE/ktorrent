@@ -1095,7 +1095,7 @@ msgstr "Yuqoriga köçiriş"
 #: ktorrent/tools/queuemanagerwidget.cpp:72
 #, kde-format
 msgid "Move Down"
-msgstr "Oynani joyidan köçiriş"
+msgstr "Pastga köçiriş"
 
 #. i18n: ectx: attribute (title), widget (QWidget, m_dht_tab)
 #: ktorrent/dialogs/torrentcreatordlg.ui:240
@@ -1650,7 +1650,7 @@ msgid ""
 msgstr ""
 "InfoWidget plaginida işlatiladigan IP-Country maʼlumotlar bazasi "
 "taʼminotçisi.\n"
-"Ma’lumotlar Creative Commons Attribution 4.0\n"
+"Maʼlumotlar Creative Commons Attribution 4.0\n"
 "International License https://creativecommons.org/licenses/by/4.0/ ostida "
 "litsenziyalangan.\n"
 "Bayroqlar http://flags.blogpotato.de/ dan olingan, ularga ham rahmat."
@@ -2223,7 +2223,7 @@ msgid ""
 "be prioritized for previewing.</p>"
 msgstr ""
 "<p>Oldindan köriş uçun ustuvor qilinadigan audio fayl boşidagi va oxiridagi "
-"ma’lumotlar miqdori.</p>"
+"maʼlumotlar miqdori.</p>"
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_previewSizeAudio)
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_previewSizeVideo)
@@ -2246,7 +2246,7 @@ msgid ""
 "be prioritized for previewing.</p>"
 msgstr ""
 "<p>Oldindan köriş uçun ustuvor qilinadigan video fayl boşidagi va oxiridagi "
-"ma’lumotlar miqdori.</p>"
+"maʼlumotlar miqdori.</p>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: ktorrent/pref/advancedpref.ui:285
@@ -2640,7 +2640,7 @@ msgid ""
 "Directory to store information about all torrents currently opened in "
 "KTorrent."
 msgstr ""
-"Hozirda KTorrent’da oçiq bölgan barça torrentlar haqidagi maʼlumotlarni "
+"Hozirda KTorrentʼda oçiq bölgan barça torrentlar haqidagi maʼlumotlarni "
 "saqlaş jildi."
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_useSaveDir)
@@ -2838,7 +2838,7 @@ msgid ""
 msgstr ""
 "<p>UDP treker protokoli uçun işlatiladigan port.</p>\n"
 "<p><span style=\" font-weight:600;\">Diqqat:</span> Agar siz router ortida "
-"bölsangiz, uşbu port yönaştirilişi kerak. UPnP plagini buni siz uçun qilişi "
+"bölsangiz, uşbu port yönaltirilişi kerak. UPnP plagini buni siz uçun qilişi "
 "mumkin.</p>"
 
 #. i18n: ectx: property (text), widget (QLabel, label_7)
@@ -3009,7 +3009,7 @@ msgid ""
 "Let KTorrent calculate the recommended settings based upon the bandwidth you "
 "have available."
 msgstr ""
-"Mavjud ötkazuvçanligingiz asosida KTorrent’ga tavsiya etilgan sozlamalarni "
+"Mavjud ötkazuvçanligingiz asosida KTorrentʼga tavsiya etilgan sozlamalarni "
 "hisoblaşga ruxsat bering."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_recommended_settings)
@@ -3315,7 +3315,7 @@ msgstr ""
 #, kde-format
 msgctxt "@title:group Options regarding Seeding"
 msgid "Seeding"
-msgstr "Tarqatilmoqda"
+msgstr "Tarqatiş"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_keepSeeding)
 #: ktorrent/pref/qmpref.ui:165
@@ -3894,7 +3894,7 @@ msgstr[1] "%1 tadan ortiq torrentni yuklab olib bölmaydi. <br>"
 #, kde-format
 msgid "Go to Settings -> Configure KTorrent, if you want to change the limits."
 msgstr ""
-"Agar çeklovlarni özgartirmoqçi bölsangiz, Sozlamalar -> KTorrent’ni sozlaş "
+"Agar çeklovlarni özgartirmoqçi bölsangiz, Sozlamalar -> KTorrentʼni sozlaş "
 "bölimiga öting."
 
 #: ktorrent/trayicon.cpp:309
@@ -4105,7 +4105,7 @@ msgstr "Xatolar:"
 #, kde-format
 msgctxt "Noun"
 msgid "Filter…"
-msgstr "Filtrlaş…"
+msgstr "Filtr…"
 
 #: ktorrent/view/view.cpp:133
 #, kde-format
@@ -4541,7 +4541,7 @@ msgstr "KTUPnPTest"
 #: ktupnptest/main.cpp:27
 #, kde-format
 msgid "KTorrent's UPnP test application"
-msgstr "KTorrent’ning UPnP sinov ilovasi"
+msgstr "KTorrentʼning UPnP sinov ilovasi"
 
 #: ktupnptest/main.cpp:29
 #, kde-format
@@ -4588,13 +4588,13 @@ msgstr "UDP"
 #: ktupnptest/upnptestwidget.ui:125 plugins/upnp/upnpwidget.ui:27
 #, kde-format
 msgid "Forward"
-msgstr "Yönaştiriş"
+msgstr "Yönaltiriş"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_undo_forward)
 #: ktupnptest/upnptestwidget.ui:132 plugins/upnp/upnpwidget.ui:34
 #, kde-format
 msgid "Undo Forward"
-msgstr "Yönaştirişni bekor qiliş"
+msgstr "Yönaltirişni bekor qiliş"
 
 #. i18n: ectx: property (text), widget (QCheckBox, m_verbose)
 #: ktupnptest/upnptestwidget.ui:139
@@ -7428,7 +7428,7 @@ msgstr "Yuklab oliş"
 #: plugins/search/webview.cpp:107
 #, kde-format
 msgid "Home"
-msgstr "Home"
+msgstr "Boş sahifa"
 
 #: plugins/search/webview.cpp:108
 #, kde-format
@@ -7493,7 +7493,7 @@ msgstr "Kutiş rejimi (tezkor xotirada töxtatib turiş)"
 #: plugins/shutdown/shutdownruleset.cpp:263
 #, kde-format
 msgid "Hibernate (suspend to disk)"
-msgstr "Gipernatsiya (diskda töxtatib turiş)"
+msgstr "Gibernatsiya (diskda töxtatib turiş)"
 
 #: plugins/shutdown/shutdowndlg.cpp:50
 #, kde-format
@@ -7900,7 +7900,7 @@ msgid ""
 "underline'>Legend:</h1><ul type='square'>"
 msgstr ""
 "<h1 align='center' style='font-size: large; text-decoration: "
-"underline'>Afsona:</h1><ul type='square'>"
+"underline'>Şartli belgilar:</h1><ul type='square'>"
 
 #: plugins/stats/drawer/KPlotWgtDrawer.cc:312
 #: plugins/stats/drawer/PlainChartDrawer.cc:483
@@ -7924,7 +7924,7 @@ msgstr "Rasm sifatida saqlaş…"
 #, kde-format
 msgctxt "@action:inmenu Recalculate the 0Y axis and then redraw the chart"
 msgid "Rescale"
-msgstr "Masştabni tiklaş"
+msgstr "Qayta masştablaş"
 
 #: plugins/stats/drawer/KPlotWgtDrawer.cc:362
 #: plugins/stats/drawer/PlainChartDrawer.cc:306
@@ -8462,7 +8462,7 @@ msgstr ""
 #: plugins/syndication/filtereditor.ui:22
 #, kde-format
 msgid "Name:"
-msgstr "Ismi:"
+msgstr "Nomi:"
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab)
 #: plugins/syndication/filtereditor.ui:38
@@ -8909,7 +8909,7 @@ msgstr "Qurilma"
 #: plugins/upnp/routermodel.cpp:63
 #, kde-format
 msgid "Ports Forwarded"
-msgstr "Yönaştirilgan portlar"
+msgstr "Yönaltirilgan portlar"
 
 #: plugins/upnp/routermodel.cpp:109
 #, kde-format
