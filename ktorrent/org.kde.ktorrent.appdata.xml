@@ -1044,6 +1044,7 @@
           <li xml:lang="cs">Opraveny některé drobné úniky paměti</li>
           <li xml:lang="es">Arregladas algunas pérdidas de memoria</li>
           <li xml:lang="he">תוקנו כמה דליפות זיכרון מזעריות</li>
+          <li xml:lang="it">Correzione di perdite di memoria minori</li>
           <li xml:lang="ka">გასწორდა რამდენიმე მცირე მეხსიერების გაჟონვა</li>
           <li xml:lang="lv">Izlabotas dažas nelielas atmiņas noplūdes</li>
           <li xml:lang="nl">Enige kleine geheugenlekken opgelost</li>
@@ -1422,6 +1423,7 @@
           <li xml:lang="cs">Přenesen modul přehrávače médií z Phononu do Qt Multimedia</li>
           <li xml:lang="es">Migrado el complemento de reproducción de Phonon a Qt Multimedia</li>
           <li xml:lang="he">תוסף נגן המדיה הוסב מ־Phonon למולטימדיה של Qt</li>
+          <li xml:lang="it">L'estensione del lettore multimediale è stata portata da Phonon a Qt Multimedia</li>
           <li xml:lang="ka">მედიის დამკვრელის დამატება გადაწერილია Phonon-დან Qt Multimedia-ზე</li>
           <li xml:lang="lv">Multivides atskaņotāja spraudnis pārnests no „Phonon“ uz „Qt Multimedia“</li>
           <li xml:lang="nl">De mediaspeler-plug-in overgezet van Phonon naar Qt Multimedia</li>
@@ -1990,7 +1992,7 @@
           <li xml:lang="sv">Förbättrade sökinsticksprogram: tog bort den redundanta sökraden; använde flyttbara flikar istället för en anpassad raderingsknapp; använde ikonknappar för Bakåt, Framåt och Läs in igen</li>
           <li xml:lang="tr">Arama eklentisi iyileştirildi: Gereksiz arama çubuğu kaldırıldı; özel silme düğmesi yerine çıkarılabilir sekmeler kullanıldı; Geri, İleri ve Yeniden Yükle için yalnızca simge içeren düğmeler kullanıldı.</li>
           <li xml:lang="uk">Удосконалено додаток пошуку: вилучено зайвий рядок пошуку; використано придатні до вилучення вкладки замість кнопки вилучення; для дій «Назад», «Вперед» та «Перезавантажити» використано кнопки, на яких є лише піктограми.</li>
-          <li xml:lang="uz">Qidiriş plagini yaxşilandi: ortiqça qidiriş satri olib taşlandi; ixtiyoriy öçiriş tugmasi örniga olib taşlanadigan varaqlar işlatildi; Orqaga, Oldinga va Qayta yuklaş uçun faqat nişonçali tugmalar işlatildi</li>
+          <li xml:lang="uz">Qidiriş plagini yaxşilandi: ortiqça qidiriş satri olib taşlandi; maxsus öçiriş tugmasi örniga olib taşlanadigan varaqlar işlatildi; Orqaga, Oldinga va Qayta yuklaş uçun faqat nişonçali tugmalar işlatildi</li>
           <li xml:lang="zh-CN">改进了搜索插件：移除了多余的搜索栏；使用可移除标签页替代自定义删除按钮；将“后退”、“前进”和“重新加载”按钮改为仅图标按钮</li>
           <li xml:lang="zh-TW">改善搜尋外掛程式：移除多餘的搜尋列；使用可移除的分頁而非自訂刪除按鈕；為返回、向前、重新載入使用僅圖示的按鈕</li>
           <li>Improved the spacings of various widgets, and ported much of the UI to use a new frameless look</li>
