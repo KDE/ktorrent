@@ -1327,7 +1327,7 @@ msgstr "Heç qanday savol söramasdan torrentni oçiş"
 #: ktorrent/gui.cpp:395
 #, kde-format
 msgid "Open URL"
-msgstr "URLʼni oçiş"
+msgstr "URLni oçiş"
 
 #: ktorrent/gui.cpp:396
 #, kde-format
@@ -1361,7 +1361,7 @@ msgstr "Torrentni import qiliş"
 #: ktorrent/gui.cpp:413
 #, kde-format
 msgid "Show/Hide KTorrent"
-msgstr "KTorrent’ni körsatiş/yaşiriş"
+msgstr "KTorrentni körsatiş/yaşiriş"
 
 #: ktorrent/gui.cpp:432
 #, kde-format
@@ -1719,7 +1719,7 @@ msgstr "Alexander Dymo"
 #: ktorrent/main.cpp:143
 #, kde-format
 msgid "IDEAl code from KDevelop"
-msgstr "KDevelop’dan IDEAl kodi"
+msgstr "KDevelopdan IDEAl kodi"
 
 #: ktorrent/main.cpp:144
 #, kde-format
@@ -1734,7 +1734,7 @@ msgstr "ipfilter plaginida aylantiriş tezligini yaxşilaş"
 #: ktorrent/main.cpp:145
 #, kde-format
 msgid "Bryan Burns of Juniper Networks"
-msgstr "Juniper Networks’dan Bryan Burns"
+msgstr "Juniper Networksdan Bryan Burns"
 
 #: ktorrent/main.cpp:145
 #, kde-format
@@ -2640,7 +2640,7 @@ msgid ""
 "Directory to store information about all torrents currently opened in "
 "KTorrent."
 msgstr ""
-"Hozirda KTorrentʼda oçiq bölgan barça torrentlar haqidagi maʼlumotlarni "
+"Hozirda KTorrentda oçiq bölgan barça torrentlar haqidagi maʼlumotlarni "
 "saqlaş jildi."
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_useSaveDir)
@@ -3009,7 +3009,7 @@ msgid ""
 "Let KTorrent calculate the recommended settings based upon the bandwidth you "
 "have available."
 msgstr ""
-"Mavjud ötkazuvçanligingiz asosida KTorrentʼga tavsiya etilgan sozlamalarni "
+"Mavjud ötkazuvçanligingiz asosida KTorrentga tavsiya etilgan sozlamalarni "
 "hisoblaşga ruxsat bering."
 
 #. i18n: ectx: property (text), widget (QPushButton, m_recommended_settings)
@@ -3894,7 +3894,7 @@ msgstr[1] "%1 tadan ortiq torrentni yuklab olib bölmaydi. <br>"
 #, kde-format
 msgid "Go to Settings -> Configure KTorrent, if you want to change the limits."
 msgstr ""
-"Agar çeklovlarni özgartirmoqçi bölsangiz, Sozlamalar -> KTorrentʼni sozlaş "
+"Agar çeklovlarni özgartirmoqçi bölsangiz, Sozlamalar -> KTorrentni sozlaş "
 "bölimiga öting."
 
 #: ktorrent/trayicon.cpp:309
@@ -4541,7 +4541,7 @@ msgstr "KTUPnPTest"
 #: ktupnptest/main.cpp:27
 #, kde-format
 msgid "KTorrent's UPnP test application"
-msgstr "KTorrentʼning UPnP sinov ilovasi"
+msgstr "KTorrentning UPnP sinov ilovasi"
 
 #: ktupnptest/main.cpp:29
 #, kde-format
@@ -7475,7 +7475,7 @@ msgstr "Öçirişni sozlaş"
 #: plugins/shutdown/shutdownruleset.cpp:251
 #, kde-format
 msgid "Quit KTorrent"
-msgstr "KTorrent’dan çiqiş"
+msgstr "KTorrentdan çiqiş"
 
 #: plugins/shutdown/shutdowndlg.cpp:28 plugins/shutdown/shutdownplugin.cpp:140
 #: plugins/shutdown/shutdownruleset.cpp:257
